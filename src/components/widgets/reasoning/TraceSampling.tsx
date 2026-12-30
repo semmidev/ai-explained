@@ -12,8 +12,8 @@ export function TraceSampling() {
 
   return (
     <WidgetContainer
-      title="How the working gets trained"
-      description="The same problem, attempted three times. Only the final answer is checked."
+      title="Bagaimana cara kerjanya dilatih"
+      description="Masalah yang sama, percobaan tiga kali Hanya jawaban terakhir yang diperiksa."
       onReset={() => setAttemptId(attempts[0].id)}
     >
       <WidgetTabs
@@ -53,7 +53,7 @@ export function TraceSampling() {
           <span aria-hidden className="mr-2">
             {attempt.correct ? "✓" : "✕"}
           </span>
-          {attempt.correct ? "Correct" : "Wrong"}
+          {attempt.correct ? "Benar" : "Salah"}
           <span className="ml-2 text-base font-medium text-foreground">
             {attempt.correct
               ? `the answer is ${correctAnswer}`
@@ -66,8 +66,7 @@ export function TraceSampling() {
       </div>
 
       <p className="mt-4 text-base leading-relaxed text-foreground">
-        The checker never reads the thinking messages. It just checks that the model got the right answer at the end.
-        In maths problems it is usually much easier to check an answer than to find one.
+        Checker tidak pernah membaca pesan pemikiran. Ini hanya memeriksa bahwa model mendapat jawaban yang benar pada akhirnya. Dalam masalah matematika biasanya jauh lebih mudah untuk memeriksa jawaban daripada menemukan satu.
       </p>
     </WidgetContainer>
   );

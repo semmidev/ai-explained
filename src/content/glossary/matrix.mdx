@@ -1,18 +1,19 @@
 ---
 term: matrix
-aliases: [matrices]
+aliases: [matrices, matriks]
+short: "Susunan angka dalam baris dan kolom."
 firstAppearance: matrix-math
 ---
 
-A **matrix** is a 2-dimensional grid of numbers — rows and columns of values.
+**matriks** adalah kisi 2 dimensi angka dan kolom nilai-nilai.
 
-A vector is a list of numbers; a matrix is a rectangle. Matrices are how neural networks store the weights connecting one layer to another: each row holds the weights for one output neuron, each column corresponds to one input.
+Sebuah vektor adalah daftar angka; matriks adalah persegi panjang.
 
-Some examples:
+Beberapa contoh:
 
-- **A 2×2 grid** — `[[1, 2], [3, 4]]`. Two rows, two columns. The smallest interesting matrix.
-- **A black-and-white photo** — a matrix where each cell is the brightness of one pixel; a 1024×1024 photo is a 1024×1024 matrix.
-- **A layer's weights** — connecting 100 inputs to 50 outputs uses a 50×100 matrix. Multiplying the input vector by this matrix produces the layer's output.
-- **A transformer's query/key/value weights** — three matrices per attention head, each transforming a token's embedding into its query, key, or value vector.
+- **Sebuah kisi 2×2** `[[1, 2], [3, 4]]`. , dua baris, dua kolom, matriks yang paling kecil dan menarik.
+- **Foto hitam-putih** adalah matriks di mana setiap sel adalah kecerahan dari satu pixel; sebuah 1024×1024 foto adalah 1024×1024 matriks.
+- **Berat satu lapis**  sembari menghubungkan 100 masukan ke 50 output menggunakan matriks 50×100. menkalipling vektor masukan dengan matriks ini menghasilkan keluaran layer.
+- **transformer's query/kunci/nilai berat** 3 matriks per attention head, setiap transformasi a token's embedding ke dalamnya query, tombol, atau vektor value.
 
-Pretty much every weight in a neural network lives in some matrix.
+Hampir setiap berat dalam jaringan saraf tinggal dalam matriks beberapa.

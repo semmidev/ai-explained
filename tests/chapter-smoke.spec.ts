@@ -15,38 +15,38 @@ interface ChapterCase {
 const CHAPTERS: ChapterCase[] = [
   {
     slug: "optimization",
-    h1Contains: "Optimization",
-    widgetTitles: ["Search: Blind vs. Guided"],
+    h1Contains: "Optimasi",
+    widgetTitles: ["Pencarian Acak dan Terarah"],
   },
   {
     slug: "neurons",
-    h1Contains: "Neural Networks",
-    widgetTitles: ["A Neural Network"],
+    h1Contains: "Jaringan Saraf",
+    widgetTitles: ["Contoh Jaringan Saraf"],
   },
   {
     slug: "vectors",
-    h1Contains: "Vectors",
-    widgetTitles: ["Describing Things with Vectors"],
+    h1Contains: "Vektor",
+    widgetTitles: ["Mendeskripsikan Sesuatu dengan Vektor"],
   },
   {
     slug: "embeddings",
-    h1Contains: "Embeddings",
-    widgetTitles: ["One Dimension, Multiple Meanings"],
+    h1Contains: "Embedding",
+    widgetTitles: ["Satu Dimensi, Banyak Makna"],
   },
   {
     slug: "next-word-prediction",
-    h1Contains: "Next-Word Prediction",
-    widgetTitles: ["Guess the Next Word"],
+    h1Contains: "Prediksi Kata Berikutnya",
+    widgetTitles: ["Tebak Kata Berikutnya"],
   },
   {
     slug: "attention",
     h1Contains: "Attention",
-    widgetTitles: ["Which Tokens Need Other Tokens?"],
+    widgetTitles: ["Token Mana yang Membutuhkan Konteks?"],
   },
   {
     slug: "positions",
     h1Contains: "Positional Encoding",
-    widgetTitles: ["Word Order Changes Meaning"],
+    widgetTitles: ["Urutan Kata Mengubah Makna"],
   },
   {
     slug: "appendix-pytorch",

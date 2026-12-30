@@ -72,8 +72,8 @@ export function Vector1DExplorer() {
 
   return (
     <WidgetContainer
-      title="Vectors in 1D"
-      description="Each animal placed on a number line by a single property"
+      title="Vektor dalam 1D"
+      description="Setiap hewan ditempatkan di garis bilangan oleh properti tunggal"
       onReset={handleReset}
     >
       <div className="mb-4 flex flex-wrap gap-2">
@@ -131,8 +131,7 @@ export function Vector1DExplorer() {
       </svg>
 
       <p className="mt-2 text-xs text-muted">
-        With one dimension, animals that differ in other ways end up right next to each other.
-        Try switching properties to see how the ordering changes completely.
+        Dengan satu dimensi, hewan yang berbeda dalam cara lain berakhir tepat di samping satu sama lain.
       </p>
     </WidgetContainer>
   );

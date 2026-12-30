@@ -325,14 +325,14 @@ export function Gradient3DSurface() {
 
   return (
     <WidgetContainer
-      title="Gradient Descent in Higher Dimensions"
-      description="Click the surface to set a starting point. Blue = low error, white = high error. Drag or use the slider to rotate."
+      title="Gradient descent dalam Dimensi Tinggi"
+      description="Klik permukaan untuk mengatur titik awal. Biru = error rendah, putih = kesalahan tinggi. Seret atau gunakan slider untuk memutar."
       onReset={reset}
     >
       {/* Rotate slider */}
       <div className="mb-3">
         <SliderControl
-          label="Rotate"
+          label="Putar"
           value={rotY}
           min={-1.5}
           max={2.5}
@@ -349,21 +349,21 @@ export function Gradient3DSurface() {
           disabled={!clickPoint || randomRunning || gradientRunning}
           className="rounded-md bg-orange-400/10 px-3 py-1.5 text-xs font-medium text-orange-600 transition-colors hover:bg-orange-400/20 disabled:opacity-40"
         >
-          {randomRunning ? "Running..." : "Random steps"}
+          {randomRunning ? "Berjalan..." : "Langkah acak"}
         </button>
         <button
           onClick={runGradientDescent}
           disabled={!clickPoint || randomRunning || gradientRunning}
           className="rounded-md bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-600 transition-colors hover:bg-emerald-500/20 disabled:opacity-40"
         >
-          {gradientRunning ? "Running..." : "Gradient descent"}
+          {gradientRunning ? "Berjalan..." : "Gradient descent"}
         </button>
 
         {randomPath.length > 1 && (
           <div className="flex items-center gap-2 text-xs">
             <span className="inline-block h-2 w-2 rounded-full bg-orange-400"></span>
             <span className="text-muted">
-              Random: {randomPath.length - 1} steps
+              Acak: {randomPath.length - 1} langkah
               {randomLoss !== null && (
                 <span className="ml-1 font-mono font-bold text-foreground">
                   (loss: {randomLoss.toFixed(4)})
@@ -376,7 +376,7 @@ export function Gradient3DSurface() {
           <div className="flex items-center gap-2 text-xs">
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
             <span className="text-muted">
-              Gradient: {gradientPath.length - 1} steps
+              Gradien: {gradientPath.length - 1} langkah
               {gradientLoss !== null && (
                 <span className="ml-1 font-mono font-bold text-foreground">
                   (loss: {gradientLoss.toFixed(4)})
@@ -482,7 +482,7 @@ export function Gradient3DSurface() {
               fontWeight="600"
               fill="#e11d48"
             >
-              gradient
+              gradients-action
             </text>
           </g>
         )}
@@ -501,7 +501,7 @@ export function Gradient3DSurface() {
             x={SVG_WIDTH / 2} y={SVG_HEIGHT - 20}
             textAnchor="middle" fill="currentColor" fontSize="13" opacity={0.3}
           >
-            Click the surface to set a starting point
+            Klik permukaan untuk mengatur titik awal
           </text>
         )}
       </svg>

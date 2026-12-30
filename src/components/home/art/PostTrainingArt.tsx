@@ -68,7 +68,7 @@ export function PostTrainingArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="pt"
       css={css}
-      label="Before post-training the model continues a question with more questions; afterwards it answers it"
+      label="Sebelum post-training model melanjutkan pertanyaan dengan lebih banyak pertanyaan; setelah itu menjawabnya"
     >
       <defs>
         <clipPath id="pt-clip-before">
@@ -80,7 +80,7 @@ export function PostTrainingArt({ accent }: { accent: string }) {
       </defs>
       <rect x={24} y={22} width={272} height={34} rx={17} fill="#f1f5f9" />
       <text x={160} y={44} fontSize={13} textAnchor="middle" fill="#334155" fontWeight={500} fontFamily="var(--font-geist-sans)">
-        What&apos;s the capital of France?
+        Apa ibukota Perancis?
       </text>
 
       <text className="pt-label-before" x={TEXT_X - 10} y={BEFORE_Y} fontSize={9} textAnchor="end" fill="#94a3b8" fontFamily="var(--font-geist-mono)">

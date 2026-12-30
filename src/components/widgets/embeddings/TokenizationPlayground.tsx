@@ -47,7 +47,7 @@ export function TokenizationPlayground() {
       })
       .catch(() => {
         if (cancelled) return;
-        setError("Failed to load tokenizer.");
+        setError("Gagal memuat tokenizer.");
         setLoading(false);
       });
 
@@ -62,7 +62,7 @@ export function TokenizationPlayground() {
       setPieces(tokenizer.encode(text));
       setError(null);
     } catch {
-      setError("Failed to tokenize input.");
+      setError("Gagal tokenize masukan.");
     }
   }, []);
 
@@ -89,9 +89,9 @@ export function TokenizationPlayground() {
 
   if (loading) {
     return (
-      <WidgetContainer title="BPE Tokenizer Playground" description="Loading...">
+      <WidgetContainer title="Taman bermain Tokenizer BPE" description="Memuat…">
         <div className="flex items-center justify-center p-8 text-sm text-muted">
-          Loading TinyStories tokenizer...
+          Memuat tokenizer Tiny Stories...
         </div>
       </WidgetContainer>
     );
@@ -99,12 +99,12 @@ export function TokenizationPlayground() {
 
   return (
     <WidgetContainer
-      title="Tokenizer Playground"
-      description="Enter some text and see how a tokenizer breaks it into sub-words. This is using a 4096 word WordPiece model."
+      title="Latar Putar Tokenizer"
+      description="Masukkan beberapa teks dan lihat bagaimana sebuah tokenizer memecahnya menjadi sub-kata. Ini menggunakan model wordPice 4096."
       onReset={resetState}
     >
       <div className="mb-3 flex flex-wrap gap-2">
-        <span className="self-center text-[10px] font-medium uppercase tracking-wider text-muted">Try:</span>
+        <span className="self-center text-[10px] font-medium uppercase tracking-wider text-muted">Coba:</span>
         {EXAMPLES.map((example) => (
           <button
             key={example}
@@ -121,7 +121,7 @@ export function TokenizationPlayground() {
       </div>
 
       <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-        Input Text
+        Teks Masukan
       </label>
       <textarea
         value={inputText}
@@ -135,14 +135,14 @@ export function TokenizationPlayground() {
       ) : (
         <>
           <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-muted">
-            <span className="rounded bg-surface px-2 py-1">Tokens: {tokenCount}</span>
-            <span className="rounded bg-surface px-2 py-1">Unique token IDs: {uniqueCount}</span>
+            <span className="rounded bg-surface px-2 py-1">Token: {tokenCount}</span>
+            <span className="rounded bg-surface px-2 py-1">ID token yang unik: {uniqueCount}</span>
           </div>
 
           <div className="mt-3 rounded-lg border border-border bg-surface/40 p-3">
-            <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">Tokenized Output</div>
+            <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">Keluaran Token</div>
             {pieces.length === 0 ? (
-              <div className="text-xs text-muted">Type some text to see tokens.</div>
+              <div className="text-xs text-muted">Ketik beberapa teks untuk melihat token.</div>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {pieces.map((piece, i) => (

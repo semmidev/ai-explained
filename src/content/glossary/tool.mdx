@@ -1,18 +1,19 @@
 ---
 term: tool
 aliases: [tools, tool call, tool calls, tool use]
+short: "Fungsi atau layanan yang bisa diminta model untuk dijalankan oleh program di sekitarnya."
 firstAppearance: agents
 ---
 
-A **tool** is something outside the model, such as a search engine or a calculator, that the model can have run for it by writing a request as text.
+**tool** adalah sesuatu di luar model, seperti mesin pencari atau kalkulator, yang dapat dijalankan oleh model tersebut dengan menulis permintaan sebagai teks.
 
-The model itself can only write text, so it never runs anything. It writes a *tool call* naming the tool and what to give it. The harness spots that, runs the thing, and pastes the result back into the conversation, where the model reads it like any other message.
+Model itu sendiri hanya dapat menulis teks, sehingga tidak pernah menjalankan apa-apa. Ini menulis *tool call* penamaan tool dan apa yang harus diberikan harness bintik-bintik yang, menjalankan hal itu, dan menempel hasil kembali ke percakapan, di mana model membacanya seperti pesan lain.
 
-Some tools a chat model is commonly given:
+Beberapa tool model percakapan umumnya diberikan:
 
-- **A calculator or a code sandbox** — the model writes the sum as a program rather than working it out one token at a time, which is far more reliable.
-- **Web search** — the model has no idea what today's weather is, so it asks.
-- **Your email or files** — it can search for "Bramley invoice", read the message it finds, and tell you whether it was paid.
-- **Another program entirely** — anything that takes text in and gives text back can be a tool.
+- **Sebuah kalkulator atau kotak pasir kode** ▪ Model menulis jumlah sebagai program daripada bekerja keluar satu token pada suatu waktu, yang jauh lebih dapat diandalkan.
+- **Pencarian web** ° model tidak tahu apa cuaca hari ini, sehingga bertanya.
+- **Surel atau berkas kamu** dapat mencari "Bramley invoice", membaca pesan yang ditemukan, dan memberitahu kamu apakah itu dibayar.
+- **Program lain sepenuhnya** apa pun yang mengambil teks dan memberikan teks kembali dapat menjadi tool.
 
-A model that picks tools and works in a loop, reading each result before deciding what to do next, is what people mean by an agent.
+Sebuah model yang memilih tool dan bekerja dalam sebuah loop, membaca setiap hasil sebelum memutuskan apa yang harus dilakukan selanjutnya, adalah apa yang dimaksud oleh seorang agen.

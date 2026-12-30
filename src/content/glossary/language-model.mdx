@@ -1,18 +1,19 @@
 ---
 term: language model
-aliases: [language models]
+aliases: [language models, model bahasa]
+short: "Model yang memberikan probabilitas pada urutan token dan dapat memprediksi token berikutnya."
 firstAppearance: neurons
 ---
 
-A **language model** is a model that takes some text as input and predicts what text would come next.
+**model bahasa** adalah model yang mengambil beberapa teks sebagai masukan dan memprediksi apa teks akan datang berikutnya.
 
-Feed it "the cat sat on the ___" and a good language model assigns higher probability to "mat" than to "elephant". To generate longer text, pick one of the likely next tokens, add it to the input, and repeat. That's how ChatGPT writes paragraph-long answers one token at a time.
+Beri dia makan "the cat sat on the ___" dan model bahasa yang baik menetapkan kemungkinan lebih tinggi untuk "mat" daripada ke "elephant"Untuk menghasilkan teks yang lebih panjang, pilih salah satu kemungkinan berikutnya token, tambahkan ke masukan, dan ulangi ChatGPT menulis paragraf-long jawaban satu token pada suatu waktu.
 
-Some examples:
+Beberapa contoh:
 
-- **Autocomplete on your phone** — a tiny language model trained to suggest the next word as you type.
-- **A bigram model** — counts how often each pair of words appears in training data, then predicts the next word from the previous one only.
-- **GPT-2** — a transformer-based language model with 1.5 billion parameters; the first model that wrote convincingly long passages.
-- **Frontier chat LLMs (ChatGPT, Claude, Gemini)** — transformer-based language models with hundreds of billions of parameters, trained on large amounts of text (including all the data on the internet), then tuned to behave like helpful assistants.
+- **Lengkapi otomatis telepon kamu** adalah model bahasa kecil yang dilatih untuk menyarankan kata berikutnya saat kamu mengetik.
+- **Model bigram** menghitung seberapa sering setiap pasangan kata muncul dalam pelatihan data, kemudian memprediksi kata berikutnya dari yang sebelumnya saja.
+- **GPT-2** adalah model bahasa yang berbasis transformator dengan 1,5 miliar parameter; model pertama yang menulis bagian-bagian panjang yang meyakinkan.
+- **Poiceier chat LLM (ChatGPT, Claude, Gemini)** model bahasa yang berbasis transformer dengan ratusan miliar parameter, dilatih dalam jumlah besar teks (termasuk semua data di internet), kemudian disetel untuk berperilaku seperti asisten membantu.
 
-Every chatbot, every code-completion tool, every "AI that writes things" is some flavour of language model — they differ mostly in size and training.
+Setiap chatbot, setiap kode-kompision tool, setiap "AI that writes things" adalah beberapa rasa model bahasa å mereka berbeda sebagian besar dalam ukuran dan pelatihan.

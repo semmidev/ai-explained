@@ -46,7 +46,7 @@ export function NeuronsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="na"
       css={css}
-      label="Signals flowing through the layers of a small neural network"
+      label="Sinyal mengalir melalui lapisan jaringan saraf kecil"
     >
       {edges.map(({ a, b, w }, k) => (
         <line key={k} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#cbd5e1" strokeWidth={0.6 + 1.6 * w} />

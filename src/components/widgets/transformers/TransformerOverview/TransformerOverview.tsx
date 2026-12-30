@@ -159,7 +159,7 @@ export function TransformerOverview() {
   }, [selectedCell]);
 
   return (
-    <WidgetContainer title="A Transformer At a Glance" onReset={handleReset}>
+    <WidgetContainer title="Gambaran Umum Transformer" onReset={handleReset}>
       <div
         // Phones draw a compact grid that fits the width, so don't scroll it:
         // a scroll container would also clip the popup vertically.
@@ -197,7 +197,7 @@ export function TransformerOverview() {
           </div>
         ) : (
           <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-amber-900 dark:text-amber-300">
-            What this token means
+            Apa ini token berarti
           </div>
         )}
         <div className="text-base text-foreground">{repBox.body}</div>
@@ -209,7 +209,7 @@ export function TransformerOverview() {
             onClick={handleNextToken}
             className="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-dark"
           >
-            Next token →
+            token →
           </button>
         </div>
       )}

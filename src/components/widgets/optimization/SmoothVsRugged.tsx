@@ -243,7 +243,7 @@ function LandscapePanel({
       <div className="flex min-h-10 flex-wrap items-start justify-center gap-x-3 text-xs text-muted sm:h-5 sm:min-h-0 sm:items-center">
         {steps > 0 && (
           <span>
-            Steps: <span className="font-mono font-bold text-foreground">{steps}</span>
+            Langkah: <span className="font-mono font-bold text-foreground">{steps}</span>
           </span>
         )}
         {loss !== null && !dropping && (
@@ -251,7 +251,7 @@ function LandscapePanel({
             Loss: <span className="font-mono font-bold text-foreground">{loss.toFixed(4)}</span>
           </span>
         )}
-        {settled && <span className="font-medium text-success">Converged</span>}
+        {settled && <span className="font-medium text-success">Dibendung</span>}
       </div>
     </div>
   );
@@ -382,7 +382,7 @@ export function SmoothVsRugged() {
   return (
     <WidgetContainer
       title="Smooth vs. Non-Smooth"
-      description="Tap anywhere to drop a ball — can gradient descent find the bottom?"
+      description="Tap mana saja untuk menjatuhkan bola dapat gradient descent menemukan bagian bawah?"
       onReset={reset}
     >
       {/* Side by side even on phones, so both landscapes are on screen together. */}
@@ -395,7 +395,7 @@ export function SmoothVsRugged() {
           onClickAt={(x, y) => dropBall(smoothFn, setSmoothData, smoothTimerRef, x, y)}
         />
         <LandscapePanel
-          title="Step function (non-smooth)"
+          title="Fungsi langkah (tanpa-smooth)"
           fn={stepFn}
           maxY={maxY}
           panelData={ruggedData}

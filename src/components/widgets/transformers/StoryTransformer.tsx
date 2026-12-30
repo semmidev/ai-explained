@@ -174,8 +174,8 @@ export function StoryTransformer() {
 
   return (
     <WidgetContainer
-      title="Story Transformer"
-      description="See how a transformer predicts the next word, one step at a time"
+      title="Cerita Transformer"
+      description="Lihat bagaimana transformer memprediksi kata berikutnya, satu langkah pada suatu waktu"
       onReset={handleReset}
     >
       {/* Preset buttons */}
@@ -201,7 +201,7 @@ export function StoryTransformer() {
       {/* Current text display */}
       <div className="mb-4 rounded-lg border border-border bg-surface p-4">
         <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted">
-          Current text
+          Teks saat ini
         </div>
         <div className="flex flex-wrap gap-x-1.5 gap-y-1 leading-relaxed">
           {normalWords.map((word, i) => {
@@ -243,10 +243,10 @@ export function StoryTransformer() {
           <span className="inline-block h-4 w-0.5 animate-pulse bg-accent" />
         </div>
         <div className="mt-2 flex items-center justify-between">
-          <span className="text-[10px] text-muted">{wordCount} words</span>
+          <span className="text-[10px] text-muted">{wordCount} kata</span>
           {currentAttentionHints.length > 0 && (
             <span className="text-[10px] text-accent">
-              Hover words to see attention patterns
+              Hover kata untuk melihat pola attention
             </span>
           )}
         </div>
@@ -256,7 +256,7 @@ export function StoryTransformer() {
       {predictions ? (
         <div>
           <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-            Top-5 next word predictions (click to extend)
+            Top-5 prediksi kata berikutnya (klik untuk memperpanjang)
           </div>
           <div className="flex flex-col gap-1.5">
             {predictions.map(({ word, prob }) => {
@@ -289,8 +289,7 @@ export function StoryTransformer() {
       ) : (
         <div className="rounded-lg border border-border bg-surface/50 p-6 text-center">
           <div className="text-sm text-muted">
-            This path isn&apos;t pre-computed &mdash; try one of the preset prompts to
-            start fresh!
+            Jalur ini belum pernah dikomputasi sebelumnya. Cobalah salah satu jalur awal prompt untuk memulai yang baru!
           </div>
           <button
             onClick={() => {
@@ -299,7 +298,7 @@ export function StoryTransformer() {
             }}
             className="mt-3 rounded-md bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
           >
-            Start Over
+            Mulai dari awal
           </button>
         </div>
       )}
@@ -314,7 +313,7 @@ export function StoryTransformer() {
             }}
             className="rounded-md bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
           >
-            Start Over
+            Mulai dari awal
           </button>
         </div>
       )}

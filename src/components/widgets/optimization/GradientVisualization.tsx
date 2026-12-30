@@ -232,8 +232,8 @@ export function GradientVisualization() {
 
   return (
     <WidgetContainer
-      title="Gradient Descent vs. Random Walk"
-      description="Click to set a starting point, then compare random walk vs. gradient descent"
+      title="Gradient descent vs. Acak Walk"
+      description="Klik untuk mengatur titik awal, kemudian bandingkan walk vs. gradient descent acak"
       onReset={reset}
     >
       {/* Stats */}
@@ -241,7 +241,7 @@ export function GradientVisualization() {
         <div className="flex items-center gap-2 text-xs">
           <span className="inline-block h-2 w-2 rounded-full bg-orange-400"></span>
           <span className="text-muted">
-            Random: {randomSteps} steps
+            Acak: {randomSteps} langkah
             {randomLoss !== null && (
               <span className="ml-1 font-mono font-bold text-foreground">
                 (loss: {randomLoss.toFixed(4)})
@@ -252,7 +252,7 @@ export function GradientVisualization() {
         <div className="flex items-center gap-2 text-xs">
           <span className="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
           <span className="text-muted">
-            Gradient: {gradientSteps} steps
+            Gradien: {gradientSteps} langkah
             {gradientLoss !== null && (
               <span className="ml-1 font-mono font-bold text-foreground">
                 (loss: {gradientLoss.toFixed(4)})
@@ -375,7 +375,7 @@ export function GradientVisualization() {
       </svg>
 
       {!startPoint && (
-        <p className="mb-3 text-xs text-muted">Click anywhere on the landscape to set a starting point.</p>
+        <p className="mb-3 text-xs text-muted">Klik di mana saja pada lanskap untuk menentukan titik awal.</p>
       )}
 
       {/* Buttons */}
@@ -385,14 +385,14 @@ export function GradientVisualization() {
           disabled={!startPoint || randomRunning || gradientRunning}
           className="rounded-md bg-orange-400/10 px-3 py-1.5 text-xs font-medium text-orange-600 transition-colors hover:bg-orange-400/20 disabled:opacity-40"
         >
-          {randomRunning ? "Running..." : "Random walk"}
+          {randomRunning ? "Berjalan..." : "Berjalan acak"}
         </button>
         <button
           onClick={runGradientDescent}
           disabled={!startPoint || randomRunning || gradientRunning}
           className="rounded-md bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-600 transition-colors hover:bg-emerald-500/20 disabled:opacity-40"
         >
-          {gradientRunning ? "Running..." : "Gradient descent"}
+          {gradientRunning ? "Berjalan..." : "Gradient descent"}
         </button>
       </div>
     </WidgetContainer>

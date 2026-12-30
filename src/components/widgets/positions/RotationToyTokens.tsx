@@ -226,7 +226,7 @@ function RotationCircle({
         <circle cx={cx} cy={cy} r={2} fill="currentColor" opacity={0.3} />
       </svg>
       <div className="text-center">
-        <span className="text-[10px] text-muted">dot product = </span>
+        <span className="text-[10px] text-muted">hasil kali titik = </span>
         <span className="font-mono text-sm font-bold text-accent">{dotProduct.toFixed(2)}</span>
       </div>
     </div>
@@ -345,15 +345,15 @@ export function RotationToyTokens() {
 
   return (
     <WidgetContainer
-      title="Rotation Applied to a Dimension"
-      description="One dimension gets split into x/y and rotated by position. Tap a noun to inspect its rotated vector."
+      title="Rotasi Disediakan untuk Dimensi"
+      description="Satu dimensi akan dibagi menjadi x/y dan diputar oleh posisi. tekan kata benda untuk memeriksa vektor yang diputar."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
         {/* Rotation speed slider */}
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/30">
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-            Rotation speed (degrees per position)
+            Kecepatan rotasi (derajat per posisi)
           </div>
           <SliderControl
             label=""
@@ -366,7 +366,7 @@ export function RotationToyTokens() {
           />
           <div className="mt-1 text-[11px] text-amber-700/70 dark:text-amber-400/70">
             {degPerPos === 0
-              ? "No rotation — attention is position-blind. Both nouns get equal scores."
+              ? "Tidak ada rotasi attention yang buta posisi."
               : `Each position rotates by ${degPerPos}°. Nearby keys stay more aligned with the query.`}
           </div>
         </div>
@@ -463,7 +463,7 @@ export function RotationToyTokens() {
                     ) : (
                       <>
                         <span className="text-[10px] text-muted sm:text-[9px]">
-                          rot {(i * degPerPos)}°
+                          membusuk {(i * degPerPos)}°
                         </span>
                         {degPerPos > 0 && isNoun(tok) && (
                           <span className="text-[10px] text-amber-600 sm:text-[9px] dark:text-amber-400">
@@ -497,7 +497,7 @@ export function RotationToyTokens() {
         {activeSelection >= 0 && selectedRotated && (
           <div className="rounded-lg border border-border bg-surface/50 p-4">
             <div className="mb-3 text-[10px] font-bold uppercase tracking-wider text-muted">
-              Rotated vectors — &ldquo;{tokens[activeSelection].label}&rdquo; key vs &ldquo;it&rdquo; query
+              Vektor yang dipintal{tokens[activeSelection].label}Kunci vs “it” Zquery
             </div>
             <div className="flex flex-wrap items-start justify-center gap-4">
               <VectorCard
@@ -506,7 +506,7 @@ export function RotationToyTokens() {
                 properties={["noun-x", "noun-y"]}
                 values={[selectedRotated[0], selectedRotated[1]]}
                 barColor={selectedColor}
-                label="key"
+                label="kunci"
                 labelColor={selectedColor}
                 signed
                 signedMax={S}

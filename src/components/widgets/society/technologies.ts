@@ -33,14 +33,14 @@ export interface Technology {
 export const technologies: Technology[] = [
   {
     id: "printing",
-    label: "Printing press",
+    label: "Pencetakan pers",
     era: "1450s",
     good: {
-      stat: { value: "60%", caption: "faster growth over the 1500s for European cities that got a press early" },
+      stat: { value: "60%", caption: "pertumbuhan lebih cepat selama 1500-an untuk kota Eropa yang mendapat pers awal" },
       text: "Books became cheap. Reading spread, scientists could build on each other's work, and new ideas could reach thousands of people instead of a handful.",
     },
     bad: {
-      stat: { value: "100+ years", caption: "of religious wars that followed the Reformation, which printing helped spread" },
+      stat: { value: "100+ years", caption: "perang - perang agama yang diikuti Reformasi, yang pencetakannya turut menyebarkan" },
       text: "Print spread hatred and panic as easily as knowledge. A witch-hunting manual went through at least 29 editions, and around 45,000 people were executed for witchcraft over three centuries.",
     },
     adapted: [
@@ -54,7 +54,7 @@ export const technologies: Technology[] = [
     sources: [
       { label: "Dittmar 2011", url: "https://ideas.repec.org/a/oup/qjecon/v126y2011i3p1133-1172.html" },
       { label: "Atlas Obscura on the Malleus", url: "https://www.atlasobscura.com/articles/witch-hunting-for-dummies-the-15th-century-witchcraft-manual" },
-      { label: "England's Licensing Acts", url: "https://www.ebsco.com/research-starters/history/englands-licensing-acts" },
+      { label: "Kisah Liceran Inggris", url: "https://www.ebsco.com/research-starters/history/englands-licensing-acts" },
       { label: "IPKat on the Statute of Anne", url: "https://ipkitten.blogspot.com/2020/09/copyright-history-and-unappreciated.html" },
     ],
   },
@@ -63,11 +63,11 @@ export const technologies: Technology[] = [
     label: "Factories",
     era: "1780s",
     good: {
-      stat: { value: "+123%", caption: "rise in British workers' real wages from 1840 to 1900, once the gains finally reached them" },
+      stat: { value: "+123%", caption: "naik di upah pekerja Inggris yang sebenarnya dari tahun 1840 sampai 1900, setelah keuntungan akhirnya mencapai mereka" },
       text: "Machines made goods far cheaper, and over time made ordinary people richer than any generation before them.",
     },
     bad: {
-      stat: { value: "46% vs 12%", caption: "rise in output per worker vs rise in wages, Britain 1780 to 1840" },
+      stat: { value: "46% vs 12%", caption: "meningkatnya output per pekerja vs kenaikan gaji, Inggris 1780 sampai 1840" },
       text: "For two generations the gains went to factory owners. Children worked long shifts in mills, and the new cities were crowded and full of disease.",
     },
     adapted: [
@@ -77,18 +77,18 @@ export const technologies: Technology[] = [
       { what: "Schooling for all (1870s)", detail: "Education became compulsory, taking children out of factories and into classrooms." },
     ],
     verdict: "The fixes worked, but only after decades of damage.",
-    sources: [{ label: "Allen, Engels' pause", url: "https://www.nuffield.ox.ac.uk/Users/Allen/engelspause.pdf" }],
+    sources: [{ label: "Allen, Jeda Engels", url: "https://www.nuffield.ox.ac.uk/Users/Allen/engelspause.pdf" }],
   },
   {
     id: "cars",
     label: "Cars",
     era: "1900s",
     good: {
-      stat: { value: "3.3 trillion", caption: "miles driven on US roads in 2024" },
+      stat: { value: "3.3 trillion", caption: "mil didorong di jalan AS pada tahun 2024" },
       text: "People could live, work and travel far more freely, and goods could reach almost anywhere.",
     },
     bad: {
-      stat: { value: "1.19 million", caption: "people killed on the world's roads every year" },
+      stat: { value: "1.19 million", caption: "orang-orang tewas di jalan dunia setiap tahun" },
       text: "Cars also filled the air with lead from leaded petrol, which cost Americans alive in 2015 an estimated 824 million IQ points between them.",
     },
     adapted: [
@@ -110,11 +110,11 @@ export const technologies: Technology[] = [
     label: "Chemistry",
     era: "1910s",
     good: {
-      stat: { value: "~5×", caption: "as much wheat from a fertilised field as from one never fertilised, in an English experiment running since 1843" },
+      stat: { value: "~5×", caption: "sebanyak gandum dari ladang dibuahi sebagai salah satu tidak pernah dibuahi, dalam percobaan Inggris berjalan sejak 1843" },
       text: "In 1909, the chemist Fritz Haber worked out how to make fertiliser from the nitrogen in the air. Crops grown with it now feed about half the world's people. Later, chemists invented the refrigerants that made home fridges possible.",
     },
     bad: {
-      stat: { value: "~100,000", caption: "deaths from poison gas in the First World War, out of over a million people injured by it" },
+      stat: { value: "~100,000", caption: "kematian dari gas beracun dalam Perang Dunia Pertama, dari lebih dari satu juta orang terluka oleh itu" },
       text: "Haber also led Germany's first poison gas attack, at Ypres in 1915, and chemical weapons were used throughout the First World War. Decades later, the chemicals used in fridges and spray cans tore a hole in the ozone layer.",
     },
     adapted: [
@@ -123,11 +123,11 @@ export const technologies: Technology[] = [
     ],
     verdict: "Two of the most successful treaties ever, both with a way to check that countries were keeping them.",
     sources: [
-      { label: "Rothamsted, Lessons from Broadbalk", url: "https://test.rothamsted.ac.uk/sites/default/files/Download/Lessons_from_Broadbalk_Instructions_11092020.pdf" },
-      { label: "Rothamsted guide (1984)", url: "https://era.rothamsted.ac.uk/eradoc/OCR/guide1984-9-18" },
-      { label: "Our World in Data on fertiliser", url: "https://ourworldindata.org/how-many-people-does-synthetic-fertilizer-feed" },
+      { label: "Rothamsted, Lesson from Broadbalk", url: "https://test.rothamsted.ac.uk/sites/default/files/Download/Lessons_from_Broadbalk_Instructions_11092020.pdf" },
+      { label: "Panduan Rothamsted (1984)", url: "https://era.rothamsted.ac.uk/eradoc/OCR/guide1984-9-18" },
+      { label: "Dunia Kita dalam Data tentang pupuk", url: "https://ourworldindata.org/how-many-people-does-synthetic-fertilizer-feed" },
       { label: "OPCW", url: "https://www.opcw.org/media-centre/news/2015/03/exhibition-chemical-weapons-wwi-opens-opcw" },
-      { label: "WMO on the ozone layer", url: "https://wmo.int/node/20737" },
+      { label: "WMO pada lapisan ozon", url: "https://wmo.int/node/20737" },
     ],
   },
   {
@@ -135,11 +135,11 @@ export const technologies: Technology[] = [
     label: "Nuclear",
     era: "1940s",
     good: {
-      stat: { value: "22%", caption: "of the world's low-carbon electricity came from nuclear power in 2024, more than any source except hydropower" },
+      stat: { value: "22%", caption: "listrik rendah karbon dunia berasal dari tenaga nuklir pada tahun 2024, lebih dari sumber apapun kecuali tenaga air" },
       text: "Nuclear power is one of the biggest sources of low-carbon electricity, and radiation treats cancer in millions of people.",
     },
     bad: {
-      stat: { value: "~70,000", caption: "nuclear warheads in the world at the peak of the Cold War, in the 1980s" },
+      stat: { value: "~70,000", caption: "Hulu ledak nuklir di dunia pada puncak Perang Dingin, pada tahun 1980-an" },
       text: "Two atomic bombs killed around 200,000 people in Hiroshima and Nagasaki by the end of 1945, and for decades the world lived with the risk of a war that could end civilisation.",
     },
     adapted: [
@@ -151,11 +151,11 @@ export const technologies: Technology[] = [
     verdict: "The worst has been avoided so far, but the weapons still exist, and the cuts have stalled.",
     sources: [
       { label: "Ember", url: "https://ember-climate.org/topics/nuclear/" },
-      { label: "Anadolu on Ember's 2024 review", url: "https://www.aa.com.tr/en/energy/renewable/clean-power-generates-record-409-of-global-electricity-ember/48465" },
+      { label: "Anadolu pada ulasan Ember 2024", url: "https://www.aa.com.tr/en/energy/renewable/clean-power-generates-record-409-of-global-electricity-ember/48465" },
       { label: "SIPRI Yearbook 2025 via FAS", url: "https://fas.org/publication/sipri-yearbook-2025/" },
-      { label: "Our World in Data", url: "https://archive.ourworldindata.org/20250903-083611/grapher/nuclear-warhead-stockpiles.html" },
+      { label: "Dunia Data Kita", url: "https://archive.ourworldindata.org/20250903-083611/grapher/nuclear-warhead-stockpiles.html" },
       { label: "ICAN", url: "https://www.icanw.org/hiroshima_and_nagasaki_bombings" },
-      { label: "Council for a Livable World", url: "https://livableworld.org/jfks-nuclear-proliferation-warnings-up-to-25-countries-with-nuclear-weapons/" },
+      { label: "Dewan untuk Dunia yang Menyenangkan", url: "https://livableworld.org/jfks-nuclear-proliferation-warnings-up-to-25-countries-with-nuclear-weapons/" },
     ],
   },
   {
@@ -163,11 +163,11 @@ export const technologies: Technology[] = [
     label: "Biotechnology",
     era: "1970s",
     good: {
-      stat: { value: "5% → 0.6%", caption: "of young children worldwide chronically infected with hepatitis B, before vaccination and in 2024" },
+      stat: { value: "5% → 0.6%", caption: "anak-anak kecil di seluruh dunia terinfeksi hepatitis B, sebelum vaksinasi dan pada tahun 2024" },
       text: "Scientists learned to edit DNA. From 1982, insulin for diabetics was made by engineered bacteria. From 1986, the hepatitis B vaccine was made by yeast with an added gene, and many other medicines followed.",
     },
     bad: {
-      stat: { value: "30,000+", caption: "people the Soviet Union secretly employed to make biological weapons, after signing a treaty banning them" },
+      stat: { value: "30,000+", caption: "Orang-orang Uni Soviet diam-diam bekerja untuk membuat senjata biologi, setelah menandatangani perjanjian melarang mereka" },
       text: "The same tools that make medicines could make diseases more dangerous.",
     },
     adapted: [
@@ -177,9 +177,9 @@ export const technologies: Technology[] = [
     ],
     verdict: "Scientists acted early, but a ban nobody could check was broken.",
     sources: [
-      { label: "WHO on hepatitis B", url: "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b" },
-      { label: "CDC on the first recombinant vaccine", url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/00019181.htm" },
-      { label: "NLM on Asilomar", url: "https://profiles.nlm.nih.gov/spotlight/ff/feature/rdna" },
+      { label: "WHO mengidap hepatitis B", url: "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b" },
+      { label: "CDC pada vaksin rekombinan pertama", url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/00019181.htm" },
+      { label: "NLM di Asilomar", url: "https://profiles.nlm.nih.gov/spotlight/ff/feature/rdna" },
       { label: "Biopreparat", url: "https://en.wikipedia.org/wiki/Biopreparat" },
     ],
   },

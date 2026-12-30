@@ -35,7 +35,7 @@ const MUTED_COLOR = "#6b7280"; // grey for labels/markers
 const EXAMPLES: Example[] = [
   {
     id: "exam",
-    label: "Exam score",
+    label: "Nilai ujian",
     thing: "Your score",
     unit: "points",
     current: 72,
@@ -65,7 +65,7 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "restaurant",
-    label: "Restaurant rating",
+    label: "Rating restoran",
     thing: "Your rating",
     unit: "stars",
     current: 3.2,
@@ -192,8 +192,8 @@ export function ErrorMeasurement() {
 
   return (
     <WidgetContainer
-      title="Measuring the Error"
-      description="To improve something, you first need a number that says how far off it is"
+      title="Mengukur Galat"
+      description="Untuk memperbaiki sesuatu, pertama - tama kamu perlu nomor yang mengatakan seberapa jauh itu"
       onReset={reset}
     >
       {/* Example tabs */}
@@ -289,7 +289,7 @@ export function ErrorMeasurement() {
           textAnchor={perfectBarX < 80 ? "start" : perfectBarX > SVG_WIDTH - 80 ? "end" : "middle"}
           fontSize={markerFontSize} fontWeight="600" fill={MUTED_COLOR}
         >
-          perfect ({ex.format(ex.perfect)})
+          sempurna ({ex.format(ex.perfect)})
         </text>
 
         {/* Current value marker */}
@@ -324,7 +324,7 @@ export function ErrorMeasurement() {
             textAnchor={errorAnchor} fontSize={11 * scale} fontWeight="700" fill={ERROR_COLOR}
           >
             <tspan x={errorLabelX} dy="0">
-              error: {Math.abs(error).toFixed(ex.step < 1 ? 1 : 0)}
+              galat: {Math.abs(error).toFixed(ex.step < 1 ? 1 : 0)}
             </tspan>
             <tspan x={errorLabelX} dy={11 * scale + 2}>
               {ex.errorLabel}

@@ -107,9 +107,9 @@ export function EmbeddingLayerDiagram() {
 
   if (loading) {
     return (
-      <WidgetContainer title="Embedding as a Network Layer" description="Loading...">
+      <WidgetContainer title="Embedding sebagai Lapisan Jaringan" description="Memuat…">
         <div className="flex items-center justify-center p-8 text-sm text-muted">
-          Loading word vectors...
+          Memuat vektor kata...
         </div>
       </WidgetContainer>
     );
@@ -117,21 +117,21 @@ export function EmbeddingLayerDiagram() {
 
   if (error || !data) {
     return (
-      <WidgetContainer title="Embedding as a Network Layer">
-        <div className="p-4 text-sm text-error">Failed to load embedding data.</div>
+      <WidgetContainer title="Embedding sebagai Lapisan Jaringan">
+        <div className="p-4 text-sm text-error">Gagal memuat data embedding.</div>
       </WidgetContainer>
     );
   }
 
   return (
     <WidgetContainer
-      title="Embedding as a Network Layer"
-      description="Select an input word to see how the network turns it into an embedding"
+      title="Embedding sebagai Lapisan Jaringan"
+      description="Pilih sebuah kata masukan untuk melihat bagaimana jaringan mengubahnya menjadi embedding"
       onReset={resetState}
     >
       {/* Controls */}
       <div className="mb-4 flex items-center gap-2">
-        <label className="text-xs font-medium text-muted">Input word:</label>
+        <label className="text-xs font-medium text-muted">Kata masukan:</label>
         <select
           value={selectedIdx}
           onChange={(e) => setSelectedIdx(Number(e.target.value))}
@@ -139,7 +139,7 @@ export function EmbeddingLayerDiagram() {
         >
           {ALL_WORDS.map((w, i) => (
             <option key={w} value={i}>
-              &ldquo;{w}&rdquo;
+              “{w}”
             </option>
           ))}
         </select>
@@ -151,7 +151,7 @@ export function EmbeddingLayerDiagram() {
         viewBox={compact ? `${COMPACT_X} 0 ${COMPACT_W} ${H}` : `0 0 ${W} ${H}`}
         className="w-full max-w-[680px]"
         style={{ overflow: compact ? "hidden" : "visible" }}
-        aria-label="Embedding layer shown as the first layer of a neural network"
+        aria-label="Embedding layer showed as the first layer of a neural network"
       >
         {/* ── Connection lines: input → embedding ── */}
         {inputNodes.map((inp) => {
@@ -234,7 +234,7 @@ export function EmbeddingLayerDiagram() {
           fontSize={fontSize(9)}
           className="fill-muted italic"
         >
-          more layers...
+          lebih banyak lapisan...
         </text>
 
         {/* ── Input nodes (circles) ── */}
@@ -379,7 +379,7 @@ export function EmbeddingLayerDiagram() {
                 fill={ACTIVE_COLOR}
                 opacity={0.7}
               >
-                weights for &ldquo;{wordData[selectedIdx].word}&rdquo;
+                berat untuk °O{wordData[selectedIdx].word}”
               </text>
               {/* Box around embedding output nodes */}
               <rect
@@ -403,7 +403,7 @@ export function EmbeddingLayerDiagram() {
                 fill={EMBED_COLOR}
                 opacity={0.8}
               >
-                embedding of &ldquo;{wordData[selectedIdx].word}&rdquo;
+                embedding dari{wordData[selectedIdx].word}”
               </text>
             </>
           );
@@ -411,28 +411,24 @@ export function EmbeddingLayerDiagram() {
 
         {/* ── Column labels ── */}
         <text x={INPUT_X} y={H - 6} textAnchor="middle" fontSize={fontSize(10)} className="fill-muted">
-          Input word
+          Kata masukan
         </text>
 
         <text x={EMBED_X} y={H - 6} textAnchor="middle" fontSize={fontSize(10)} className="fill-muted">
-          Embedding layer
+          lapis Embedding
         </text>
 
         <text x={NEXT_X} y={H - 6} textAnchor="middle" fontSize={fontSize(10)} className="fill-muted">
-          Next layer
+          Lapisan berikutnya
         </text>
       </svg>
 
       {/* Explanation panel */}
       <div className="mt-4 rounded-lg bg-surface p-3 text-xs text-muted leading-relaxed">
-        <strong className="text-foreground">How it works:</strong> The selected token
-        &ldquo;{wordData[selectedIdx].word}&rdquo; is set to{" "}
-        <strong className="text-accent">1</strong>, and every other token is set to{" "}
-        <strong>0</strong>. This is called{" "}
-        <strong className="text-foreground">one-hot encoding</strong>. Each blue connection
-        carries a weight. Since only one input is &ldquo;on,&rdquo; the embedding values are
-        just the weights from that input. The embedding then feeds forward into the rest of
-        the network — more layers of neurons, just like the ones in the previous chapter.
+        <strong className="text-foreground">Cara kerjanya:</strong> token terpilih{wordData[selectedIdx].word}Ini diatur untuk{" "}
+        <strong className="text-accent">1</strong>, dan setiap token lainnya diatur ke{" "}
+        <strong>0</strong>Ini disebut{" "}
+        <strong className="text-foreground">one-hot encoding</strong>Setiap koneksi biru membawa berat. karena hanya satu masukan adalah “on,” yang embedding nilai hanya berat dari masukan tersebut embedding kemudian feed maju ke dalam jaringan lainnya lebih banyak lapisan neuron, seperti yang di bab sebelumnya.
       </div>
     </WidgetContainer>
   );

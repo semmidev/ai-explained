@@ -75,7 +75,7 @@ export function TransformersArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="ta"
       css={css}
-      label='"The cat sat on the" flowing up through a stack of transformer layers, producing "mat"'
+      label='"The cat sat on the" mengalir melalui setumpuk transformer lapisan, memproduksi "mat"'
     >
       {bars.map((b, k) => (
         <g key={k}>
@@ -122,7 +122,7 @@ export function TransformersArt({ accent }: { accent: string }) {
       <g className="ta-out">
         <rect x={136} y={STACK_TOP - 30} width={48} height={22} rx={11} fill={accent} />
         <text x={160} y={STACK_TOP - 15} fontSize={13} textAnchor="middle" fill="white" fontWeight={700} fontFamily="var(--font-geist-mono)">
-          mat
+          tikar
         </text>
       </g>
     </ArtFrame>

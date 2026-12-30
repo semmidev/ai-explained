@@ -5,15 +5,16 @@ import { learningPath } from "../src/lib/learning-path";
 test.describe("Homepage", () => {
   test("renders title and intro", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("h1")).toContainText("Learn AI Layer by Layer");
+    await expect(page.locator("html")).toHaveAttribute("lang", "id");
+    await expect(page.locator("h1")).toContainText("Belajar AI Lapis demi Lapis");
     await expect(
-      page.getByText("A hands-on guide to how modern AI actually works"),
+      page.getByText("Pelajari cara kerja AI modern dari dasar"),
     ).toBeVisible();
   });
 
   test("Start button links to chapter 1", async ({ page }) => {
     await page.goto("/");
-    const startButton = page.getByRole("link", { name: "Start with Chapter 1" });
+    const startButton = page.getByRole("link", { name: "Mulai dari Bab 1" });
     await expect(startButton).toBeVisible();
     await expect(startButton).toHaveAttribute("href", "/computation");
   });
@@ -36,21 +37,21 @@ test.describe("Homepage", () => {
 
   test("lists upcoming chapters with a signup link", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Coming soon" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Segera Hadir" })).toBeVisible();
     const upcoming = getMainChapters().filter((c) => !c.ready);
     for (const chapter of upcoming) {
       await expect(page.getByText(chapter.title, { exact: true })).toBeVisible();
     }
     await expect(
-      page.getByRole("link", { name: "Subscribe to Messy Progress" }),
+      page.getByRole("link", { name: "Berlangganan Messy Progress" }),
     ).toHaveAttribute("href", /messyprogress\.substack\.com/);
   });
 
   test("promotes the PyTorch appendix", async ({ page }) => {
     await page.goto("/");
     await expect(
-      page.getByRole("link", { name: "PyTorch from Scratch →" }),
+      page.getByRole("link", { name: "PyTorch dari Dasar →" }),
     ).toHaveAttribute("href", "/appendix-pytorch");
-    await expect(page.getByRole("heading", { name: "Appendixes" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Lampiran" })).toBeVisible();
   });
 });

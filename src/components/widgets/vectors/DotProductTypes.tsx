@@ -68,7 +68,7 @@ type DotType = "similarity" | "projection" | "full";
 const TABS: { id: DotType; label: string }[] = [
   { id: "similarity", label: "Similarity" },
   { id: "projection", label: "Projection" },
-  { id: "full", label: "Full Dot Product" },
+  { id: "full", label: "Hasil kali titik penuh" },
 ];
 
 const INITIAL_VECTORS: Record<DotType, { a: [number, number]; b: [number, number] }> = {
@@ -216,20 +216,20 @@ function TypeExplorer({ type }: { type: DotType }) {
 
       <div className="space-y-3 min-w-[170px]">
         <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Vectors</div>
+          <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Vektor</div>
           <div className="font-mono text-xs">
             <span className="text-blue-500">a</span> = ({aDisp[0].toFixed(2)}, {aDisp[1].toFixed(2)})
-            {type === "similarity" && <span className="text-muted ml-1">unit</span>}
+            {type === "similarity" && <span className="text-muted ml-1">satuan</span>}
           </div>
           <div className="font-mono text-xs">
             <span className="text-amber-500">b</span> = ({bDisp[0].toFixed(2)}, {bDisp[1].toFixed(2)})
-            {(type === "similarity" || type === "projection") && <span className="text-muted ml-1">unit</span>}
+            {(type === "similarity" || type === "projection") && <span className="text-muted ml-1">satuan</span>}
           </div>
         </div>
 
         <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1">
           <div className="text-[10px] font-bold uppercase tracking-widest text-muted">
-            {type === "similarity" ? "Similarity" : type === "projection" ? "Projection" : "Dot Product"}
+            {type === "similarity" ? "Kemiripan" : type === "projection" ? "Proyeksi" : "Hasil kali titik"}
           </div>
 
           <div className="font-mono text-xs">
@@ -237,7 +237,7 @@ function TypeExplorer({ type }: { type: DotType }) {
             {" + "}
             <span className="text-blue-500">{aDisp[1].toFixed(2)}</span>×<span className="text-amber-500">{bDisp[1].toFixed(2)}</span>
           </div>
-          <div className="font-mono text-xs">angle = {thetaDeg.toFixed(1)}°</div>
+          <div className="font-mono text-xs">sudut = {thetaDeg.toFixed(1)}°</div>
           <div className="mt-1 border-t border-foreground/10 pt-1 font-mono text-sm font-bold" style={{ color: dotColor }}>
             {dotProduct.toFixed(3)}
           </div>
@@ -280,8 +280,8 @@ export function DotProductTypes() {
 
   return (
     <WidgetContainer
-      title="Three Types of Dot Product"
-      description="The same operation, three levels of constraint"
+      title="Tiga Tipe Hasil kali titik"
+      description="Operasi yang sama, tiga tingkat kendala"
       onReset={handleReset}
     >
       <WidgetTabs
@@ -292,13 +292,13 @@ export function DotProductTypes() {
 
       <div className="mt-1 mb-3 text-sm text-muted">
         {activeTab === "similarity" && (
-          <>Both vectors have length 1. The dot product is pure direction comparison: a similarity score from −1 (opposite) to 1 (identical). How much do these point in the same direction?</>
+          <>Kedua vektor memiliki panjang 1. hasil kali titik adalah perbandingan arah murni: sebuah persamaan skor dari ®1 (oposite) ke 1 (identikal). Seberapa banyak titik-titik ini dalam arah yang sama?</>
         )}
         {activeTab === "projection" && (
-          <>Vector <span className="text-amber-500 font-semibold">b</span> is a unit direction; <span className="text-blue-500 font-semibold">a</span> is free. The dot product tells you how far a extends in b&apos;s direction.</>
+          <>Vektor <span className="text-amber-500 font-semibold">b</span> adalah arah satuan; <span className="text-blue-500 font-semibold">a</span> hasil kali titik memberitahu kamu seberapa jauh meluas ke arah B.</>
         )}
         {activeTab === "full" && (
-          <>Both vectors are free. The dot product combines direction similarity with both lengths.</>
+          <>Kedua vektor bebas hasil kali titik menggabungkan kesamaan arah dengan kedua panjang.</>
         )}
       </div>
 

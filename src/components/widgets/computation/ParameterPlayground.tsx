@@ -92,13 +92,13 @@ export function ParameterPlayground() {
 
   return (
     <WidgetContainer
-      title="Parameter Playground"
-      description="Tune 4 parameters to match the target curve"
+      title="Eksperimen Parameter"
+      description="Tune 4 parameter untuk mencocokkan kurva target"
       onReset={resetParams}
     >
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2 rounded-lg bg-surface px-3 py-1.5">
-          <span className="text-xs font-medium text-muted">Error:</span>
+          <span className="text-xs font-medium text-muted">Galat:</span>
           <span
             className={`font-mono text-sm font-bold ${
               error < 0.01
@@ -214,14 +214,14 @@ export function ParameterPlayground() {
           fontSize={11 * ts}
           opacity={0.6}
         >
-          Your model
+          Model kamu
         </text>
       </svg>
 
       <div className="mb-3 rounded-lg bg-surface p-3">
         <p className="mb-2 font-mono text-xs text-muted">
-          y = <strong>a</strong> + <strong>b</strong>&middot;x +{" "}
-          <strong>c</strong>&middot;x&sup2; + <strong>d</strong>&middot;x&sup3;
+          y = <strong>a</strong> + <strong>b</strong>·x +{" "}
+          <strong>c</strong>·x² + <strong>d</strong>·x³
         </p>
         <div className="space-y-2">
           <SliderControl
@@ -263,7 +263,7 @@ export function ParameterPlayground() {
         onClick={revealBestFit}
         className="rounded-md bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent/20"
       >
-        Reveal best fit
+        Lihat pengaturan terbaik
       </button>
     </WidgetContainer>
   );

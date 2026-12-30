@@ -1,168 +1,152 @@
-An AI has to represent the meaning of each word as a list of numbers, a vector. The obvious approach is to decide in advance what each dimension of the vector measures (e.g. size, aliveness, scariness), but that falls apart fast. A word can refer to absolutely anything, and no fixed set of properties describes colours, emotions and countries at the same time. The trick is to abandon the idea that the dimensions of a vector should have fixed meanings, and instead just put similar things close to each other and allow the same direction to mean different things in different places.
+Model AI merepresentasikan arti kata sebagai vektor, yaitu daftar angka. Kita bisa mencoba menentukan arti setiap dimensi sejak awal, misalnya ukuran atau tingkat bahaya. Cara ini cepat menemui batas karena sifat yang cocok untuk warna belum tentu cocok untuk emosi atau negara. Pendekatan yang lebih fleksibel adalah menempatkan hal-hal serupa berdekatan dan membiarkan arah ataupun dimensi punya peran berbeda di bagian ruang yang berbeda.
 
-## The Problem with Hand-Picked Dimensions
+## Masalah dengan Dimensi yang Ditentukan Manual {/* id: the-problem-with-hand-picked-dimensions */}
 
-When we represented animals as vectors, we chose dimensions that made sense for animals: size, speed, danger. But what dimensions would you use for *all words*? "How big is the color blue?" doesn't make sense. "How fast is democracy?" There's no <nog>universal</nog> set of labeled dimensions that works for everything.
+Ketika menggambarkan hewan sebagai vektor, kita bisa memilih dimensi seperti ukuran, kecepatan, dan bahaya. Dimensi apa yang bisa dipakai untuk *semua kata*? Pertanyaan "How big is the color blue?" atau "How fast is democracy?" menunjukkan sulitnya membuat daftar sifat yang <nog>universal</nog>.
 
-AI solves this by giving up on <nog>universal</nog> dimensions entirely. Instead of asking "what properties describe everything?", it places words with similar meanings close together, and lets the dimensions mean different things in different parts of the space. Near "dog," the dimensions might capture size and domestication; near "cake," the same dimensions might capture sweetness and saltiness.
+Model dapat belajar menempatkan kata yang maknanya serupa berdekatan tanpa harus menentukan arti <nog>universal</nog> untuk setiap dimensi. Di sekitar "dog", satu arah mungkin berkaitan dengan ukuran atau sifat jinak. Di sekitar "cake", arah yang sama bisa membedakan makanan manis dan asin.
 
-This is a somewhat tricky idea, so we'll build up to it starting with just a single dimension. What if we use different *regions* of the number line for different categories, and order items *within* each region by a different property?
+Untuk memahami gagasan ini, mulai dari satu dimensi. Bayangkan garis bilangan dibagi menjadi beberapa *wilayah* untuk kategori yang berbeda. Benda *di dalam* setiap wilayah bisa diurutkan berdasarkan sifat yang berlainan.
 
 <CombinedNumberLineWidget>
-Try each preset. In "Animals + Foods", animals are on the left ordered by size, while foods are on the right ordered by sweetness. One number encodes the category AND a property within it. Try "Animals + Foods + Instruments" too. There's no two-category limit; you can keep carving the line into more regions.
+Coba semua pengaturan awal. Dalam contoh hewan dan makanan, hewan di kiri diurutkan menurut ukuran, sedangkan makanan di kanan diurutkan menurut tingkat kemanisan. Satu angka mengodekan kategori sekaligus suatu sifat di dalamnya. Tambahkan kategori alat musik untuk melihat bagaimana wilayah baru bisa dimasukkan pada garis yang sama.
 </CombinedNumberLineWidget>
 
-This is surprisingly expressive. One number tells you both *what category* something belongs to (which region it's in) and *something about it* (its position within that region). And nothing stops us from adding more regions. Three, four, or more categories share the same line just fine.
+Posisi pada garis memberi kita dua informasi, yaitu *kategori* berdasarkan wilayahnya dan *sifat* berdasarkan letaknya di wilayah itu. Kita juga bisa menambah wilayah untuk kategori ketiga, keempat, dan seterusnya.
 
-But a single dimension has two hard limits. First, each region can only order its words by *one* property. Animals vary by size, but also by cuddliness, intelligence, and danger, and one number within a region can't express all of those at once. Second, a line can't show any structure *between* categories. Some items belong to more than one at once (chicken is both an animal and a food), but a single line forces every item into exactly one region. And just as we want item positions *within* a category to carry meaning, we'd want the positions of categories *themselves* to carry meaning: animals and people are both living things; instruments and <NoG>tools</NoG> are both objects people use. On a single line there's no way to express any of that. Every category is just its own chunk.
+Namun, satu dimensi punya batas. Dalam satu wilayah, kita hanya bisa mengurutkan benda berdasarkan satu sifat secara jelas. Hewan berbeda dalam ukuran, kecerdasan, dan tingkat bahaya sekaligus. Selain itu, wilayah yang terpisah sulit menggambarkan kategori yang tumpang tindih. Ayam bisa masuk kategori hewan serta makanan. Kita juga ingin posisi antarkategori memiliki makna. Hewan dan manusia sama-sama makhluk hidup. Alat musik dan <NoG>perkakas</NoG> sama-sama benda yang dipakai manusia. Sulit menggambarkan semua hubungan itu pada satu garis.
 
-## Adding a Second Dimension
+## Menambahkan Dimensi Kedua {/* id: adding-a-second-dimension */}
 
-What if we use *two* numbers? Now each word is a point on a 2D plane instead of a point on a line. This is more expressive, but still not enough.
+Dengan *dua* angka, setiap kata menjadi titik pada sebuah bidang. Bidang itu memungkinkan hubungan yang tidak bisa digambar dengan satu garis.
 
 <Simple2DScatterWidget>
-In "Animal or Food?", chicken, salmon, and lamb appear in the overlap because they belong to both categories. Try "Four Distinct Categories". Animals, buildings, planets, and instruments sit in clean separate quadrants. Then try "Four Overlapping Categories". Wild, water, land, and domestic animals overlap in every direction, and two dimensions can't untangle them.
+Dalam contoh hewan atau makanan, ayam, salmon, dan domba muncul di wilayah tumpang tindih karena termasuk kedua kelompok. Pada contoh empat kategori terpisah, hewan, bangunan, planet, dan alat musik menempati kuadran berbeda. Jika empat kategori saling tumpang tindih, seperti hewan liar, hewan air, hewan darat, dan hewan peliharaan, dua dimensi masih terlalu terbatas.
 </Simple2DScatterWidget>
 
-With just two numbers, we can represent overlapping categories like a Venn diagram, or separate four distinct groups into quadrants. But we can't distinguish everything. When categories overlap in complex ways, two dimensions aren't enough. We'd need more: "is it a pet?", "does it have strings?", "is it edible?"
+Dengan dua angka, kita bisa menggambar area yang bertumpang tindih seperti diagram Venn atau memisahkan kategori ke beberapa kuadran. Hubungan yang lebih rumit bisa memerlukan dimensi tambahan, misalnya untuk membedakan apakah sesuatu merupakan hewan peliharaan, dapat dimakan, atau memiliki senar.
 
-## Beyond Two Dimensions
+## Lebih dari Dua Dimensi {/* id: beyond-two-dimensions */}
 
-Going from one dimension to two gave us much more expressive power: more types of things, more ways they can differ, more ways categories can overlap. Adding more dimensions keeps making this better. With 50 or 100 dimensions, you can capture very fine-grained distinctions.
+Berpindah dari satu dimensi ke dua memberi lebih banyak cara untuk menunjukkan persamaan, perbedaan, dan tumpang tindih. Dengan 50 atau 100 dimensi, perbedaan yang lebih halus dapat ditangkap.
 
-This is the idea we introduced earlier: don't worry about labeling dimensions. Just put similar things close together, and let directions mean different things in different parts of the space. With enough dimensions, this works very well.
-
-Representing something as a vector like this is called an **embedding**.
+Dimensi-dimensi itu tidak harus diberi arti tetap. Hal yang mirip dapat ditempatkan berdekatan, dan arah yang sama dapat mewakili hubungan berbeda di bagian ruang yang berbeda. Representasi vektor yang dibentuk dengan cara ini disebut **embedding**.
 
 <KeyInsight>
-The dimensions don't need labels. What matters is that similar things are nearby and that directions encode meaningful relationships, even if the same direction means different things in different regions of the space.
+Yang penting adalah pola di ruang vektor. Benda yang mirip bisa berada berdekatan, sedangkan arah tertentu bisa menunjukkan hubungan yang bermakna meski tiap dimensi tidak diberi label.
 </KeyInsight>
 
-## Exploring a Real Embedding
+## Menjelajahi Embedding yang Sudah Dilatih {/* id: exploring-a-real-embedding */}
 
-A real embedding: GloVe, created by Stanford. Each word is a point in 300-dimensional space. The full embedding contains 400,000 words, which is too many to fit in the browser, so we're showing a subset of common nouns. We can't visualize 300 dimensions, but we *can* use cosine similarity (from <Ch slug="vectors" />) to ask: what's nearby?
+Contoh berikut memakai GloVe, embedding yang dikembangkan di Stanford. Setiap kata diwakili titik dalam ruang 300 dimensi. Versi lengkapnya punya 400.000 kata, sehingga di peramban kita hanya menampilkan sebagian kata benda yang umum. Kita tidak bisa menggambar 300 dimensi secara langsung, tetapi bisa memakai kemiripan kosinus dari <Ch slug="vectors" /> untuk mencari kata-kata terdekat.
 
 <EmbeddingPlaygroundWidget>
-Start with "dog". Its neighbors are other animals and pets. Tap a neighbor to jump to it and browse around the space. Try "guitar" and you get other instruments. Try "queen" and it sits near royalty words. Type your own words and see what clusters together.
+Mulai dari "dog". Tetangganya umumnya nama hewan lain. Tekan salah satu tetangga untuk berpindah ke kata itu. Coba "guitar" untuk mencari alat musik atau "queen" untuk melihat kata yang berhubungan dengan kerajaan. Ketik juga kata pilihanmu sendiri.
 </EmbeddingPlaygroundWidget>
 
-The embedding groups words by meaning without being told what any word means. "Dog" is near "cat" and "puppy". "Guitar" is near "piano" and "bass". Similar words end up nearby, exactly the idea we described earlier.
+GloVe dapat mengelompokkan kata tanpa menerima daftar definisi. "Dog" berada dekat "cat" dan "puppy", sementara "guitar" berada dekat "piano" dan "bass".
 
-## Directions Have Meaning
+## Arah dalam Ruang Embedding {/* id: directions-have-meaning */}
 
-*Directions* in the space carry meaning too. The direction from "tiny" to "huge" captures size as a spectrum of adjectives. The direction from "rabbit" to "elephant" captures the same concept of size, this time through mammals. The direction from "salad" to "cake" captures a different axis: savory to sweet. Within regions where the embedding has organized words along a clear axis, the line between two words defines a meaningful spectrum.
+*Arah* juga dapat membawa makna. Arah dari "tiny" ke "huge" menunjukkan perubahan ukuran melalui kata sifat. Arah "rabbit" ke "elephant" menunjukkan perubahan yang mirip lewat nama mamalia. Arah "salad" ke "cake" menelusuri contoh makanan dari gurih ke manis.
 
-The widget below tries to find words that genuinely lie on each direction: not just words similar to one endpoint, but words whose embedding sits close to the *line* connecting both. Pairs that vary along a meaningful axis produce a cleanly-ordered spectrum. Pairs the embedding never had a reason to organize together produce nothing meaningful in between.
+Simulasi di bawah mencari kata di dekat *garis* yang menghubungkan dua vektor. Ia bisa menemukan kata yang berada di antara kedua ujung, bukan hanya kata yang mirip dengan salah satu ujung.
 
 <WordPairSpectrumWidget>
-Try "tiny ↔ huge". Both are size adjectives, so the direction is pure and the line fills with size words. Try "rabbit ↔ elephant" for a size gradient through mammals: mouse, rat, pig, goat, cat, dog, deer, monkey, lion, rhino. Try "salad ↔ cake" for a clean savory-to-sweet food spectrum. Then try "man ↔ sausage". Words pile up near each endpoint with empty space in the middle, because there's no learned direction connecting people and sausages. The widget shows whatever the embedding learned, no padding.
+Coba "tiny ↔ huge" untuk melihat kata-kata yang menggambarkan ukuran. Coba "rabbit ↔ elephant" untuk melihat mamalia dengan ukuran berbeda, atau "salad ↔ cake" untuk membandingkan makanan gurih dan manis. Jika kamu memilih "man ↔ sausage", titik-titik lebih banyak mengumpul di ujung karena data belum membentuk hubungan yang jelas di antaranya.
 </WordPairSpectrumWidget>
 
-This is why unlabeled dimensions are powerful: concepts like size and sweetness exist as directions in the space even though no dimension is labeled. But directions only exist where the training has given the model a reason to organize words along them. Pick two words that vary along a meaningful axis, and the embedding has a line for you. Pick two words that don't, and you get empty space. The structure is real, but it's shaped by what the model was trained on, not by some idealized geometry of meaning.
+Ukuran dan kemanisan dapat muncul sebagai arah walaupun tidak ada satu dimensi yang diberi nama itu. Hubungan apa yang muncul bergantung pada data yang membentuk embedding.
 
 <KeyInsight>
-In a well-trained embedding, directions carry meaning. Concepts like size and sweetness exist as paths through the space, even though no dimension is labeled. But a direction only exists between two words if the training has given the model a reason to organize them along a shared axis.
+Jika kata-kata yang berkaitan dipelajari sepanjang sumbu yang sama, garis di ruang embedding bisa memperlihatkan perubahan makna secara bertahap.
 </KeyInsight>
 
+## Mengolah Makna dengan Operasi Vektor {/* id: adding-meaning */}
 
-## Adding Meaning
+Mengurangkan dua vektor kata menghasilkan vektor perbedaan. Contohnya, `elephant − mouse` memberi arah dari hewan kecil menuju hewan yang lebih besar. Tambahkan hasilnya pada vektor "rabbit", lalu lihat kata yang berada di dekat hasilnya.
 
-If directions in embedding space carry meaning, then adding a vector to a word moves its meaning along that direction. Subtracting two words gives us the vector for the change between them: `elephant − mouse` is a "bigger animal" vector; add it to "rabbit" and you land near lion, giraffe, rhino. Other transformations work the same way: `paris − france` is "capital of," `woman − man` is "swap male for female," `walking − walk` is "present participle." Each is extracted by subtraction and applied by addition.
+Perbedaan lain bisa dibaca dengan cara serupa. `paris − france` menunjukkan hubungan negara dan ibu kota, `woman − man` menunjukkan perbedaan yang dipelajari embedding di antara kedua kata, dan `walking − walk` menunjukkan perubahan bentuk kata.
 
 <EmbeddingArithmeticWidget>
-Try each preset. Combine your own. Try nonsense like cat − dog + piano to see what happens when there's no learned transformation to extract.
+Coba setiap pengaturan awal, lalu buat kombinasi sendiri. Misalnya, masukkan cat − dog + piano untuk melihat hasilnya ketika kombinasi itu tidak mewakili hubungan yang dipelajari model.
 </EmbeddingArithmeticWidget>
 
-Like directions, these transformations only exist where the embedding has learned them. Our small GloVe embedding knows a few dozen clean ones; a frontier model like Claude encodes vastly more. And subtraction is just a detective's trick. We extract transformations this way so we can *see* them, but real neural networks learn transformation vectors directly as weights during training.
+Operasi ini bekerja baik jika datanya memang mengandung pola yang cukup jelas. Pengurangan adalah cara untuk memeriksa pola pada embedding yang sudah dilatih. Jaringan saraf juga belajar transformasi melalui bobotnya sendiri.
 
-This is how modern AI builds up complex meaning. In <Ch slug="transformers" />, we'll see that each layer of a transformer model adds vectors to deepen the model's understanding of what each word in a text is about.
+Di <Ch slug="transformers" />, kita akan melihat bagaimana lapisan transformer menambahkan vektor untuk memperkaya makna token berdasarkan konteks.
 
 <KeyInsight>
-You can apply transformations like "capital of" or "bigger animal" by adding a vector that encodes that transformation.
+Hubungan seperti “ibu kota dari” atau “hewan yang lebih besar” kadang bisa dinyatakan sebagai perubahan arah dalam ruang embedding.
 </KeyInsight>
 
-## From Words to Tokens (Subwords)
+## Dari Kata ke Token dan Potongan Kata {/* id: from-words-to-tokens-subwords */}
 
-Real language models do **not** treat each full word as one unit.
-Instead, they break text into **tokens**.
+Model bahasa membagi teks menjadi satuan yang disebut **token**. Sebuah token dapat berupa:
 
-A token can be:
-- a whole word (`cat`)
-- part of a word (`-ing`)
-- punctuation and other symbols (`!`)
+- Satu kata utuh, seperti `cat`.
+- Bagian dari kata, seperti `-ing`.
+- Tanda baca atau simbol, seperti `!`.
 
-Why break words into parts?
+Bahasa terus menghasilkan kata baru, ejaan yang berbeda, dan kata yang jarang dipakai. Membuat embedding terpisah untuk semua kemungkinan kata akan memerlukan kosakata yang sangat besar. Banyak kata langka juga tidak muncul cukup sering untuk dipelajari.
 
-Because language has way too many possible words.
-People invent new words, spell things differently, and use rare words all the time. If we tried to create an embedding for every possible word then the data set would get impractically large, and rare words wouldn't have been seen enough times for the embedding to know what they meant.
-
-Take for example the word `treeishness`. You've probably never seen that word before, but you have a pretty good idea what it means because you can break it down into `tree`, `-ish`, and `-ness`.
-
-Modern language models solve the problem the same way. The most common words get their own token, but others get assembled out of smaller parts. Try it out below.
+Kamu mungkin belum pernah melihat kata `treeishness`, tetapi masih bisa memperkirakan artinya dari bentuk `tree`, `-ish`, dan `-ness`. Tokenisasi subkata memungkinkan model mengolah kata baru menggunakan unit yang lebih sering muncul.
 
 <TokenizationPlaygroundWidget>
-Tap "superman, superb, superlative" and look for repeated chunks.
-Then try a made-up word like "qwertyflorp" and see how it still gets broken into smaller known parts.
-Try punctuation too (`!`, `,`, `?`); those are tokens as well.
+Coba "superman, superb, superlative" dan perhatikan potongan yang berulang. Lalu coba kata rekaan seperti "qwertyflorp" dan lihat bagaimana tokenizer membaginya menjadi potongan yang dikenali. Tanda baca seperti `!`, `,`, dan `?` juga dapat menjadi token.
 </TokenizationPlaygroundWidget>
 
+## Dari Mana Embedding Berasal? {/* id: where-do-embeddings-come-from */}
 
+Embedding dapat dipelajari melalui optimasi. Mari mulai dari contoh kecil.
 
-## Where Do Embeddings Come From?
+Ambil awal beberapa kalimat seperti "I like to pet my ___" dan catat seberapa sering setiap kata mengisi bagian kosong. Masing-masing kata dan potongan awal kalimat mendapat embedding. Untuk menentukan kecocokan kata, model menghitung hasil kali titik antara dua embedding itu. Fungsi **softmax**, yang akan kita pelajari di <Ch slug="attention" />, mengubah skor menjadi probabilitas.
 
-Nobody writes an embedding by hand. We use optimization to find embeddings which are useful for whatever we want to do with them. Here is a small example of how that can work.
-
-We take a handful of sentence prefixes, like "I like to pet my ___", along with how often each word comes next in ordinary writing. Each word gets an embedding, and each sentence prefix gets an embedding too. A prefix's embedding stands for what word comes next. A word is a good fit for a prefix when their two embeddings are similar, which we measure with the dot product. (Turning those fits into percentages uses a function called **softmax**, which we'll meet in <Ch slug="attention" />.)
-
-Everything starts out random. Training then nudges both the word embeddings and the prefix embeddings, a little at a time, until the model's guesses match how often each word really comes next.
+Vektor awal dipilih secara acak. Pelatihan mengubah vektor kata dan vektor potongan kalimat secara bertahap agar tebakan mendekati frekuensi yang ditemukan dalam data.
 
 <EmbeddingTrainerWidget>
-Press **Train** and watch the map. Circles are words and diamonds are prefixes; each prefix chases the words that fill its blank, and each word chases the prefixes it follows. Pick a prefix from the dropdown to compare how often each word really fills its blank with the model's current guess. Press **Scramble** to start again from new random positions: the map comes out rotated or flipped, but the same words end up together.
+Jalankan pelatihan. Lingkaran menunjukkan kata dan belah ketupat menunjukkan awal kalimat. Perhatikan bagaimana kata mendekati awal kalimat yang sering diikutinya. Pilih satu awal kalimat di menu untuk membandingkan frekuensi sebenarnya dengan tebakan model. Acak ulang titik awal dan lihat apakah kata-kata yang sama kembali membentuk kelompok meski letak kelompoknya berbeda.
 </EmbeddingTrainerWidget>
 
-Nobody told the model that cats and dogs are both pets, or that cars and buses are both vehicles. Those words ended up close together because they fill the same blanks. A word that lives two lives lands in between: "chicken" is both something you eat for dinner and something a farmer feeds, so it sits between the foods and the animals.
+Model tidak diberi label yang mengatakan bahwa kucing dan anjing sama-sama hewan peliharaan. Kata-katanya berada berdekatan karena sering mengisi bagian kalimat yang sama. Kata seperti "chicken" bisa berada di antara dua kelompok karena dipakai baik untuk hewan maupun untuk makanan.
 
 <KeyInsight>
-A word's embedding is shaped by the prefixes it follows. Words that are used in similar ways are pulled toward the same prefixes, so they end up with similar vectors.
+Kata yang digunakan dalam konteks serupa bisa memperoleh embedding yang serupa. Hubungan ini muncul ketika model belajar memprediksi kelanjutan teks.
 </KeyInsight>
 
-A real language model learns its embeddings in much the same way, by getting better at predicting what comes next. The difference is that it can't keep a ready-made embedding for every prefix, so it has to work one out from the words in the prefix. We'll see how it does that when we get to <Ch slug="transformers" />.
+Model bahasa sungguhan mempelajari embedding dengan tujuan serupa. Karena tidak mungkin menyimpan satu representasi untuk setiap potongan kalimat, model menghitung representasi potongan itu dari token-token yang menyusunnya. Kita akan melihat bagaimana prosesnya di <Ch slug="transformers" />.
 
-## Where Embeddings Live in the Network
+## Letak Embedding di Dalam Jaringan {/* id: where-embeddings-live-in-the-network */}
 
-In a modern AI, the word vectors are not kept in a separate table. They are the weights of the first layer of the neural network.
+Embedding token adalah parameter yang dipelajari pada lapisan awal jaringan. Satu cara membayangkannya adalah dengan membuat satu posisi masukan untuk setiap token dalam kosakata. Saat satu token dipilih, posisinya bernilai 1 dan posisi lain bernilai 0. Ini disebut **one-hot encoding**.
 
-That layer has one input for every possible token. When a token comes in, its input is set to 1 and every other input is set to 0, like raising your hand in a crowd when someone calls your name. This is called **one-hot encoding**.
-
-Each connection carries a weight. Since only one input is "on," the output of the first layer is just the weights for that one token. Those weights *are* the embedding, and they are trained along with every other weight in the network. Unlike the neurons we saw in <Ch slug="neurons" />, the embedding layer has no bias and no activation function.
+Ketika hanya satu masukan aktif, hasil perkalian dengan matriks embedding mengambil vektor yang sesuai dengan token itu. Dalam implementasi, pemilihan tersebut biasanya dilakukan langsung dengan indeks token. Lapisan ini tidak membutuhkan bias atau fungsi aktivasi seperti neuron di <Ch slug="neurons" />.
 
 <EmbeddingLayerDiagramWidget>
-Select different tokens from the dropdown. The selected token's input lights up with a 1, and all the others show 0: that's one-hot encoding. The bright lines show the weights connecting that token to the embedding layer, and those weights become the embedding values on the right. The embedding then feeds into more layers of neurons, the rest of the network. Try selecting "dog" then "cat", and their embedding values look more similar to each other than to "car".
+Pilih beberapa token. Posisi token terpilih menyala dengan nilai 1 dan semua posisi lain menunjukkan 0. Garis yang disorot menunjukkan bobot yang akan menjadi embedding token. Bandingkan vektor "dog", "cat", dan "car".
 </EmbeddingLayerDiagramWidget>
 
-Modern language models use even bigger embeddings than our 300-dimensional GloVe example: GPT-2 uses 768 dimensions, GPT-3 uses 12,288 dimensions.
+Beberapa model bahasa memakai embedding lebih besar daripada GloVe dalam contoh kita. GPT-2 terkecil memakai 768 dimensi, dan GPT-3 terbesar memakai 12.288 dimensi.
 
-## Beyond Words
+## Embedding di Luar Bahasa {/* id: beyond-words */}
 
-Embeddings are one of the most powerful ideas in modern AI. The pattern (take something discrete, map it to a point in continuous space, let training shape the geometry) applies far beyond words and tokens:
+Gagasan ini juga dipakai untuk merepresentasikan hal lain sebagai titik dalam ruang vektor:
 
-- **Image patches** in vision models
-- **Audio frames** in speech recognition
-- **Users and products** in recommendation systems
-- **Molecules** in drug discovery
+- **Bagian gambar** dalam model visi.
+- **Potongan audio** dalam pengenalan ucapan.
+- **Pengguna dan produk** dalam sistem rekomendasi.
+- **Molekul** dalam penemuan obat.
 
-In every case, the same principle holds: similar things end up nearby, and the geometry of the space encodes meaningful relationships.
+Dalam setiap kasus, pelatihan membantu membentuk jarak dan arah yang berguna untuk tugas yang dikerjakan.
 
 <KeyInsight>
-An embedding is a learned mapping from discrete symbols to continuous geometry. The network discovers what dimensions to use and what structure to create, driven entirely by the need to perform its task well. This idea extends far beyond words to images, audio, molecules, and more.
+Embedding memetakan suatu objek ke vektor yang dapat diolah model. Struktur ruang vektornya dipelajari dari data dan dibentuk oleh tujuan pelatihan.
 </KeyInsight>
 
-## What's Next
+## Selanjutnya {/* id: whats-next */}
 
-We've seen that embeddings turn words into lists of numbers: points in a high-dimensional space where proximity means similarity and directions encode relationships.
-
-Now we have all the pieces we need to build a real language model. In <Ch slug="next-word-prediction" />, we'll see that one surprisingly simple task, *predicting the next word in a sentence*, turns out to require everything an AI needs to know: grammar, facts, common sense, even emotions. We'll build up from naive word-counting to a neural network that uses embeddings to generalize, and discover why this single task is the foundation of every modern AI you've heard of.
+Sekarang kita bisa menggambarkan kata sebagai vektor, dengan jarak dan arah yang mencerminkan sebagian hubungan makna. Di <Ch slug="next-word-prediction" />, kita akan memakai embedding untuk membangun model yang memprediksi kata berikutnya dan membandingkannya dengan pendekatan yang hanya menghitung kata.
 
 <TryItInPyTorch notebook="embeddings">
-Build one-hot vectors, train your own word embeddings, explore real word analogies (king − man + woman = queen) with GloVe, and see how GPT-4 splits text into tokens.
+Buat vektor one-hot, latih embedding kata sendiri, coba analogi seperti king − man + woman = queen dengan GloVe, dan lihat bagaimana GPT-4 memecah teks menjadi token.
 </TryItInPyTorch>

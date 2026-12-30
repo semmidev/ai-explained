@@ -1,95 +1,95 @@
 <Quiz slug="transformers">
 
 <Question>
-A *transformer* is:
+*transformer* adalah:
 
 <Choice>An embedding layer mapping words to vectors of numbers</Choice>
-<Choice correct>Stacked layers using attention to share info across tokens</Choice>
-<Choice>A specialized model trained only on translation tasks</Choice>
-<Choice>A neural network with no attention, just feedforward layers</Choice>
+<Choice correct>Lapisan stacked menggunakan attention untuk berbagi info di seluruh token</Choice>
+<Choice>Model khusus yang hanya dilatih pada tugas penerjemahan</Choice>
+<Choice>Sebuah jaringan saraf tanpa attention, hanya lapisan feedforward</Choice>
 
 <Feedback>
-A transformer is a stack of layers. Each layer uses attention to let each token gather information from other tokens, then refines its representation. Stack many of these, and the representations get richer and richer until the model can predict the next word from the final representation. It's the architecture behind every major LLM (ChatGPT, Claude, Gemini, Llama).
+A transformer adalah tumpukan lapis. Setiap lapis menggunakan attention untuk membiarkan masing-masing token mengumpulkan informasi dari yang lain tokenLalu memperbaiki representasinya LLM (ChatGPT, Claude, Gemini, Llama).
 </Feedback>
 </Question>
 
 <Question>
-What's inside a single transformer layer?
+Apa yang ada di dalam satu lapis transformer?
 
-<Choice>A single attention head only</Choice>
-<Choice>A complete copy of the entire model</Choice>
-<Choice correct>Attention plus a small neural network</Choice>
-<Choice>Just the embedding lookup</Choice>
+<Choice>Satu attention head saja</Choice>
+<Choice>Salinan lengkap dari seluruh model</Choice>
+<Choice correct>Attention ditambah jaringan saraf kecil</Choice>
+<Choice>Hanya pencarian embedding</Choice>
 
 <Feedback>
-Each transformer layer combines attention (to gather context from other tokens) with a small neural network that processes each token's representation. Stack many of these layers, and the model builds up increasingly sophisticated representations layer by layer. GPT-3 stacks 96 of them.
+Masing-masing transformer layers-action attention (untuk mengumpulkan konteks dari yang lain token) dengan jaringan saraf kecil yang memproses setiap token's representasi. stack banyak lapisan ini, dan model membangun semakin canggih representasi lapis demi lapis. GPT-3 tumpukan 96 dari mereka.
 </Feedback>
 </Question>
 
 <Question>
-How does a transformer's wiring differ from a regular neural network's?
+Bagaimana kabel transformer berbeda dari jaringan saraf biasa?
 
-<Choice>Transformers use no weights of any kind</Choice>
-<Choice>Transformers run fewer layers than NNs</Choice>
-<Choice>Transformers process one token at a time</Choice>
-<Choice correct>Attention picks which info flows where</Choice>
+<Choice>Transformer tidak menggunakan berat apapun</Choice>
+<Choice>Transformer menjalankan lebih sedikit lapisan dari NNs</Choice>
+<Choice>Transformer memproses satu token sekaligus</Choice>
+<Choice correct>Attention mengambil info mana yang mengalir</Choice>
 
 <Feedback>
-In a regular neural network, the connections between neurons are fixed during training — the wiring is decided once. In a transformer, attention dynamically chooses which other tokens to listen to for each input. The same model can route information very differently for different inputs, which is what makes transformers so flexible.
+Dalam jaringan saraf reguler, hubungan antara neuron tetap selama pelatihan kabel diputuskan sekali transformer, attention secara dinamis memilih yang lain token untuk mendengarkan untuk setiap masukan. Model yang sama dapat rute informasi sangat berbeda untuk input yang berbeda, yang membuat transformer Sangat fleksibel.
 </Feedback>
 </Question>
 
 <Question>
-In the chapter's example, the model predicts "Earth" from the surrounding description, even though the word "Earth" never appears in the input. How?
+Dalam contoh bab, model memprediksi "Earth" dari deskripsi sekitarnya, meskipun kata "Earth" tidak pernah muncul dalam masukan. Bagaimana?
 
-<Choice correct>Layers build a representation matching Earth's embedding</Choice>
-<Choice>The model looks up "Earth" in a fixed dictionary</Choice>
-<Choice>The model memorized common children's stories</Choice>
-<Choice>Attention rotates the input vectors into the answer</Choice>
+<Choice correct>Lapisan membangun sebuah representasi yang cocok dengan embedding bumi</Choice>
+<Choice>Model mencari "Earth" dalam kamus tetap</Choice>
+<Choice>Model hafal cerita anak-anak biasa</Choice>
+<Choice>Attention memutar vektor masukan ke dalam jawaban</Choice>
 
 <Feedback>
-Each transformer layer refines the representation of each token using attention to pull in context. By the final layer, the last token's representation encodes "a blue thing belonging to the astronaut, seen in the Martian sky" — which lines up geometrically with the embedding for "Earth". The model never had to see "Earth" spelled out; it just had to assemble a representation pointing at the same spot in embedding space.
+Masing-masing transformer layers-action token menggunakan attention untuk menarik dalam konteks. Dengan lapis akhir, terakhir token's representasi encodes "a blue thing belonging to the astronaut, seen in the Martian sky" Yang berbaris geometris dengan embedding untuk "Earth"Model tidak pernah melihat "Earth" dieja; itu hanya harus merakit representasi menunjuk pada tempat yang sama di embedding ruang.
 </Feedback>
 </Question>
 
 <Question>
-GPT-3 has 96 layers with 96 attention heads on each layer. About how many attention heads run per token, per forward pass?
+GPT-3 memiliki 96 lapisan dengan 96 attention head di setiap lapis. Tentang berapa banyak attention head berjalan per token, per maju?
 
-<Choice>About 96</Choice>
-<Choice>About 192</Choice>
-<Choice correct>About 9,000</Choice>
-<Choice>About a million</Choice>
+<Choice>Sekitar 96</Choice>
+<Choice>Sekitar 192</Choice>
+<Choice correct>Sekitar 9.000</Choice>
+<Choice>Sekitar satu juta</Choice>
 
 <Feedback>
-96 layers × 96 heads per layer ≈ 9,200 attention heads per token, per forward pass. Modern frontier models are significantly larger still. The same simple building block — one transformer layer — repeated many thousands of times is what gives modern LLMs their capability.
+96 lapis × 96 kepala per lapis ▪ 9.200 attention head per tokenModern model paling mutakhir masih jauh lebih besar. blok bangunan sederhana yang sama transformer lapisan å diulang ribuan kali adalah apa yang memberikan modern LLM Kemampuan mereka.
 </Feedback>
 </Question>
 
 <Question>
-A reader claims: "For each transformer layer, we can read what its attention heads are doing — like 'this head finds pronouns, that head finds verbs.'" What's wrong?
+Seorang pembaca mengklaim: "For each transformer layer, we can read what its attention heads are doing — like 'this head finds pronouns, that head finds verbs.'" Apa yang salah?
 
-<Choice>Heads are too small to inspect</Choice>
-<Choice>There's only one head per layer in real models</Choice>
-<Choice>Heads only ever compute predictions</Choice>
-<Choice correct>Heads' internal patterns are usually opaque</Choice>
+<Choice>Kepala terlalu kecil untuk diperiksa</Choice>
+<Choice>Hanya ada satu kepala per lapis dalam model nyata</Choice>
+<Choice>Kepala hanya pernah menghitung prediksi</Choice>
+<Choice correct>Pola internal kepala biasanya buram</Choice>
 
 <Feedback>
-When a transformer is trained, it isn't aiming to produce layers, heads, or representations that make sense to humans. It's just trying to come up with whatever helps it do its training task. The result is internal workings that aren't directly human-readable, even though they consistently produce useful behavior. Understanding what individual heads do is the focus of an active research area called *interpretability*.
+Ketika transformer terlatih, tidak bertujuan untuk menghasilkan lapisan, kepala, atau representasi yang masuk akal bagi manusia. ia hanya mencoba untuk datang dengan bantuan apapun yang dia lakukan untuk melatih. hasilnya adalah pekerjaan internal yang tidak langsung dibaca manusia, meskipun mereka secara konsisten menghasilkan perilaku berguna. memahami apa yang dilakukan setiap kepala adalah fokus dari area penelitian aktif yang disebut *interpretatif*.
 </Feedback>
 </Question>
 
 <Question>
-In a transformer layer, the output of attention is *added back to* the original token representation (a "residual connection"), rather than replacing it. Why?
+Dalam transformer layer, output dari attention adalah *ditambahkan kembali ke* asli token representasi (a "residual connection"), daripada menggantinya.
 
-<Choice correct>To add new info without losing the old</Choice>
-<Choice>To save memory during the forward pass</Choice>
-<Choice>To make the model run somewhat faster</Choice>
-<Choice>To compress the token representations down</Choice>
+<Choice correct>Untuk menambahkan info baru tanpa kehilangan yang lama</Choice>
+<Choice>Untuk menyimpan memori selama lulus maju</Choice>
+<Choice>Untuk membuat model berjalan agak lebih cepat</Choice>
+<Choice>Untuk memampatkan representasi token ke bawah</Choice>
 
 <Feedback>
-Without the residual connection, the new attention output would replace the previous representation — and earlier information could be lost. By *adding* the new info to the existing representation, each layer accumulates knowledge across layers rather than overwriting it. Every layer's job is to refine and extend, not start from scratch.
+Tanpa koneksi residual, baru attention output akan menggantikan representasi sebelumnya dan informasi sebelumnya bisa hilang *menambahkan* info baru untuk representasi yang ada, setiap lapis mengumpulkan pengetahuan di seluruh lapisan daripada menimpanya. Setiap lapis adalah untuk memperbaiki dan memperluas, tidak mulai dari awal.
 
-Residual connections also make training easier. Because the residual path lets each layer's contribution flow more directly to the final answer, every layer has a clearer effect on whether the model gets the prediction right — which makes it easier for gradient descent to figure out how each layer should change. (The same additive pattern repeats after the feedforward block, so every sub-step inside a transformer layer is an additive update.)
+Koneksi residual juga membuat pelatihan lebih mudah. karena jalur sisa memungkinkan kontribusi setiap lapisan mengalir langsung ke jawaban akhir, setiap lapisan memiliki efek yang jelas pada apakah model mendapatkan prediksi yang benar yang membuatnya lebih mudah untuk gradient descent (Pola aditif yang sama berulang setelah blok feedforward, jadi setiap sub-langkah dalam sebuah transformer layer is an aditif update.)
 </Feedback>
 </Question>
 

@@ -1,18 +1,19 @@
 ---
 term: pre-training
 aliases: [pre-train, pre-trains, pre-trained, pretraining, pretrained]
+short: "Tahap pelatihan awal berskala besar yang mengajari model pola umum dari data, misalnya lewat prediksi token."
 firstAppearance: post-training
 ---
 
-**Pre-training** is the first and largest part of training a language model, where it reads an enormous amount of text and learns to predict the next word.
+**Pre-training** adalah bagian pertama dan terbesar dari pelatihan model bahasa, di mana membaca sejumlah besar teks dan belajar untuk memprediksi kata berikutnya.
 
-Nothing in pre-training tells the model to be helpful. It is only ever asked what comes next. Getting good at that means learning grammar, facts, arithmetic, and how people behave, because all of those are needed to guess the next word correctly.
+Tidak ada di pre-training yang memberitahu model untuk membantu. Hanya pernah ditanya apa yang datang berikutnya. Mendapatkan baik pada hal itu berarti belajar tata bahasa, fakta, aritmatika, dan bagaimana orang berperilaku, karena semua itu diperlukan untuk menebak kata berikutnya dengan benar.
 
-What pre-training gives a model:
+Apa pre-training memberikan model:
 
-- **Spelling and grammar** — after enough text, "the cat sat on the" is followed by "mat", not "mat's".
-- **Facts about the world** — it has seen that Everest is 8,849 m often enough to predict it.
-- **How people write** — a recipe, a legal contract, and a forum argument each continue differently.
-- **Reasoning it was never taught** — to predict the last word of a murder mystery, it helps to have worked out who did it.
+- **Ejaan dan tata bahasa** setelah teks yang cukup, "the cat sat on the" diikuti oleh "mat", bukan "mat's".
+- **Fakta tentang dunia** telah melihat bahwa Everest adalah 8.849 m cukup sering untuk memprediksinya.
+- **Bagaimana orang menulis** adalah resep, kontrak hukum, dan argumen forum masing-masing terus berbeda.
+- **Alasan itu tidak pernah diajarkan** untuk memprediksi kata terakhir dari misteri pembunuhan, membantu telah bekerja keluar yang melakukannya.
 
-Pre-training uses almost all of the compute that goes into a model, often more than 99%.
+Pre-training menggunakan hampir semua perhitungan yang masuk ke model, sering lebih dari 99%.

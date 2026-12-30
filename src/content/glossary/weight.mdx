@@ -1,18 +1,19 @@
 ---
 term: weight
-aliases: [weights]
+aliases: [weights, bobot]
+short: "Parameter yang mengatur seberapa besar pengaruh suatu masukan pada komputasi."
 firstAppearance: neurons
 ---
 
-A **weight** is a number inside a neuron that controls how much one of its inputs matters.
+**berat** adalah angka di dalam neuron yang mengontrol seberapa banyak satu input penting.
 
-A neuron multiplies each input by its weight before adding them together — a large weight makes that input strongly affect the output; a weight near zero makes it almost ignored; a negative weight pushes the output the other way.
+Sebuah neuron multiplies setiap input oleh berat badan sebelum menambahkan mereka bersama-sama æ yang besar membuat masukan sangat mempengaruhi keluaran; berat dekat nol membuatnya hampir diabaikan; sebuah berat negatif mendorong keluaran dengan cara lain.
 
-Some examples, from a single weight to billions:
+Beberapa contoh, dari satu berat sampai miliaran:
 
-- **One input** — `output = w · x + b`. The single weight `w` controls how much `x` matters.
-- **A small neuron with three inputs** — weights `(2, 0.1, −1)` mean the neuron cares a lot about the first input, barely cares about the second, and gets pushed in the opposite direction by the third.
-- **A neural-network layer** — every connection from one layer to the next has its own weight. Stack a few of these and you have thousands of weights.
-- **GPT-3** — about 175 billion weights, each one nudged during training until the model is good at predicting the next word.
+- **Satu masukan** — `output = w · x + b`Berat tunggal `w` mengontrol berapa banyak `x` penting.
+- **Neuron kecil dengan tiga input** berat `(2, 0.1, −1)` berarti neuron peduli banyak tentang masukan pertama, hampir tidak peduli tentang kedua, dan mendapat mendorong ke arah yang berlawanan dengan ketiga.
+- **undo-type** setiap koneksi dari satu lapis ke lapisan berikutnya memiliki berat badan sendiri.
+- **GPT-3** sekitar 175 miliar berat badan, masing-masing mendorong selama pelatihan sampai model baik dalam memprediksi kata berikutnya.
 
-Weights, together with biases, are the parameters of a model.
+Berat, bersama dengan prasangka, adalah parameter model.

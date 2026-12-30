@@ -106,14 +106,14 @@ export function UnigramPredictor() {
 
   return (
     <WidgetContainer
-      title="Unigram Predictor"
-      description="What if you always guessed the most common English word?"
+      title="Prediktor Unigram"
+      description="Bagaimana jika kamu selalu menebak kata bahasa Inggris yang paling umum?"
       onReset={resetState}
     >
       {/* Frequency chart */}
       <div className="mb-4">
         <div className="mb-2 text-xs font-medium text-muted">
-          Top 10 most common English words
+          Top 10 bahasa Inggris paling umum kata
         </div>
         <div className="space-y-1">
           {TOP_WORDS.map((w) => (
@@ -144,10 +144,10 @@ export function UnigramPredictor() {
             <>
               <div className="flex items-center justify-between text-xs text-muted">
                 <span>
-                  Sentence {predictIdx + 1} of {SENTENCES.length}
+                  Kalimat {predictIdx + 1} dari {SENTENCES.length}
                 </span>
                 <span className="font-mono">
-                  Correct: {correctCount}/{predictResults.length}
+                  Benar: {correctCount}/{predictResults.length}
                 </span>
               </div>
 
@@ -157,7 +157,7 @@ export function UnigramPredictor() {
               </div>
 
               <div className="text-center text-xs text-muted">
-                Model always predicts: <span className="font-mono font-bold text-foreground">&ldquo;{prediction}&rdquo;</span>
+                Model selalu memprediksi: <span className="font-mono font-bold text-foreground">“{prediction}”</span>
               </div>
 
               {!showPrediction ? (
@@ -165,17 +165,17 @@ export function UnigramPredictor() {
                   onClick={handlePredict}
                   className="w-full rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
                 >
-                  See Prediction
+                  Lihat Prediksi
                 </button>
               ) : (
                 <div className="space-y-2">
                   {correctAnswers.includes(sentence.answer) ? (
                     <div className="flex items-center gap-2 rounded-md bg-green-50 px-3 py-2 text-sm font-medium text-green-700">
-                      <span>&#10003;</span> Lucky! The answer was &ldquo;{sentence.answer}&rdquo;
+                      <span>&#10003;</span> Beruntung, jawabannya adalah{sentence.answer}”
                     </div>
                   ) : (
                     <div className="rounded-md bg-error/10 px-3 py-2 text-sm text-error">
-                      &#10007; Wrong. The answer was &ldquo;{sentence.answer}&rdquo;, not &ldquo;the&rdquo;.
+                      Jawabannya salah{sentence.answer}Bukan “the”.
                     </div>
                   )}
                   {predictIdx + 1 < SENTENCES.length && (
@@ -183,7 +183,7 @@ export function UnigramPredictor() {
                       onClick={handleNextSentence}
                       className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
                     >
-                      Next
+                      Berikutnya
                     </button>
                   )}
                 </div>
@@ -191,30 +191,30 @@ export function UnigramPredictor() {
             </>
           ) : (
             <div className="text-center text-sm text-muted">
-              Done! The unigram model got{" "}
-              <span className="font-bold text-foreground">{correctCount}</span> out of{" "}
+              Model unigram mendapat{" "}
+              <span className="font-bold text-foreground">{correctCount}</span> dari{" "}
               <span className="font-bold text-foreground">{SENTENCES.length}</span>{" "}
-              right. Not great.
+              Tidak bagus.
             </div>
           )}
         </div>
       ) : (
         <div className="space-y-3">
           <div className="text-xs text-muted">
-            The unigram model generates text by always picking the most common word.
+            Model unigram menghasilkan teks dengan selalu memilih kata yang paling umum.
           </div>
           <div className="flex gap-2">
             <button
               onClick={handleGenerate}
               className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
             >
-              {isGenerating ? "Stop" : "Generate Text"}
+              {isGenerating ? "Berhenti" : "Hasilkan Teks"}
             </button>
             <button
               onClick={handleClear}
               className="rounded-md border border-border px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
             >
-              Clear
+              Hapus
             </button>
           </div>
           {generatedWords.length > 0 && (
@@ -223,7 +223,7 @@ export function UnigramPredictor() {
                 {generatedWords.join(" ")}
               </div>
               <div className="text-xs text-muted">
-                {generatedWords.length} words generated. Riveting stuff.
+                {generatedWords.length} Kata-kata yang dihasilkan.
               </div>
             </>
           )}

@@ -25,8 +25,8 @@ export function RepeatedTurns() {
 
   return (
     <WidgetContainer
-      title="The conversation goes back every time"
-      description="Step through the replies, and watch the prompt grow."
+      title="Percakapan kembali setiap kali"
+      description="Langkah melalui jawaban, dan menonton prompt tumbuh."
       onReset={() => {
         setIndex(0);
         setView("raw");
@@ -49,7 +49,7 @@ export function RepeatedTurns() {
                 : "border-border text-muted hover:bg-foreground/5"
             }`}
           >
-            {v === "raw" ? "As text" : "As messages"}
+            {v === "raw" ? "Sebagai teks" : "Sebagai pesan"}
           </button>
         ))}
       </div>
@@ -59,7 +59,7 @@ export function RepeatedTurns() {
           <div className="mt-5 overflow-hidden rounded-lg border border-widget-border">
             <div className="border-b border-widget-border bg-surface px-4 py-2">
               <span className="text-xs font-bold uppercase tracking-widest text-muted">
-                The prompt
+                prompt
               </span>
             </div>
             <div className="whitespace-pre-wrap bg-surface px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
@@ -72,7 +72,7 @@ export function RepeatedTurns() {
           <div className="mt-4 overflow-hidden rounded-lg border border-accent/40">
             <div className="border-b border-accent/30 bg-accent/10 px-4 py-2">
               <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                The completion
+                completion
               </span>
             </div>
             <div className="whitespace-pre-wrap bg-accent/5 px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
@@ -96,8 +96,8 @@ export function RepeatedTurns() {
 
       <p className="mt-4 text-base leading-relaxed text-foreground">
         {index === 0
-          ? "The first reply in a conversation. Nothing has been sent before, so the whole prompt is new."
-          : "The model kept nothing from last time. Its own earlier replies are in the prompt because the harness put them there, along with everything else that has been said."}
+          ? "Jawaban pertama dalam percakapan. jadi prompt baru."
+          : "Model tidak menyimpan apa-apa dari terakhir kali. Jawaban sebelumnya sendiri berada di prompt karena harness menempatkan mereka di sana, bersama dengan segala sesuatu yang telah dikatakan."}
       </p>
     </WidgetContainer>
   );

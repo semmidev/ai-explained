@@ -36,7 +36,7 @@ const DEFAULT_DESCRIPTION =
 const VALUE_EXAMPLES: Example[] = [
   {
     id: "winner",
-    label: "A clear value",
+    label: "Nilai yang jelas",
     words: ["I", "dropped", "the", "glass", "and", "it", "broke", "."],
     asker: 5,
     query: "the thing being referred to",
@@ -47,7 +47,7 @@ const VALUE_EXAMPLES: Example[] = [
   },
   {
     id: "split",
-    label: "An even split",
+    label: "Bobot seimbang",
     words: ["The", "cat", "and", "the", "dog", "were", "napping", "when", "it", "woke", "up", "."],
     asker: 8,
     query: "the thing being referred to",
@@ -58,7 +58,7 @@ const VALUE_EXAMPLES: Example[] = [
   },
   {
     id: "lean",
-    label: "A leaning blend",
+    label: "Bobot condong ke satu token",
     words: ["The", "cat", "watched", "the", "dog", ",", "and", "then", "it", "pounced", "."],
     asker: 9,
     query: "an animal, likely one like a cat that is known to pounce",
@@ -81,7 +81,7 @@ const ARC_HUE = 240;
 
 export function AttentionValues({
   examples = VALUE_EXAMPLES,
-  title = "Gathering the Value",
+  title = "Menggabungkan Value",
   description = DEFAULT_DESCRIPTION,
 }: {
   examples?: Example[];
@@ -185,7 +185,7 @@ export function AttentionValues({
             <span className="text-base font-medium text-foreground">{example.query}</span>
           </div>
           <div className="mt-1 pl-14 text-xs text-muted">
-            what &ldquo;{example.words[example.asker]}&rdquo; is looking for in the other tokens
+            apa yang terjadi?{example.words[example.asker]}Yang sedang mencari di token lainnya
           </div>
         </div>
 
@@ -224,8 +224,8 @@ export function AttentionValues({
                 token
               </div>
               <div className="flex h-10 items-center justify-end border-b border-border px-2 text-[10px] font-semibold uppercase tracking-normal text-muted sm:px-3 sm:tracking-wide">
-                <span className="sm:hidden">score</span>
-                <span className="hidden sm:inline">match&nbsp;score</span>
+                <span className="sm:hidden">skor</span>
+                <span className="hidden sm:inline">skor pertandingan</span>
               </div>
               <div className="flex h-10 items-center justify-end px-2 text-[10px] font-semibold uppercase tracking-normal text-accent sm:px-3 sm:tracking-wide">
                 softmax
@@ -274,12 +274,12 @@ export function AttentionValues({
         {/* Contributing values: each shows the key that earned its match and
             the value it hands over, so the softmax share follows from the key. */}
         <div className="flex flex-col gap-2">
-          <div className="text-xs font-semibold uppercase tracking-wide text-muted">How each value matches</div>
+          <div className="text-xs font-semibold uppercase tracking-wide text-muted">Bagaimana masing-masing nilai cocok</div>
           <div className="flex flex-wrap gap-2">
             {contributors.map((i) => (
               <div key={i} className="min-w-[13rem] flex-1 rounded-lg border border-indigo-400/50 bg-indigo-50 px-3 py-2 text-sm dark:bg-indigo-950/40">
                 <div className="flex items-baseline justify-between gap-2 border-b border-indigo-400/30 pb-1">
-                  <span className="font-bold text-indigo-700 dark:text-indigo-300">&ldquo;{example.words[i]}&rdquo;</span>
+                  <span className="font-bold text-indigo-700 dark:text-indigo-300">“{example.words[i]}”</span>
                   <span className="font-mono text-sm font-bold text-accent">{pct(weightByIndex.get(i) ?? 0)}</span>
                 </div>
                 <div className="mt-1 flex items-baseline gap-2 text-foreground">
@@ -298,7 +298,7 @@ export function AttentionValues({
         {/* Combined value */}
         <div className="rounded-lg border-2 border-accent bg-accent/10 px-4 py-3 text-center">
           <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted">
-            What &ldquo;{example.words[example.asker]}&rdquo; gathered
+            Informasi yang diperoleh “{example.words[example.asker]}”
           </div>
           <div className="text-lg font-medium text-foreground">{example.result}</div>
         </div>

@@ -39,7 +39,7 @@ export function ChapterNav({ slug }: { slug: string }) {
           href={`/${prev.slug}`}
           className="self-start text-sm text-muted transition-colors hover:text-accent-dark"
         >
-          ← Previous: <span className="font-medium">{prev.title}</span>
+          ← Sebelumnya: <span className="font-medium">{prev.title}</span>
         </Link>
       )}
     </nav>
@@ -56,12 +56,12 @@ function UpNextPart({ part, number }: { part: LearningPart; number: number }) {
 
   return (
     <section
-      aria-label={`Up next: Part ${number}`}
+      aria-label={`Selanjutnya, Bagian ${number}`}
       className="rounded-2xl border p-6 sm:p-8"
       style={{ backgroundColor: `${part.accent}0d`, borderColor: `${part.accent}40` }}
     >
       <div className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: part.ink }}>
-        Up next · Part {number}
+        Selanjutnya · Bagian {number}
       </div>
       <h2 className="mt-1 text-2xl font-bold text-foreground">{part.title}</h2>
       <p className="mt-1 max-w-2xl text-muted">{part.promise}</p>
@@ -81,7 +81,7 @@ function UpNextPart({ part, number }: { part: LearningPart; number: number }) {
         className="mt-6 inline-block rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90"
         style={{ backgroundColor: part.ink }}
       >
-        Start Part {number}: {first.title} →
+        Mulai Bagian {number}: {first.title} →
       </Link>
     </section>
   );
@@ -93,7 +93,7 @@ function UpNextChapter({ chapter, part }: { chapter: Chapter; part?: LearningPar
   return (
     <Link
       href={`/${chapter.slug}`}
-      aria-label={`Up next: ${label}, ${chapter.title}`}
+      aria-label={`Selanjutnya, ${label}, ${chapter.title}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row"
     >
       {part && (
@@ -120,7 +120,7 @@ function UpNextChapter({ chapter, part }: { chapter: Chapter; part?: LearningPar
           className="mt-4 self-start rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm"
           style={part && { backgroundColor: part.ink }}
         >
-          Continue →
+          Lanjut →
         </span>
       </div>
     </Link>
@@ -129,13 +129,12 @@ function UpNextChapter({ chapter, part }: { chapter: Chapter; part?: LearningPar
 
 function EndOfTutorialSoFar() {
   return (
-    <section aria-label="End of the tutorial so far">
+    <section aria-label="Akhir tutorial">
       <h2 className="text-2xl font-bold text-foreground">
-        You&apos;ve reached the end of the tutorial, for now
+        Kamu sudah sampai di akhir tutorial
       </h2>
       <p className="mt-1 text-muted">
-        There are more chapters on the way, covering the ideas behind
-        today&apos;s cutting-edge models.
+        Bab berikutnya akan membahas gagasan di balik model AI mutakhir.
       </p>
       <NewChaptersSignup />
     </section>

@@ -7,17 +7,17 @@ import { chapterMetadata } from "./chapter-metadata";
 describe("getChapterRefLabel", () => {
   it("labels a main chapter with its 1-based position", () => {
     // computation is the first main chapter, next-word-prediction the sixth.
-    expect(getChapterRefLabel(getChapter("computation")!)).toBe("Chapter 1");
-    expect(getChapterRefLabel(getChapter("next-word-prediction")!)).toBe("Chapter 6");
+    expect(getChapterRefLabel(getChapter("computation")!)).toBe("Bab 1");
+    expect(getChapterRefLabel(getChapter("next-word-prediction")!)).toBe("Bab 6");
   });
 
   it("labels the intro chapter by title, since it isn't numbered", () => {
-    expect(getChapterRefLabel(getChapter("introduction")!)).toBe("Introduction");
+    expect(getChapterRefLabel(getChapter("introduction")!)).toBe("Pendahuluan");
   });
 
   it("labels appendix chapters as appendices", () => {
-    expect(getChapterRefLabel(getChapter("appendix-pytorch")!)).toBe("Appendix A1");
-    expect(getChapterRefLabel(getChapter("glossary")!)).toBe("Appendix A2");
+    expect(getChapterRefLabel(getChapter("appendix-pytorch")!)).toBe("Lampiran A1");
+    expect(getChapterRefLabel(getChapter("glossary")!)).toBe("Lampiran A2");
   });
 });
 
@@ -31,14 +31,14 @@ describe("searchTitle", () => {
 
   it("is what the page title and link previews use", () => {
     const meta = chapterMetadata("transformers");
-    expect(meta.title).toBe("Transformers: How LLMs Work Inside");
-    expect(meta.openGraph?.title).toBe("Transformers: How LLMs Work Inside");
+    expect(meta.title).toBe("Transformer — Cara Kerja LLM");
+    expect(meta.openGraph?.title).toBe("Transformer — Cara Kerja LLM");
   });
 });
 
 /**
  * Every way `text` refers a reader to a chapter that isn't published: a `<Ch>`,
- * a link, its number ("Chapter 31"), or its name ("the Context chapter").
+ * a link, its number ("Bab 31"), or its name ("the Context chapter").
  */
 function findUnpublishedChapterRefs(text: string): string[] {
   const badChSlugs = [...text.matchAll(/<Ch\s+slug=["']([^"']+)["']/g)]
@@ -70,7 +70,7 @@ function readerFacingFiles(): string[] {
       path.join("notebooks", `${c.slug}.ipynb`),
     ]);
   const sources = readdirSync("src", { recursive: true, encoding: "utf8" })
-    .filter((f) => /\.(mdx|tsx?)$/.test(f) && !f.endsWith(".test.ts"))
+    .filter((f) => /\.(mdx|tsx?)$/.test(f) && !f.endsWith(".test.ts") && !f.endsWith(".generated.ts"))
     .map((f) => path.join("src", f));
   const notebooks = readdirSync("notebooks")
     .filter((f) => f.endsWith(".ipynb"))
@@ -99,7 +99,7 @@ describe("references to unpublished chapters", () => {
   it.each([
     '<Ch slug="agents" />',
     "[agents](/agents)",
-    "as Chapter 3 shows",
+    "as Bab 3 shows",
     "the post-training chapter",
   ])("allows %s", (text) => {
     expect(findUnpublishedChapterRefs(text)).toEqual([]);

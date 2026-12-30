@@ -1,17 +1,18 @@
 ---
 term: RoPE
 aliases: [rotary position embeddings, rotary positional embeddings, rotary position embedding]
+short: "Rotary Position Embedding, teknik yang memakai rotasi vektor query dan key untuk memasukkan informasi posisi ke perhitungan attention."
 firstAppearance: positions
 ---
 
-**RoPE** (Rotary Position Embeddings) is a positional encoding that gives each token a sense of position by rotating its query and key vectors by an angle proportional to where it sits in the sequence.
+**RoPE** (PosisiRotary Embedding) adalah positional encoding yang memberikan masing-masing token rasa posisi dengan berputar nya query dan vektor key oleh sudut proporsional ke tempat duduk dalam urutan.
 
-The clever part: when two rotated vectors are matched by dot product, the result depends only on the *angle between them* — which depends only on the tokens' *distance apart*, not on their absolute positions. Tokens close together produce a high dot product; tokens far apart produce a low one, automatically. Each attention head can adjust how quickly the rotation accumulates with position, giving it control over how sharply attention falls off with distance.
+Bagian yang cerdas: ketika dua vektor diputar cocok dengan hasil kali titik, hasilnya hanya tergantung pada *sudut di antara mereka* Yang hanya tergantung pada token' *terpisah jarak*, tidak pada posisi absolut mereka. Token (Dan buah-buahan yang banyak) hasil kali titik; token terpisah jauh menghasilkan yang rendah, secara otomatis. Masing-masing attention head dapat menyesuaikan seberapa cepat rotasi menumpuk dengan posisi, memberikan kendali atas seberapa tajam attention Jatuh dari jarak.
 
-Some examples:
+Beberapa contoh:
 
-- **Speed 30° per position** — neighbouring tokens have similar angles (high dot product), but a token 12 positions away has rotated 360°, so its dot product drops sharply.
-- **Multiple rotation speeds** — RoPE uses many pairs of dimensions rotating at different rates; fast pairs handle short-range attention, slow pairs handle long-range, and each head can mix them however it likes.
-- **Used in Llama, Mistral, Gemma, Qwen, DeepSeek** — nearly every frontier open-weight model today uses RoPE.
+- **Kecepatan 30° per posisi** tetangga token memiliki sudut serupa (tinggi hasil kali titik), tetapi token 12 posisi pergi telah berputar 360°, sehingga hasil kali titik turun tajam.
+- **Kecepatan rotasi ganda** ¤ RoPE menggunakan banyak pasang dimensi berputar pada tingkat yang berbeda; pasangan cepat menangani jangka pendek attention, pasangan lambat menangani jarak panjang, dan masing-masing kepala dapat mencampur mereka sesuai dengan keinginan.
+- **Digunakan di Llama, Mistral, Gemma, Qwen, Deepseek** hampir setiap model kelas terbuka hari ini menggunakan RoPE.
 
-RoPE encodes distance but not direction, so it's almost always paired with causal masking (each token attends only to tokens before it).
+RoPE mengkodekan jarak tetapi tidak arah, sehingga hampir selalu dipasangkan dengan causal masking (ach token menghadiri hanya ke token sebelum itu).

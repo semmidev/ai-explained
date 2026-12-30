@@ -6,12 +6,12 @@ test.describe("Chapter 1: Computation", () => {
   });
 
   test("renders chapter title and key prose", async ({ page }) => {
-    await expect(page.locator("h1")).toContainText("Computation");
+    await expect(page.locator("h1")).toContainText("Komputasi");
     await expect(
-      page.getByRole("heading", { name: "Thinking Is a Function" }),
+      page.getByRole("heading", { name: "Berpikir sebagai Fungsi" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Functions with Knobs" }),
+      page.getByRole("heading", { name: "Fungsi dengan Pengatur" }),
     ).toBeVisible();
   });
 
@@ -23,7 +23,7 @@ test.describe("Chapter 1: Computation", () => {
     }) => {
       const sidebar = page.locator("nav.w-64");
       const sectionLink = sidebar.getByRole("link", {
-        name: "Functions with Knobs",
+        name: "Fungsi dengan Pengatur",
       });
       await expect(sectionLink).not.toHaveAttribute("aria-current");
 
@@ -31,7 +31,7 @@ test.describe("Chapter 1: Computation", () => {
 
       await expect(page).toHaveURL("/computation#functions-with-knobs");
       await expect(
-        page.getByRole("heading", { name: "Functions with Knobs" }),
+        page.getByRole("heading", { name: "Fungsi dengan Pengatur" }),
       ).toBeInViewport();
       await expect(sectionLink).toHaveAttribute("aria-current", "location");
     });
@@ -41,16 +41,16 @@ test.describe("Chapter 1: Computation", () => {
     }) => {
       const sidebar = page.locator("nav.w-64");
       const quizLink = sidebar.getByRole("link").last();
-      await expect(quizLink).toHaveText("Quiz");
+      await expect(quizLink).toHaveText("Kuis");
 
       await quizLink.click();
       await expect(quizLink).toHaveAttribute("aria-current", "location");
 
-      await sidebar.getByRole("link", { name: "Try it in PyTorch" }).click();
+      await sidebar.getByRole("link", { name: "Coba di PyTorch" }).click();
 
       await expect(page).toHaveURL("/computation#try-it-in-pytorch");
       await expect(
-        page.getByRole("link", { name: /Open in Google Colab/ }),
+        page.getByRole("link", { name: /Buka di Google Colab/ }),
       ).toBeInViewport();
     });
 
@@ -60,9 +60,9 @@ test.describe("Chapter 1: Computation", () => {
       // Tall enough that the last two entries share the final screen.
       await page.setViewportSize({ width: 1280, height: 2400 });
       const sidebar = page.locator("nav.w-64");
-      const quizLink = sidebar.getByRole("link", { name: "Quiz" });
+      const quizLink = sidebar.getByRole("link", { name: "Kuis" });
       const pytorchLink = sidebar.getByRole("link", {
-        name: "Try it in PyTorch",
+        name: "Coba di PyTorch",
       });
 
       await quizLink.click();
@@ -76,17 +76,17 @@ test.describe("Chapter 1: Computation", () => {
     test("chapter menu switches to another chapter", async ({ page }) => {
       const sidebar = page.locator("nav.w-64");
       const chapterMenu = sidebar.getByRole("button", {
-        name: "Switch chapter",
+        name: "Pilih bab",
       });
-      await expect(chapterMenu).toContainText("Computation");
+      await expect(chapterMenu).toContainText("Komputasi");
 
       await chapterMenu.click();
-      await page.getByRole("link", { name: /Neural Networks/ }).click();
+      await page.getByRole("link", { name: /Jaringan Saraf/ }).click();
 
       await expect(page).toHaveURL("/neurons");
-      await expect(chapterMenu).toContainText("Neural Networks");
+      await expect(chapterMenu).toContainText("Jaringan Saraf");
       await expect(
-        sidebar.getByRole("link", { name: "Three Neurons Solve XOR" }),
+        sidebar.getByRole("link", { name: "Tiga Neuron untuk Memecahkan XOR" }),
       ).toBeVisible();
     });
 
@@ -96,7 +96,7 @@ test.describe("Chapter 1: Computation", () => {
       await page.goto("/introduction");
       const sidebar = page.locator("nav.w-64");
       await expect(
-        sidebar.getByRole("link", { name: /Neural Networks/ }),
+        sidebar.getByRole("link", { name: /Jaringan Saraf/ }),
       ).toBeVisible();
     });
   });
@@ -105,14 +105,14 @@ test.describe("Chapter 1: Computation", () => {
     const nextLink = page.locator('a[href="/optimization"]').last();
     await nextLink.scrollIntoViewIfNeeded();
     await expect(nextLink).toBeVisible();
-    await expect(nextLink).toContainText("Optimization");
+    await expect(nextLink).toContainText("Optimasi");
   });
 
   for (const widgetTitle of [
-    "Numbers Everywhere",
-    "The Function Machine",
-    "Parameter Playground",
-    "Lookup Table Explosion",
+    "Angka di Mana-Mana",
+    "Mesin Fungsi",
+    "Eksperimen Parameter",
+    "Seberapa Besar Tabel Pencarian?",
   ]) {
     test(`widget renders: ${widgetTitle}`, async ({ page }) => {
       const widget = page
@@ -126,17 +126,17 @@ test.describe("Chapter 1: Computation", () => {
   test("Numbers Everywhere widget reset button works", async ({ page }) => {
     const widget = page
       .locator(".widget-container")
-      .filter({ hasText: "Numbers Everywhere" })
+      .filter({ hasText: "Angka di Mana-Mana" })
       .first();
     await expect(widget).toBeVisible({ timeout: 15000 });
 
     // Type into the text input and verify the value changes
-    const textInput = widget.getByPlaceholder("Type something...");
+    const textInput = widget.getByPlaceholder("Ketik sesuatu...");
     await textInput.fill("changed");
     await expect(textInput).toHaveValue("changed");
 
     // Click reset, verify text returns to default "Hello!"
-    await widget.getByRole("button", { name: "Reset" }).click();
+    await widget.getByRole("button", { name: "Atur Ulang Simulasi" }).click();
     await expect(textInput).toHaveValue("Hello!");
   });
 });

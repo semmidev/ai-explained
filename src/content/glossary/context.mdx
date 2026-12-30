@@ -1,18 +1,19 @@
 ---
 term: context
-aliases: [contexts, context window, context windows]
+aliases: [contexts, context window, context windows, konteks]
+short: "Urutan token yang tersedia bagi model saat menghitung prediksi berikutnya."
 firstAppearance: next-word-prediction
 ---
 
-A **context** is the surrounding tokens a language model uses when making a prediction.
+**konteks** adalah token sekitar model bahasa yang digunakan ketika membuat prediksi.
 
-When a language model predicts the next word, it doesn't just look at the previous word — it looks at all the tokens leading up to that point. Those tokens are its context. The maximum number of tokens it can use at once is called the *context window*; bigger windows let the model use longer-range information.
+Ketika model bahasa memprediksi kata berikutnya, ia tidak hanya melihat pada kata sebelumnya ia melihat semuanya token yang menuju ke titik itu token adalah konteksnya. Jumlah maksimum dari token dapat digunakan sekaligus disebut *jendela konteks*; jendela yang lebih besar memungkinkan model menggunakan informasi jarak panjang.
 
-Some examples:
+Beberapa contoh:
 
-- **A bigram model** — context is one token: just the previous word.
-- **An n-gram model** — context is the previous n−1 tokens. A few words at most.
-- **GPT-2** — context window of 1024 tokens. Enough for a few paragraphs.
-- **GPT-4** — context window of 128 000 tokens in the largest variant. Long enough to hold a small book.
+- **Model bigram** adalah satu token: hanya kata sebelumnya.
+- Konteks **Model n-gram** adalah sebelumnya n○1 token.
+- **GPT-2**, jendela konteks 1024 token. , Cukup untuk beberapa paragraf.
+- **GPT-4** — jendela konteks 128 000 token cukup lama untuk memegang sebuah buku kecil.
 
-Bigger context windows are expensive: vanilla attention's cost grows with the square of sequence length, so doubling the context roughly quadruples the compute (unless you use clever tricks — modern long-context models use techniques like sliding-window attention or linear-attention variants to avoid the full quadratic cost).
+Lebih Besar jendela konteks mahal: vanili attentionBiayanya bertambah dengan panjang sekuen, jadi dua kali lipat konteks kira-kira empat kali lipat perhitungan (kecuali kamu menggunakan trik cerdas ▪ model teks lama modern menggunakan teknik seperti angin geser attention atau varian linear-attensi untuk menghindari biaya kuadrat penuh).

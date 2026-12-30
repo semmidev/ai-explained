@@ -1,17 +1,18 @@
 ---
 term: skill
 aliases: [skills]
+short: "Petunjuk untuk menangani jenis tugas tertentu yang dapat diambil model ketika diperlukan."
 firstAppearance: agents
 ---
 
-A **skill** is a document of instructions that a model can fetch when it decides the job needs them.
+**skill** adalah dokumen dari instruksi yang dapat diambil model ketika memutuskan pekerjaan membutuhkan mereka.
 
-The model is shown a list of skill names with one line each on when they apply. The model then asks for the full skill instructions only when that skill looks relevant. A skill will often contain instructions for using a tool, and describe personal customizations to how you want the model to do particular tasks.
+Model ditampilkan daftar skill nama dengan satu baris pada setiap ketika mereka menerapkan. Model kemudian meminta penuh skill instruksi hanya ketika itu skill Terlihat relevan skill akan sering berisi instruksi untuk menggunakan tool, dan jelaskan kustomisasi pribadi untuk bagaimana kamu ingin model melakukan tugas-tugas tertentu.
 
-Examples of skills include:
+Contoh skill termasuk:
 
-- **Using the ticketing system at work** — what each field means and what a well-formed query looks like, so the model can drive a tool that did not exist when it was trained.
-- **Filing an expense claim** — which form to open in the finance system, what to attach to it, and who approves what.
-- **Drawing a chart** — which plotting library to call, plus the house colours and labelling rules to pass it.
-- **Booking travel** — how to search the booking tool, and which fares count as inside company policy.
-- **Writing in your voice** — a short style guide, fetched whenever the model drafts something for you: British spelling, short sentences, no exclamation marks.
+- **Menggunakan sistem tiket di tempat kerja** apa arti setiap bidang dan bagaimana rupa query yang baik, sehingga model dapat mengendarai tool yang tidak ada ketika dilatih.
+- **Mengisi klaim biaya** yang membentuk untuk membuka dalam sistem keuangan, apa yang harus melekat padanya, dan siapa yang menyetujui apa.
+- **Menggambar bagan** yang merencanakan perpustakaan untuk menelepon, ditambah warna rumah dan labeling aturan untuk melewatinya.
+- **Booking perjalanan** bagaimana untuk mencari tool, dan yang tarif dihitung sebagai dalam kebijakan perusahaan.
+- **Menulis dalam suara kamu** panduan gaya pendek, diambil setiap kali model draft sesuatu untuk kamu: Ejaan Inggris, kalimat pendek, tidak ada tanda seru.

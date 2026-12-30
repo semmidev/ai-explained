@@ -10,8 +10,8 @@ const CENTER = { x: 98, y: 86 };
 const R = 52;
 const STATIONS = [
   { label: "think", deg: 0 },
-  { label: "use a tool", deg: 120 },
-  { label: "check result", deg: 240 },
+  { label: "gunakan tool", deg: 120 },
+  { label: "hasil pemeriksaan", deg: 240 },
 ];
 const LIST_X = 192;
 const LIST_Y0 = 62;
@@ -60,7 +60,7 @@ export function AgentsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="ag"
       css={css}
-      label="An agent cycling through think, use a tool, and check result, ticking off tasks on a to-do list"
+      label="Seorang agen bersepeda melalui berpikir, menggunakan tool, dan hasil pemeriksaan, berdetak off tugas pada daftar to-do"
     >
       <circle cx={CENTER.x} cy={CENTER.y} r={R} fill="none" stroke="#cbd5e1" strokeWidth={2} strokeDasharray="3 4" />
       <text x={CENTER.x} y={CENTER.y + 5} fontSize={14} textAnchor="middle" fill="#334155" fontWeight={700} fontFamily="var(--font-geist-mono)">

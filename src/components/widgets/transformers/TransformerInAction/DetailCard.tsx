@@ -49,13 +49,13 @@ export function DetailCard({
           {layerLabel} · {focalToken.token}
         </div>
         <div className="mb-3 italic text-muted">
-          This head doesn&apos;t pull anything for this token. Its representation is unchanged from the previous layer.
+          Kepala ini tidak menarik apa-apa untuk token. representasinya tidak berubah dari lapis sebelumnya.
         </div>
 
         {previousRep && (
           <div className="mb-3 rounded border-l-4 border-amber-400 bg-amber-50 px-3 py-2 dark:bg-amber-900/20">
             <div className="text-xs font-medium uppercase tracking-wider text-amber-900 dark:text-amber-300">
-              Previous Representation
+              Representasi Sebelumnya
             </div>
             <div className="mt-1 font-medium">{previousRep}</div>
           </div>
@@ -64,7 +64,7 @@ export function DetailCard({
         {outputRep && (
           <div className="rounded border-l-4 border-green-500 bg-green-50 px-3 py-2 dark:bg-green-900/20">
             <div className="text-xs font-medium uppercase tracking-wider text-green-900 dark:text-green-300">
-              New Representation
+              Representasi Baru
             </div>
             <div className="mt-1 font-medium">{outputRep}</div>
           </div>
@@ -85,7 +85,7 @@ export function DetailCard({
           source of truth in the data file. */}
       <div className="mb-3 rounded border-l-4 border-amber-400 bg-amber-50 px-3 py-2 dark:bg-amber-900/20">
         <div className="text-xs font-medium uppercase tracking-wider text-amber-900 dark:text-amber-300">
-          Previous Representation
+          Representasi Sebelumnya
         </div>
         <div className="mt-1 font-medium">{previousRep ?? card.inputRep}</div>
       </div>
@@ -94,7 +94,7 @@ export function DetailCard({
       {outputRep && (
         <div className="mb-3 rounded border-l-4 border-green-500 bg-green-50 px-3 py-2 dark:bg-green-900/20">
           <div className="text-xs font-medium uppercase tracking-wider text-green-900 dark:text-green-300">
-            New Representation
+            Representasi Baru
           </div>
           <div className="mt-1 font-medium">{outputRep}</div>
         </div>
@@ -104,7 +104,7 @@ export function DetailCard({
       {card.kind === "content" ? (
         <div className="mb-3">
           <div className="text-xs font-medium uppercase tracking-wider text-muted">
-            Looking for
+            Mencari
           </div>
           <div className="rounded bg-blue-50 px-2 py-1 dark:bg-blue-900/30">
             {card.query}
@@ -114,18 +114,18 @@ export function DetailCard({
         <div className="mb-3 flex flex-col gap-2">
           <div>
             <div className="text-xs font-medium uppercase tracking-wider text-muted">
-              Looking for
+              Mencari
             </div>
             <div className="rounded bg-blue-50 px-2 py-1 dark:bg-blue-900/30">
-              anything
+              apapun
             </div>
           </div>
           <div>
             <div className="text-xs font-medium uppercase tracking-wider text-muted">
-              Position bias
+              Kepunahan posisi
             </div>
             <div className="rounded bg-blue-50 px-2 py-1 dark:bg-blue-900/30">
-              very close
+              sangat dekat
             </div>
           </div>
         </div>
@@ -135,7 +135,7 @@ export function DetailCard({
       {card.pulls.length > 0 && (
         <div className="mb-3">
           <div className="mb-1 text-xs font-medium uppercase tracking-wider text-muted">
-            Paying attention to
+            Membayar attention ke
           </div>
           {/* Phones: one small card per token. The four-column table squeezes
               the Value column to a word per line at phone width. */}
@@ -167,7 +167,7 @@ export function DetailCard({
                 <th className="px-2 py-1 font-medium">Token</th>
                 <th className="px-2 py-1 font-medium">Key</th>
                 <th className="px-2 py-1 font-medium">Value</th>
-                <th className="px-2 py-1 text-right font-medium">Weight</th>
+                <th className="px-2 py-1 text-right font-medium">Berat</th>
               </tr>
             </thead>
             <tbody>

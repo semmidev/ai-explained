@@ -1,18 +1,19 @@
 ---
 term: sigmoid
 aliases: [sigmoids]
+short: "Fungsi berbentuk S yang memetakan masukan ke nilai di antara 0 dan 1."
 firstAppearance: neurons
 ---
 
-A **sigmoid** is an S-shaped function that smoothly squashes any number into the range 0 to 1.
+A **sigmoid** adalah fungsi berbentuk S yang lancar squashes nomor apapun ke dalam jangkauan 0 sampai 1.
 
-Large positive inputs become close to 1; large negative inputs become close to 0; everything in between gets a smooth, graded value — like a dimmer switch instead of a light switch. Sigmoid functions appear all over maths, biology, and economics, anywhere you need to map an unbounded number into a bounded range. In AI, the sigmoid is one of the classic activation functions used in neurons.
+Masukan positif besar menjadi dekat dengan 1; masukan negatif yang besar menjadi dekat dengan 0; segala sesuatu di antara mendapat nilai yang halus, dinilai ▪ seperti dimmer switch bukan saklar cahaya. fungsi Sigmoid muncul semua lebih dari matematika, biologi, dan ekonomi, di mana saja kamu perlu memetakan angka yang tidak terbatas ke dalam jangkauan terbatas. Dalam AI, sigmoid adalah salah satu fungsi aktivasi klasik digunakan dalam neuron.
 
-Some examples:
+Beberapa contoh:
 
-- **sigmoid(0) = 0.5** — exactly halfway; the input is on the fence.
-- **sigmoid(10) ≈ 0.9999** — strongly positive input → nearly 1.
-- **sigmoid(−10) ≈ 0.00005** — strongly negative input → nearly 0.
-- **Inside a neuron** — the sigmoid runs after the weighted sum, turning the raw score into a fire-strength between 0 and 1.
+- **sigmoid Allah0) = 0,5** persis setengah jalan; masukannya ada di pagar.
+- **sigmoid Allah10) 0,9999** memiliki masukan positif yang sangat positif → hampir 1.
+- **Sigmoid Allah10) 0, 00005** } masukan sangat negatif → hampir 0.
+- **Di dalam neuron** ▪ Sigmoid berlari setelah jumlah yang ditimbang, mengubah skor mentah menjadi kekuatan api antara 0 dan 1.
 
-The sigmoid's smoothness is what makes it useful in neural networks — small changes to the inputs give small, predictable changes to the output, providing a gradient the optimizer can follow during training.
+Kehalusan sigmoid adalah apa yang membuatnya berguna dalam jaringan saraf É perubahan kecil ke masukan memberikan perubahan kecil dan dapat diprediksikan ke output, menyediakan gradien pengoptimis dapat mengikuti selama pelatihan.

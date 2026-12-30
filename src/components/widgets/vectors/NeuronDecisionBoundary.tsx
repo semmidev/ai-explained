@@ -238,12 +238,12 @@ export function NeuronDecisionBoundary() {
 
   return (
     <WidgetContainer
-      title="A Neuron Draws a Line"
-      description="The heatmap shows the neuron's output for every possible input"
+      title="Neuron Menggambar Garis"
+      description="Peta panas menunjukkan keluaran neuron untuk setiap masukan yang mungkin"
       onReset={handleReset}
     >
       {/* Neuron diagram matching NeuronFreePlay / NeuronDiagram style */}
-      <svg viewBox={`0 0 ${ND_W} ${ND_H}`} className="w-full mb-4 select-none" aria-label="Neuron as dot product diagram">
+      <svg viewBox={`0 0 ${ND_W} ${ND_H}`} className="w-full mb-4 select-none" aria-label="Neuron sebagai diagram hasil kali titik">
         <defs>
           <marker id="ndb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
@@ -251,7 +251,7 @@ export function NeuronDecisionBoundary() {
         </defs>
 
         {/* "Input x" label above input nodes */}
-        <text x={ND_IN_X} y={12} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Input x</text>
+        <text x={ND_IN_X} y={12} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Masukan x</text>
 
         {/* Input nodes */}
         {inputNodes.map((node, i) => {
@@ -274,7 +274,7 @@ export function NeuronDecisionBoundary() {
         })}
 
         {/* "Weight w" label above weight lines */}
-        <text x={(ND_IN_X + 16 + ND_SUM_X - 26) / 2} y={12} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Weight w</text>
+        <text x={(ND_IN_X + 16 + ND_SUM_X - 26) / 2} y={12} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Berat w</text>
 
         {/* Sum node — shows w · x */}
         <circle cx={ND_SUM_X} cy={ND_SUM_Y} r={24} fill="#fef9ee" stroke="#f59e0b" strokeWidth="1.5" />
@@ -293,7 +293,7 @@ export function NeuronDecisionBoundary() {
 
         {/* Activation function box */}
         <rect x={ND_ACT_X - ND_ACT_W / 2} y={ND_ACT_Y - ND_ACT_H / 2} width={ND_ACT_W} height={ND_ACT_H} rx={8} fill="#f0fdf4" stroke="#10b981" strokeWidth="1.5" />
-        <text x={ND_ACT_X} y={ND_ACT_Y - ND_ACT_H / 2 - 6} textAnchor="middle" className="fill-success text-[8px] font-semibold uppercase tracking-wider">Activation</text>
+        <text x={ND_ACT_X} y={ND_ACT_Y - ND_ACT_H / 2 - 6} textAnchor="middle" className="fill-success text-[8px] font-semibold uppercase tracking-wider">Aktivasi</text>
         {/* Sigmoid curve */}
         <path d={sigmoidPath} fill="none" stroke="#10b981" strokeWidth="2" />
         {/* Operating point */}
@@ -305,7 +305,7 @@ export function NeuronDecisionBoundary() {
         <line x1={ND_ACT_X + ND_ACT_W / 2 + 2} y1={ND_ACT_Y} x2={ND_OUT_X - 22} y2={ND_OUT_Y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ndb-arrow)" />
 
         {/* Output node */}
-        <text x={ND_OUT_X} y={ND_OUT_Y - 26} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Output</text>
+        <text x={ND_OUT_X} y={ND_OUT_Y - 26} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Keluaran</text>
         <circle cx={ND_OUT_X} cy={ND_OUT_Y} r={20} fill={outColor} stroke={outColor} strokeWidth="2" />
         <text x={ND_OUT_X} y={ND_OUT_Y + 5} textAnchor="middle" className="fill-white text-[13px] font-bold font-mono">{output.toFixed(2)}</text>
       </svg>
@@ -369,7 +369,7 @@ export function NeuronDecisionBoundary() {
           )}
 
           {/* Weight vector */}
-          <Arrow fx={CX} fy={CY} tx={wsx} ty={wsy} color="#f59e0b" width={2.5} label="weight w" />
+          <Arrow fx={CX} fy={CY} tx={wsx} ty={wsy} color="#f59e0b" width={2.5} label="berat w" />
           {/* Input vector */}
           <Arrow fx={CX} fy={CY} tx={xsx} ty={xsy} color="#3b82f6" width={2.5} label="input x" />
 
@@ -390,12 +390,12 @@ export function NeuronDecisionBoundary() {
           </div>
           {/* Word descriptions */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">What&apos;s happening</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Apa yang terjadi?</div>
             <div className="text-sm">
-              <span className="font-semibold text-blue-500">Input</span> is {magnitudeWord(magX)} ({magX.toFixed(2)})
+              <span className="font-semibold text-blue-500">Masukan</span> adalah {magnitudeWord(magX)} ({magX.toFixed(2)})
             </div>
             <div className="text-sm">
-              <span className="font-semibold text-amber-500">Weight</span> is {magnitudeWord(magW)} ({magW.toFixed(2)})
+              <span className="font-semibold text-amber-500">Berat</span> adalah {magnitudeWord(magW)} ({magW.toFixed(2)})
             </div>
             <div className="text-sm" style={{ color: cosTheta > 0.01 ? "#22c55e" : cosTheta < -0.01 ? "#ef4444" : "#94a3b8" }}>
               {directionWord(cosTheta)} ({cosTheta.toFixed(2)})
@@ -403,7 +403,7 @@ export function NeuronDecisionBoundary() {
           </div>
 
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5" style={{ fontVariantNumeric: "tabular-nums" }}>
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Computation</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Komputasi</div>
             <div className="font-mono text-xs whitespace-pre">
               <span className="text-amber-500">w</span> · <span className="text-blue-500">x</span> = ({fmt(w1)}×{fmt(x1)}) + ({fmt(w2)}×{fmt(x2)})
             </div>
@@ -414,7 +414,7 @@ export function NeuronDecisionBoundary() {
               + bias ({fmt(bias)}) = {fmt(preActivation)}
             </div>
             <div className="mt-1.5 border-t border-foreground/10 pt-1.5 font-mono text-xs whitespace-pre">
-              sigmoid({fmt(preActivation)}) = <span className="font-bold" style={{ color: outColor }}>{output.toFixed(3)}</span>
+              sigmoid Healy{fmt(preActivation)}) = <span className="font-bold" style={{ color: outColor }}>{output.toFixed(3)}</span>
             </div>
           </div>
         </div>

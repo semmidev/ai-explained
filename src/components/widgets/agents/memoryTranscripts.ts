@@ -52,7 +52,7 @@ const memorySkill: MemoryTurn = {
 export const memoryScenarios: MemoryScenario[] = [
   {
     id: "preference",
-    label: "Something you mentioned once",
+    label: "Sesuatu yang pernah kau sebutkan",
     conversations: [
       {
         when: "Tuesday",
@@ -123,7 +123,7 @@ export const memoryScenarios: MemoryScenario[] = [
   },
   {
     id: "mistake",
-    label: "Getting it wrong once",
+    label: "Mendapatkan salah sekali",
     conversations: [
       {
         when: "Monday",

@@ -37,16 +37,16 @@ interface Preset {
 
 const PRESETS: Preset[] = [
   {
-    label: "Nothing matches",
+    label: "Tidak ada yang cocok",
     scores: [1, 0, 1],
     description:
-      "None of the real tokens score above 1, so the sink (fixed at 3) wins most of the attention. Nothing useful gets much weight, which is exactly right when there was nothing to find.",
+      "Semua token mendapat skor 1 atau kurang. Attention sink yang skornya tetap 3 menerima sebagian besar bobot.",
   },
   {
-    label: "Something matches",
+    label: "Sesuatu yang cocok",
     scores: [8, 0, 1],
     description:
-      "Token A scores 8, far above the sink's 3. A takes almost all the attention and the sink barely registers.",
+      "Skor token A adalah 8, jauh di atas attention sink. Token A menerima hampir seluruh bobot.",
   },
 ];
 
@@ -72,8 +72,8 @@ export function AttentionSink() {
 
   return (
     <WidgetContainer
-      title="The Attention Sink"
-      description="The same softmax, plus one extra row: a sink with a fixed score. Drag the real tokens' scores. When they are all low the sink wins, but a genuine match easily beats it."
+      title="Attention Sink"
+      description="Softmax dengan satu baris tambahan untuk attention sink. Ubah skor token untuk melihat kapan bobot beralih dari sink ke token yang cocok."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
@@ -126,9 +126,9 @@ export function AttentionSink() {
           {/* Fixed sink row */}
           <div className="grid grid-cols-[3rem_1fr_3.5rem] items-center gap-x-3 gap-y-1 sm:grid-cols-[3.5rem_1fr_4rem_1fr] sm:gap-3 border-t border-border pt-4">
             <span className="text-center text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              Sink
+              Muara
             </span>
-            <div className="flex items-center gap-2 text-xs italic text-muted">fixed at {SINK_SCORE}</div>
+            <div className="flex items-center gap-2 text-xs italic text-muted">tetap di {SINK_SCORE}</div>
             <span className="text-right font-mono text-sm font-bold">{(sinkWeight * 100).toFixed(1)}%</span>
             <div className={`col-span-2 col-start-2 h-3 rounded sm:col-span-1 sm:col-start-auto sm:h-6 ${SINK_COLOR_LIGHT}`}>
               <div

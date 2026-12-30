@@ -166,7 +166,7 @@ function ColorPreview({ r, g, b }: { r: number; g: number; b: number }) {
         style={{ backgroundColor: color }}
       />
       <div className="font-mono text-xs text-muted">
-        <div>rgb({r}, {g}, {b})</div>
+        <div>rgb↑{r}, {g}, {b})</div>
         <div className="mt-1">#{r.toString(16).padStart(2, "0")}{g.toString(16).padStart(2, "0")}{b.toString(16).padStart(2, "0")}</div>
       </div>
     </div>
@@ -182,7 +182,7 @@ function CharacterPreview({ health, strength, speed }: { health: number; strengt
   ];
   return (
     <div className="space-y-2">
-      <div className="mb-2 text-xs text-muted">Role-playing game character stats</div>
+      <div className="mb-2 text-xs text-muted">Stat karakter permainan peran</div>
       {stats.map((s) => (
         <div key={s.label} className="flex items-center gap-3">
           <span className="w-8 text-right font-mono text-xs font-bold text-muted">{s.label}</span>
@@ -240,7 +240,7 @@ function VelocityPreview({ vx, vy }: { vx: number; vy: number }) {
 
       {/* Labels */}
       <text x={cx} y={size - 4} textAnchor="middle" fontSize={9} fill="currentColor" opacity={0.4}>
-        speed: {speed} | heading: {angleDeg.toFixed(0)}°
+        kecepatan: {speed} judul ré: {angleDeg.toFixed(0)}°
       </text>
     </svg>
   );
@@ -249,7 +249,7 @@ function VelocityPreview({ vx, vy }: { vx: number; vy: number }) {
 const EXAMPLES: Example[] = [
   {
     id: "position",
-    label: "Position",
+    label: "Posisi",
     dimensions: [
       { name: "Latitude", min: -90, max: 90, step: 1, initial: 37, unit: "°" },
       { name: "Longitude", min: -180, max: 180, step: 1, initial: -122, unit: "°" },
@@ -258,7 +258,7 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "color",
-    label: "Color",
+    label: "Warna",
     dimensions: [
       { name: "Red", min: 0, max: 255, step: 1, initial: 66 },
       { name: "Green", min: 0, max: 255, step: 1, initial: 135 },
@@ -277,7 +277,7 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "character",
-    label: "Game Character",
+    label: "Karakter Permainan",
     dimensions: [
       { name: "Health", min: 0, max: 100, step: 1, initial: 80 },
       { name: "Strength", min: 0, max: 100, step: 1, initial: 45 },
@@ -322,8 +322,8 @@ export function VectorExamples() {
 
   return (
     <WidgetContainer
-      title="Vectors in Everyday Life"
-      description="A vector is just a list of numbers that describes something"
+      title="Vektor dalam Kehidupan Sehari - hari"
+      description="Sebuah vektor hanya daftar angka yang menggambarkan sesuatu"
       onReset={handleReset}
     >
       <WidgetTabs tabs={VECTOR_TABS} activeTab={selectedId} onTabChange={setSelectedId} />
@@ -337,7 +337,7 @@ export function VectorExamples() {
           {/* Vector notation */}
           <div className="rounded-lg bg-foreground/[0.03] p-3">
             <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-muted">
-              Vector
+              Vektor
             </div>
             <div className="font-mono text-sm">
               ({currentValues.map((v, i) => (

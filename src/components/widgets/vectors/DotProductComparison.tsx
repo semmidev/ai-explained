@@ -22,7 +22,7 @@ function SimilarityReadout({ similarity }: { similarity: number }) {
         {text}
       </div>
       <div className="font-mono text-sm text-muted mt-1">
-        similarity = {similarity.toFixed(2)}
+        Persamaan = {similarity.toFixed(2)}
       </div>
     </div>
   );
@@ -40,7 +40,7 @@ function ProductColumn({ vecA, vecB, properties, similarity }: {
   return (
     <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] overflow-hidden shrink-0" style={{ maxWidth: "10rem" }}>
       <div className="py-2 px-3 text-sm font-medium text-foreground border-b border-foreground/10 bg-foreground/[0.02]">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Kalikan</span>
       </div>
       {properties.map((prop, i) => {
         const product = products[i];
@@ -166,8 +166,8 @@ export function DotProductComparison() {
 
   return (
     <WidgetContainer
-      title="Measuring Similarity"
-      description="The dot product of two unit vectors measures how similar they are"
+      title="Mengukur Kemiripan"
+      description="hasil kali titik dari dua unit vektor mengukur seberapa mirip mereka"
       onReset={handleReset}
     >
       <WidgetTabs

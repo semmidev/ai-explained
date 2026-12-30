@@ -1,18 +1,19 @@
 ---
 term: generalisation
-aliases: [generalization, generalize, generalise, generalizes, generalises, generalized, generalised, generalizing, generalising]
+aliases: [generalization, generalize, generalise, generalizes, generalises, generalized, generalised, generalizing, generalising, generalisasi]
+short: "Kemampuan model menerapkan pola yang dipelajari pada contoh baru di luar data pelatihan."
 firstAppearance: next-word-prediction
 ---
 
-**Generalisation** is when a model makes good predictions on inputs it has never seen before, because it has learned the underlying patterns rather than just memorising its training data.
+**Generalisasi** adalah ketika sebuah model membuat prediksi yang baik tentang masukan yang belum pernah dilihat sebelumnya, karena ia telah mempelajari pola-pola dasar daripada hanya menghafal data pelatihannya.
 
-The thing that genuinely *can't* generalise is pure memorisation — a lookup table that needs the exact input it was trained on. Anything that extracts a pattern and reuses it can generalise to some degree; the interesting question is *how* it generalises and *how far*.
+Hal yang tulus *tidak bisa* Generalise adalah kenang-kenangan murni sebuah tabel pencarian yang membutuhkan masukan yang tepat itu dilatih pada. apapun yang mengekstrak pola dan menggunakan kembali ia dapat memublistrasikan ke beberapa derajat; pertanyaan menarik adalah *bagaimana* itu generises dan *seberapa jauh*.
 
-Different models generalise in different ways:
+Model berbeda generalisasi dalam berbagai cara:
 
-- **A bigram model** — generalises by assuming only the previous word matters. It can score any sentence where the individual word-to-word transitions appeared in training, even if it has never seen the whole sentence. What it *can't* do is generalise across word similarity: it has no idea that "cat" and "kitten" are related, so seeing one teaches it nothing about the other.
-- **A neural-network language model** — generalises further through embeddings: similar words have similar vectors, so similar contexts produce similar predictions. It can answer "the kitten sat on the ___" sensibly even if its training only ever mentioned cats, because "kitten" and "cat" sit near each other in embedding space.
-- **An image classifier** — generalises by learning features (edges, textures, shapes) that apply to photos it has never seen; that's why a cat detector still works on a brand-new cat photo.
-- **A model that overfits** — has tuned itself so closely to the training set that it predicts well on training data but poorly on anything new. Memorisation has crowded out useful generalisation.
+- **Model bigram** Jenderal dengan hanya mengasumsikan kata-kata yang sebelumnya penting. bahkan jika ia belum pernah melihat keseluruhan kalimat *tidak bisa* do is generalise across word similar: it has no idea that "cat" dan "kitten" saling berhubungan, jadi melihat seseorang tidak mengajarkan apa-apa tentang yang lain.
+- **Model bahasa jaringan saraf** Jenderal-nearises lebih lanjut melalui embedding: kata-kata serupa memiliki vektor yang sama, sehingga konteks yang serupa menghasilkan prediksi yang sama. Hal ini dapat menjawab "the kitten sat on the ___" Sensiblely bahkan jika pelatihan hanya pernah disebutkan kucing, karena "kitten" dan "cat" duduk dekat satu sama lain di embedding ruang.
+- **Sebuah penklasifikasi gambar** generalises dengan fitur pembelajaran (gedges, tekstur, bentuk) yang berlaku untuk foto-foto yang belum pernah terlihat; itulah sebabnya detektor kucing masih bekerja pada foto kucing baru.
+- **Sebuah model yang overfit** telah disetel sendiri begitu dekat dengan set pelatihan yang memprediksi baik pada pelatihan data tapi buruk pada apa pun baru.
 
-Generalisation is the whole point of training. A model that can only repeat its training data hasn't really learned anything; a model that generalises well is the one that's actually useful.
+Generalisasi adalah inti dari pelatihan. model yang hanya dapat mengulangi data pelatihannya belum benar-benar belajar apa-apa; sebuah model yang generalises baik adalah salah satu yang benar-benar berguna.

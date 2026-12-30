@@ -59,7 +59,7 @@ export function EmbeddingsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="ea"
       css={css}
-      label="Scattered words drifting into clusters of animals, fruit, and vehicles"
+      label="Kata - kata yang tercecer hanyut ke dalam gugusan binatang, buah, dan kendaraan"
     >
       {CLUSTERS.map((c) => (
         <g key={c.label} className="ea-halo">

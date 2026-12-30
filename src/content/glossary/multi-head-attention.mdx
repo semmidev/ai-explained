@@ -1,17 +1,18 @@
 ---
 term: multi-head attention
 aliases: [multi-headed attention, multihead attention]
+short: "Attention dengan beberapa head yang berjalan sejajar dan memproses jenis hubungan antartoken yang berbeda."
 firstAppearance: attention
 ---
 
-**Multi-head attention** is running the attention computation several times in parallel at the same layer, each copy with its own query, key, and value weights, so the model can learn many different relationships between tokens at once.
+**Multi-head attention** berjalan attention komputasi beberapa kali dalam paralel pada lapis yang sama, setiap salinan dengan sendirinya query, kunci, dan nilai berat badan, sehingga model dapat belajar banyak hubungan yang berbeda antara token sekaligus.
 
-Understanding a sentence requires asking several kinds of question at the same time: what does this pronoun refer to? What's the subject of this verb? Which clause does this word belong to? A single attention computation can only learn one of these patterns, so transformers run several side-by-side at each layer and combine the results. Each one of these parallel runs is called an **attention head**.
+Memahami kalimat membutuhkan pertanyaan pada saat yang sama: apa kata ganti ini merujuk ke? attention komputasi hanya dapat mempelajari salah satu pola ini, jadi transformer jalankan beberapa sisi-sisi pada setiap lapis dan gabungkan hasilnya. Masing-masing dari lari paralel ini disebut sebuah **attention head**.
 
-Some examples:
+Beberapa contoh:
 
-- **Two heads** — one head specialises in pronoun resolution, the other in subject–verb linking. Both run on the same tokens at the same time, and their outputs are combined into the next layer's input.
-- **GPT-3** — 96 heads per layer; every token gets 96 simultaneous "questions" asked about it at every layer.
-- **Frontier models** — even more heads, learning a wider variety of patterns.
+- **Dua kepala** Salah satu spesialisasi utama dalam resolusi kata ganti, yang lainnya dalam subjek versusverb menghubungkan keduanya berjalan pada hal yang sama token pada saat yang sama, dan output mereka dikombinasikan ke dalam masukan lapis berikutnya.
+- **GPT-3** 96 kepala per lapis; setiap token mendapat 96 ZXQZ simultan "questions" bertanya tentang hal itu di setiap lapisan.
+- **Model paling mutakhir** bahkan lebih banyak kepala, belajar berbagai pola yang lebih luas.
 
-Multi-head attention is what gives transformers their remarkable ability to handle complex grammar and reasoning — the model isn't picking one kind of attention, it's getting them all in parallel.
+Multi-head attention adalah apa yang memberikan transformer kemampuan luar biasa mereka untuk menangani tata bahasa kompleks dan penalaran model tidak memilih satu jenis attention, itu membuat mereka semua dalam paralel.

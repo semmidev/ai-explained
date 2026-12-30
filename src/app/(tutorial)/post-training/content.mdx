@@ -1,54 +1,52 @@
-The previous chapter ended with a machine that takes a block of text and predicts the word that comes next. That machine is much less useful than ChatGPT or Claude. This chapter is about the training that turns it into something useful.
+Bab sebelumnya berakhir dengan model yang menerima potongan teks dan memprediksi kata berikutnya. Kemampuan itu saja belum cukup untuk membuat asisten seperti ChatGPT atau Claude. Bab ini membahas tahap pelatihan tambahan yang mengarahkan model untuk memberikan jawaban yang berguna.
 
-## Prompts and Completions
+## Prompt dan Completion {/* id: prompts-and-completions */}
 
-The transformer in <Ch slug="transformers" /> takes a block of text and predicts what word comes next (<Ch slug="next-word-prediction" />). Run it once and you get a single word. Add that word to the end of the text and run it again, and again, and what comes out is a whole block of text.
+Transformer di <Ch slug="transformers" /> menerima potongan teks dan memprediksi token berikutnya, seperti yang kita bahas di <Ch slug="next-word-prediction" />. Tambahkan token hasil prediksi ke akhir teks, lalu jalankan model kembali. Ulangi langkah ini untuk menghasilkan rangkaian teks yang lebih panjang.
 
-The block of text you started with is called a *prompt* and the text the model thinks should follow it is called a *completion*.
+Potongan teks yang diberikan pertama kali disebut *prompt*. Teks yang dihasilkan model sebagai kelanjutannya disebut *completion*.
 
-A prompt does not have to be a question, or an instruction, or anything addressed to anybody. It is just text, and the completion is whatever the model thinks should come after it.
+Prompt bisa berupa pertanyaan, instruksi, atau potongan teks biasa. Model memperkirakan kelanjutan yang cocok untuk potongan teks itu.
 
 <PromptsAndCompletionsWidget>
-Step through the tabs. Only the last one is a question. The others are ordinary pieces of text, and in every case the completion is what the model thinks should follow.
+Lihat setiap tab. Hanya contoh terakhir yang berupa pertanyaan. Contoh lainnya berisi potongan teks biasa. Perhatikan jenis completion yang dipilih model untuk masing-masing contoh.
 </PromptsAndCompletionsWidget>
 
-## What a Base Model Does
+## Cara Kerja Model Dasar {/* id: what-a-base-model-does */}
 
-If we take a massive amount of text, say all the text on the internet, and train a model to predict what words come after any prompt, we get something called a *base model*. It has read an enormous amount of text, and it has picked up enough about how the world works to write a likely completion for almost any prompt you give it.
+Jika kita melatih model pada kumpulan teks yang sangat besar dengan tugas memprediksi token berikutnya, kita mendapatkan *model dasar*. Dari data itu, model mempelajari pola bahasa dan banyak informasi tentang dunia. Pengetahuan tersebut membantunya menghasilkan berbagai kelanjutan untuk prompt yang diberikan.
 
-Often a base model will write exactly what you hoped for. Ask it how to stop a sourdough starter going mouldy and it may well give a good answer, because pages that follow a question with a good answer are part of what it has seen. But it has also seen lists of questions, and other things that aren't what you want.
+Jika ditanya cara menjaga biang sourdough agar tidak berjamur, model dasar mungkin memberikan jawaban yang baik karena pernah melihat dokumen yang memasangkan pertanyaan dengan jawaban. Namun, model juga pernah melihat daftar pertanyaan. Akibatnya, model bisa melanjutkan prompt dengan pertanyaan lain.
 
 <RawCompletionWidget>
-Each <NoG>prompt</NoG> shows two completions. Neither is a mistake, and the model has no opinion about which of them you wanted.
+Setiap <NoG>prompt</NoG> menunjukkan dua kemungkinan completion. Bandingkan bagaimana masing-masing kelanjutan masuk akal sebagai teks, meski kegunaannya berbeda bagi pengguna.
 </RawCompletionWidget>
 
-The base model is not confused and it is not stupid. It is doing exactly what we trained it to do. What we trained it to do was predict what text comes next, not to be a useful assistant.
+Ini sesuai dengan tujuan pelatihannya. Model dasar belajar memilih teks yang kemungkinan muncul setelah prompt. Jawaban yang berguna bisa jadi salah satu kelanjutan yang masuk akal, bersama banyak kelanjutan lain.
 
-So the useful answer is already in there. It is one of the things the model might write. It is just mixed in with a lot of completions that are less useful.
+## Post-Training {/* id: post-training */}
 
-## Post-Training
+Pelatihan tambahan membantu mengarahkan model untuk lebih sering memberikan jawaban yang berguna.
 
-Closing that gap is a whole second stage of training. The two stages have names:
+- **Pre-training** melatih model memprediksi token berikutnya dalam kumpulan data yang besar. Di sinilah model mempelajari banyak pola umum. Dalam beberapa kasus, tahap ini menyerap lebih dari 99% komputasi pelatihan.
+- **Post-training** menyesuaikan model hasil pre-training agar responsnya lebih cocok dengan tujuan penggunaan.
 
-- **Pre-training** is next-word prediction over a very large body of text. It is where the model picks up its understanding of how the world works. Nearly all of the compute goes here, often more than 99% of it.
-- **Post-training** takes the model produced by pre-training and tweaks it to produce the completion that would be *most useful*, rather than the completion that is *most likely* in the pre-training data. 
-
-There are several ways to do that, and a modern chat model has usually been through most of them. Most work the same way underneath: produce several candidate responses, score them somehow, and adjust the model's weights so that the model is more likely to produce completions that score highly.
+Ada berbagai pendekatan post-training. Salah satunya adalah membandingkan beberapa jawaban, menilai kualitasnya, lalu menyesuaikan bobot agar model lebih sering menghasilkan jawaban yang dinilai baik.
 
 <TrainingSignalWidget>
-Step through the five tabs. Each is a different way of telling the model which answer you wanted, and the last two rest on the same idea: checking an answer is far easier than producing one.
+Periksa kelima tab. Masing-masing menunjukkan cara berbeda untuk memberi tahu model jenis jawaban yang diharapkan. Dua tab terakhir memakai gagasan yang sama, yaitu bahwa memeriksa jawaban sering lebih mudah daripada menghasilkan jawaban.
 </TrainingSignalWidget>
 
-It is worth being clear about what post-training is not. The model has already read a great deal of real back-and-forth conversation, and a great many genuinely helpful answers. It already knows how to produce the kind of responses you want, but it also knows how to produce plenty you don't. Post-training does not teach the model a new kind of completion. It encourages it to produce the completions we want rather than the ones we do not want.
+Model sudah melihat contoh percakapan dan jawaban yang membantu saat pre-training. Post-training memperbesar kemungkinan model memilih jenis respons yang diinginkan pengguna.
 
-Nothing about the machinery changes either. A post-trained model is still handed a prompt and still writes a completion, one token at a time, exactly as before. What changes is the target it was trained against. Pre-training asked: which completion is most likely? Post-training asks a different question: which completion would we score as being the best?
+Cara model menghasilkan teks tetap sama. Model membaca prompt dan menghasilkan completion satu token demi satu token. Yang berubah adalah sasaran pelatihannya. Pre-training menekankan kelanjutan yang masuk akal menurut data. Post-training menekankan perilaku yang sesuai untuk tugas yang akan dikerjakan model.
 
-## Putting It Together
+## Merangkum Pembahasan {/* id: putting-it-together */}
 
-A base model and a chat model are the same machine, and they know almost exactly the same things. What separates them is a thin layer of training that made the helpful completion the likely one.
+Model dasar dan model percakapan dari keluarga yang sama dapat memiliki arsitektur yang sama dan pengetahuan yang mirip. Post-training membantu model percakapan menggunakan kemampuan itu untuk menghasilkan jawaban yang berguna.
 
-That is half of what turns a next word predictor into something you can talk to. The other half is not training at all. <Ch slug="conversations" /> is about the plumbing: how a back-and-forth conversation gets turned into the single piece of text a model can complete.
+Selain pelatihan, chatbot memerlukan program untuk mengelola pesan. Di <Ch slug="conversations" />, kita akan melihat bagaimana program merangkai percakapan menjadi satu masukan bagi model.
 
 <TryItInPyTorch notebook="post-training">
-Run a base model and a chat model from the same family on the same prompts and watch the difference, then measure how well a small model can spot a user who is unhappy with an answer.
+Jalankan model dasar dan model percakapan dari keluarga yang sama dengan prompt yang sama, lalu bandingkan jawabannya. Setelah itu, ukur kemampuan model kecil mengenali pengguna yang merasa jawaban asisten kurang membantu.
 </TryItInPyTorch>

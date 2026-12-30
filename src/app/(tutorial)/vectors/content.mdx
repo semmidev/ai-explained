@@ -1,162 +1,152 @@
-The word "vector" sounds more intimidating than it is. A vector is a list of numbers, nothing more. What makes it worth a chapter is that a list of numbers can describe almost anything, from a colour to an animal to the meaning of a word, and that understanding vectors makes it much easier to understand neural networks.
+Vektor adalah daftar angka. Dengan vektor, kita bisa menggambarkan warna, hewan, hingga makna kata. Memahami vektor juga membantu kita melihat cara jaringan saraf mengolah informasi.
 
-## Describing Things with Vectors
+## Mendeskripsikan Sesuatu dengan Vektor {/* id: describing-things-with-vectors */}
 
-You already use lists of numbers to describe things. Your position on the planet is two numbers: (latitude, longitude). A color on screen is three numbers: (red, green, blue). An RPG character has stats like (strength, magic, speed, defense). Each of these is a **vector**: a list of numbers that together describe something.
+Banyak hal sudah biasa kita gambarkan dengan daftar angka. Posisi di Bumi dapat ditulis sebagai pasangan lintang dan bujur. Warna layar dapat ditulis dengan tiga nilai, yaitu merah, hijau, dan biru. Tokoh dalam gim RPG punya atribut seperti kekuatan, sihir, kecepatan, dan pertahanan. Setiap daftar itu adalah **vektor**.
 
-We can use the same idea to describe almost anything. Take animals: rate each one from 0 to 1 on properties like big, scary, hairy, cuddly, fast, and fat, and you get a vector that captures what makes that animal distinctive.
+Kita bisa melakukan hal serupa untuk binatang. Beri nilai 0 sampai 1 untuk sifat seperti besar, menakutkan, berbulu, menggemaskan, cepat, dan gemuk. Vektor yang dihasilkan merangkum ciri yang kita pilih.
 
 <VectorPropertyExplorerWidget>
-Switch between tabs to see different kinds of vectors. Tap two items to compare their vectors side by side. Green bars mean the values are similar, red bars mean they're different. Which pair is the most similar? Try all four tabs to see how the same idea applies to completely different things.
+Buka beberapa tab untuk melihat contoh vektor yang berbeda. Pilih dua benda atau hewan untuk membandingkan nilainya berdampingan. Batang hijau menandakan nilainya serupa, dan batang merah menandakan nilainya berbeda. Coba cari pasangan yang paling mirip di setiap tab.
 </VectorPropertyExplorerWidget>
 
-The number of measurements is the vector's **dimension**. Our animal vectors have 6 dimensions, one per property. More dimensions let you make finer distinctions. With just "big" and "scary," a bear and a dog might look similar. Add "cuddly" and they separate out.
+Banyaknya angka adalah jumlah **dimensi** vektor. Vektor hewan dalam contoh punya enam dimensi, satu untuk setiap sifat. Dengan hanya melihat ukuran dan tingkat bahaya, beruang dan anjing mungkin tampak serupa. Sifat tambahan bisa membantu membedakan keduanya.
 
-The vector captures what we *chose* to measure. If we'd picked different properties, the same items would get different vectors. **The choice of dimensions determines what the vector can distinguish.**
+Vektor mencatat hal-hal yang *kita pilih* untuk diukur. Jika sifat yang diukur berubah, vektornya ikut berubah. **Pemilihan dimensi menentukan perbedaan apa yang bisa ditangkap vektor.**
 
 <KeyInsight>
-**A vector is a compact description.** It's a list of numbers that together describe something. More dimensions mean finer distinctions. Vectors can describe positions, colors, characters, animals, foods, anything you can capture with numbers.
+**Vektor adalah deskripsi ringkas dalam bentuk angka.** Tambahan dimensi memungkinkan kita membedakan lebih banyak sifat.
 </KeyInsight>
 
-## Measuring Similarity
+## Mengukur Kemiripan {/* id: measuring-similarity */}
 
-How do we measure how similar two things are? There's a simple operation: **multiply each matching pair of numbers, then add up all the results.** This is called the **dot product**:
+Salah satu operasi untuk membandingkan dua vektor adalah **hasil kali titik**. Kalikan komponen yang posisinya bersesuaian, lalu jumlahkan hasil perkaliannya.
 
-**dot product = (a₁ × b₁) + (a₂ × b₂) + … + (aₙ × bₙ)**
+**hasil kali titik = (a₁ × b₁) + (a₂ × b₂) + … + (aₙ × bₙ)**
 
-The result is a single number that captures how similar the two vectors are. A large positive number means they share a lot of the same properties. A number near zero means they have little in common. A negative number means they pull in opposite directions.
+Hasilnya berupa satu angka. Untuk vektor dengan panjang yang sebanding, nilai positif yang besar menunjukkan arah yang serupa. Nilai nol menunjukkan arah yang tegak lurus, dan nilai negatif menunjukkan bahwa arahnya cenderung berlawanan.
 
-Why does multiply-and-add measure similarity? Look at the per-dimension math. When both vectors score high on the same property, multiplying those gives a big number, and that shared trait contributes a lot to the total. But if one scores high and the other low, multiplying gives almost nothing. Add up all these products, and you get a total that's high when the vectors agree and low when they don't.
+Dalam contoh sifat hewan, dua nilai positif yang sama-sama tinggi menghasilkan sumbangan besar ke skor total. Jika satu nilai tinggi dan nilai yang lain mendekati nol, hasil perkaliannya kecil.
 
 <DotProductComparisonWidget>
-Pick two items and compare their similarity. The multiply column shows what happens at each dimension. When both items score high on the same property, that contributes a lot to the total. When one scores high and the other low, it contributes almost nothing.
+Pilih dua item dan bandingkan skor kemiripannya. Kolom perkalian menunjukkan sumbangan setiap dimensi. Cari dimensi yang paling banyak menaikkan skor total.
 </DotProductComparisonWidget>
 
-Note that if two animals are zero in a dimension then that dimension contributes nothing. That is because we think of each dimension as being something **notable** about the animals. "Hairy = 1" means hair is one of this animal's defining features. "Hairy = 0" means hair isn't really worth mentioning. If we cared about what animals were notably hairless, we could add a "hairless" dimension, or have negative values of "hairy".
+Jika kedua hewan mendapat nilai nol pada satu dimensi, dimensi itu tidak menyumbang pada skor. Kita memakai angka tinggi untuk ciri yang menonjol. Nilai nol untuk “berbulu” berarti bulu tidak menonjol dalam contoh, sehingga dua nilai nol tidak menambah kemiripan. Jika kita juga ingin mengukur ketiadaan bulu, kita bisa menambahkan dimensi lain atau memperluas skala ke nilai negatif.
 
-The similarity scores here fall cleanly between −1 and 1. That's because all the animal, food, and instrument vectors have been carefully scaled to the same size. The next section explains why that matters, and what goes wrong when vectors *aren't* the same size.
+Dalam contoh ini, skor berada di antara −1 dan 1 karena vektor sudah disamakan panjangnya. Berikut alasan langkah itu penting.
 
+## Vektor Satuan: Membandingkan Arah tanpa Terpengaruh Besar Vektor {/* id: unit-vectors-solving-the-big-in-everything-problem */}
 
-## Unit Vectors: Solving the "Big in Everything" Problem
+Bayangkan seekor hewan diberi angka tinggi dalam setiap sifat. Hasil kali titiknya dengan banyak hewan lain juga akan tinggi, walaupun sebenarnya pola sifatnya berbeda. Ini terjadi karena hasil kali titik dipengaruhi oleh panjang vektor.
 
-What if we hadn't been careful about scaling? Imagine an animal that scored high on *every* property: big, scary, hairy, cuddly, fast, fat. Its dot product with *any* animal would be huge. It would look similar to everything, which is clearly wrong.
+Untuk membandingkan arah, kita bisa menyamakan panjang tiap vektor menjadi 1. Vektor dengan panjang 1 disebut **vektor satuan**.
 
-The problem is that the dot product rewards having big numbers, not just agreeing on the same properties. We need a way to put all vectors on equal footing.
+Besar atau panjang vektor bisa dihitung dengan menjumlahkan kuadrat komponennya, lalu mengambil akar kuadrat. Ini adalah perluasan rumus Pythagoras ke lebih banyak dimensi.
 
-The solution: scale every vector to the same size, specifically size 1. A vector with size 1 is called a **unit vector**.
+**besar vektor = √(v₁² + v₂² + … + vₙ²)**
 
-To find the size of a vector (its **magnitude**), you square all the dimensions, add them together, and take the square root. This is just the Pythagorean rule extended to any number of dimensions:
+Untuk mengubah vektor yang panjangnya bukan nol menjadi vektor satuan, bagi setiap komponen dengan panjang vektor tersebut. Panjangnya menjadi 1 dan perbandingan antar komponennya tetap sama.
 
-**magnitude = √(v₁² + v₂² + … + vₙ²)**
+Hasil kali titik dua vektor satuan selalu berada di antara −1 dan 1.
 
-To make a unit vector, divide every dimension by the magnitude. The result has magnitude 1, but the *proportions* between dimensions stay the same. A bear is still scarier than it is fast.
+- **1** berarti keduanya searah.
+- **0** berarti keduanya tegak lurus.
+- **−1** berarti keduanya berlawanan arah.
 
-For any two unit vectors, the dot product is always between −1 and 1, with a clean interpretation:
-- **1** means they're identical
-- **0** means they have nothing in common
-- **−1** means they're completely opposite
-
-All the animal, food, and instrument vectors we've been using are unit vectors, which is why their dot products gave such clean similarity scores.
+Vektor hewan, makanan, dan alat musik di simulasi tadi sudah dinormalisasi, sehingga panjangnya dapat dibandingkan secara langsung.
 
 <UnitVectorExplorerWidget>
-Design your own animal. Adjusting one property automatically scales the others to keep the magnitude at 1.
+Buat hewan versimu sendiri. Saat satu sifat diubah, simulasi menyesuaikan komponen lain supaya panjang vektor tetap 1.
 </UnitVectorExplorerWidget>
 
 <KeyInsight>
-**A unit vector is a standard-size vector.** Normalizing to magnitude 1 preserves proportions but removes the size advantage, enabling fair similarity comparisons. The dot product of two unit vectors gives a pure similarity score between −1 and 1. (This is sometimes called *cosine similarity*.)
+**Vektor satuan memiliki panjang 1.** Setelah dua vektor dinormalisasi, hasil kali titiknya mengukur kemiripan arah. Ukuran ini disebut *kemiripan kosinus*.
 </KeyInsight>
 
-## Combining Vectors
+## Menggabungkan Vektor {/* id: combining-vectors */}
 
-Since vectors are just lists of numbers, you can add them. Add each dimension separately. The result is a new vector that combines information from both inputs.
+Untuk menjumlahkan dua vektor, jumlahkan tiap pasang komponen yang bersesuaian. Hasilnya adalah vektor baru.
 
-**Blending.** Average two animal vectors and normalize the result back to a unit vector, and you get an animal "in between" the two. Blend a bear and a rabbit and you get something medium-sized, moderately cuddly, and somewhat hairy. Check the similarity ranking; the blend often lands near an animal you'd expect.
+**Mencampur.** Cari rata-rata dua vektor hewan, lalu normalkan kembali jika perlu. Hasilnya akan memiliki campuran sifat dari kedua hewan. Campuran beruang dan kelinci mungkin berukuran sedang dan memiliki beberapa sifat yang mirip dengan hewan lain.
 
-**Modifying.** You can also add a vector that pushes in a specific direction. Start with a bear and add "more cuddly, less scary, smaller", and you get something like Paddington Bear. Start with a dog and add "bigger, scarier", and you get a wolf. The result describes something that wasn't in our original list.
+**Mengubah sifat.** Kamu juga bisa menambah vektor yang mendorong hasil ke arah tertentu. Mulai dari beruang, lalu ubah vektornya agar lebih menggemaskan, kurang menakutkan, dan lebih kecil. Kamu mungkin mendapatkan hewan yang lebih mirip Paddington. Mulai dari anjing dan tambahkan sifat lebih besar serta lebih menakutkan untuk melihat apakah hasilnya mendekati serigala.
 
 <VectorMixerWidget>
-On the **Blend** tab, pick two animals and drag the slider to see what's in between. On the **Modify** tab, start with a base animal and use the sliders to add or subtract properties. Try the presets (Paddington, Direwolf, Tiny Eagle), then invent your own.
+Pada tab pencampuran, pilih dua hewan dan geser pengatur untuk mengubah perbandingannya. Pada tab pengubahan, mulai dari satu hewan dan tambahkan atau kurangi sifat tertentu. Coba pengaturan yang tersedia, lalu buat versimu sendiri.
 </VectorMixerWidget>
 
-This idea, building up complex descriptions by adding simpler vectors together, turns out to be central to how neural networks work. This is something we'll return to in <Ch slug="embeddings" /> and again in <Ch slug="transformers" />.
+Menggabungkan vektor sederhana memberi jaringan saraf cara untuk membentuk deskripsi yang lebih kompleks. Kita akan melihatnya lagi di <Ch slug="embeddings" /> dan <Ch slug="transformers" />.
 
-## What and How Much
+## Arah dan Besar Vektor {/* id: what-and-how-much */}
 
-Any vector can be split into two parts: a **unit vector** and a **magnitude**.
+Vektor dengan panjang di atas nol dapat ditulis sebagai **vektor satuan** dikalikan **besarnya**.
 
-- The **unit vector** says *what kind of thing* it is, the pattern of properties, stripped of size.
-- The **magnitude** says *how much* of that thing there is.
+- **Vektor satuan** menunjukkan arah atau pola sifat.
+- **Besar vektor** menunjukkan panjangnya.
 
-Think of a bear detector: the unit vector says "I'm looking for bear-like things," and the magnitude says "how sensitive is my detector to bears." A magnitude of 1 is the standard size. Double the magnitude, and the dot product with any input doubles too. The detector gets more sensitive without changing *what* it detects.
+Bayangkan vektor bobot pendeteksi beruang. Arahnya menunjukkan pola sifat yang sedang dicari. Menggandakan besarnya akan menggandakan hasil kali titik dengan setiap masukan, sementara arah yang dicari tetap sama.
 
 <AmplifiedAnimalExplorerWidget>
-Pick an animal and see what happens when you multiply its unit vector by different magnitudes. The proportions stay the same; only the size changes.
+Pilih hewan dan kalikan vektor satuannya dengan beberapa nilai. Perhatikan bahwa panjangnya berubah, sedangkan proporsi antar komponen tetap sama.
 </AmplifiedAnimalExplorerWidget>
 
-This decomposition (unit vector for *what*, magnitude for *how much*) is one of the most important ideas in the chapter. It's how neurons work, as we'll see next.
+Pemisahan arah dan besar ini membantu kita memahami pengaruh vektor bobot pada sebuah neuron.
 
-## A Neuron Is a Dot Product
+## Hasil Kali Titik di Dalam Neuron {/* id: a-neuron-is-a-dot-product */}
 
-Remember from <Ch slug="neurons" /> that a neuron computes a **weighted sum** of its inputs, adds a bias, then applies an activation function. That weighted sum is a dot product. The neuron has a **weight vector** and receives an **input vector**:
+Di <Ch slug="neurons" />, neuron menghitung **jumlah berbobot**, menambahkan bias, dan menerapkan fungsi aktivasi. Jumlah berbobot itu adalah hasil kali titik antara vektor bobot dan vektor masukan.
 
 <Callout>
-**output = activation( w · x + bias )**
+**keluaran = aktivasi( w · x + bias )**
 
-where **w** = (w₁, w₂, …, wₙ) is the weight vector and **x** = (x₁, x₂, …, xₙ) is the input vector.
+Di sini, **w** = (w₁, w₂, …, wₙ) adalah vektor bobot dan **x** = (x₁, x₂, …, xₙ) adalah vektor masukan.
 </Callout>
 
-The neuron is asking **"is this input what I'm looking for?"**.
+- **Arah bobot** menunjukkan pola yang dideteksi neuron.
+- **Besar bobot** memengaruhi seberapa kuat neuron merespons perubahan masukan.
+- **Bias** menentukan nilai sebelum aktivasi ketika masukannya nol.
 
-* **The unit vector** of the weights says *what kind of thing* the neuron detects.
-* **The magnitude** of the weights says *how sensitive* the neuron is, how much evidence it needs to get excited.
-* **The bias** says how excited it is if it hasn't seen anything at all.
-
-Try the **Animals** tab and set the weights to "Bear". Now you have a bear detector! Feed it different animals as input and watch the output. A dog gets a high score because it shares many bear-like properties. A mouse scores low. You can do the same with any category: set the weights to "Pizza" on the **Foods** tab and you have a pizza detector.
+Pada tab hewan, pilih beruang sebagai bobot. Bandingkan keluaran saat neuron menerima anjing dan tikus sebagai masukan. Anjing mendapat skor yang lebih tinggi jika pola sifatnya lebih mirip beruang. Kamu juga bisa mencoba pendeteksi pizza pada tab makanan.
 
 <NeuronDotProductWidget>
-Try matching different animals, foods, or instruments as weights and inputs. What happens when you slide the weight magnitude up or down? What about the bias?
+Coba beberapa pasangan bobot dan masukan dari kategori hewan, makanan, dan alat musik. Amati akibatnya saat kamu mengubah besar bobot atau bias.
 </NeuronDotProductWidget>
 
 <KeyInsight>
-**A neuron is a pattern detector.** It computes the dot product of its input vector with its weight vector, adds a bias to shift the threshold, and squashes the result through an activation function. The weight vector's unit vector defines *what* the neuron looks for; its magnitude defines *how sensitive* it is.
+**Neuron bisa mendeteksi pola.** Ia membandingkan masukan dan bobot melalui hasil kali titik, menggeser nilai dengan bias, lalu mengolah hasilnya dengan fungsi aktivasi.
 </KeyInsight>
 
-### Bias and Magnitude Do Different Jobs
+### Peran Bias dan Besar Vektor {/* id: bias-and-magnitude-do-different-jobs */}
 
-You just had two knobs to play with, bias and weight magnitude, and they can feel like they do the same thing: both make the neuron fire on more or fewer inputs. But they reshape the neuron's response in different ways. To see this, plot the output against *how bear-like the input is*.
-
-The **magnitude** sets how *steeply* the curve rises while the **bias** *slides* the curve sideways.
+Bias dan besar bobot sama-sama bisa membuat neuron lebih sering menghasilkan nilai tinggi. Jika keluaran diplot terhadap kemiripan masukan dengan beruang, bias menggeser kurva ke kiri atau kanan. Besar bobot memengaruhi kecuraman kurva.
 
 <NeuronResponseCurveWidget>
-Drag the bias: the whole curve slides sideways, moving the decision boundary while the steepness stays put. Now drag the weight magnitude: the curve steepens, and notice the boundary drifts too. That's the real difference between them: bias only moves the boundary, while magnitude *also* changes how sharp the switch is. Try the presets to jump between a wishy-washy detector and a hard, decisive one.
+Geser bias untuk memindahkan batas keputusan tanpa mengubah kecuraman. Lalu ubah besar bobot. Kurva menjadi lebih curam atau lebih landai. Jika bias tidak nol, perubahan besar bobot juga bisa menggeser batas keputusan.
 </NeuronResponseCurveWidget>
 
-## Seeing It in 2D
+## Melihatnya dalam Dua Dimensi {/* id: seeing-it-in-2d */}
 
-Everything so far used lists of six numbers. But when a vector has just two dimensions, we can draw it as an arrow on a flat surface, and all the concepts we've learned become visible.
-
-A 2D vector like (0.8, 0.6) becomes an arrow from the origin to the point (0.8, 0.6). The **magnitude** is the length of the arrow. A **unit vector** sits on the unit circle (the circle of radius 1). And the unit vector × magnitude decomposition we learned earlier is literally visible: the unit vector shows *where* the arrow points, and the magnitude shows *how long* it is.
+Vektor 2D dengan komponen x = 0,8 dan y = 0,6 dapat digambar sebagai panah dari titik asal ke titik tersebut. **Besar vektor** adalah panjang panah. Untuk **vektor satuan**, ujung panah berada di lingkaran berjari-jari 1.
 
 <DirectionMagnitudeExplorerWidget>
-On the **Vector** tab, drag the arrow and see its x and y components as a vector card. On the **Unit Vector × Magnitude** tab, see how the same vector splits into a unit vector (always on the circle) times a magnitude.
+Pada tab vektor, geser panah dan lihat perubahan komponen x serta y. Di tab berikutnya, lihat bagaimana panah yang sama ditampilkan sebagai vektor satuan dikalikan panjangnya.
 </DirectionMagnitudeExplorerWidget>
 
-The dot product becomes geometric too. When two arrows point the same direction, their dot product is large and positive. When they're perpendicular, it's zero. When they point in opposite directions, it's negative. You can see this directly:
+Hasil kali titik juga bisa dibayangkan secara geometris. Jika dua panah menunjuk ke arah yang sama, hasil kali titiknya positif. Jika keduanya tegak lurus, hasilnya nol. Jika keduanya menunjuk ke arah yang berlawanan, hasilnya negatif.
 
 <DotProduct2DWidget>
-Drag the two vectors around. The dot product gets big when both vectors are long and point the same way. It's zero when they're at right angles. It goes negative when they point in opposite directions. Try making one vector very short. The dot product shrinks even if they point the same way.
+Putar kedua vektor dan perhatikan skor hasil kali titik. Coba pendekkan salah satunya. Skornya mengecil meski kedua panah tetap searah.
 </DotProduct2DWidget>
 
-This geometric picture will return later, especially in <Ch slug="attention" /> and <Ch slug="positions" />.
+Gambaran geometris ini akan muncul kembali dalam <Ch slug="attention" /> dan <Ch slug="positions" />.
 
-## What's Next
+## Selanjutnya {/* id: whats-next */}
 
-A vector is just a list of numbers, but it's a powerful idea. We've seen how the dot product measures similarity, how unit vectors enable fair comparison, and how a neuron uses the dot product to detect patterns in its input.
+Sampai di sini, kita memakai sifat yang *dipilih secara manual* untuk membangun vektor. Cara itu cocok untuk membandingkan hewan dalam contoh. Lebih sulit menemukan satu daftar sifat yang cocok sekaligus untuk "dog", "democracy", "purple", dan "running".
 
-But so far we've been describing things with *hand-picked* properties: big, scary, hairy. That works for animals, because animals are one kind of thing and we can choose sensible properties for them. But what about words? "Dog" and "democracy" and "purple" and "running". There's no single set of properties that makes sense for all of them. "How scary is the color blue?" isn't a meaningful question.
-
-In <Ch slug="embeddings" />, we'll see how AI solves this problem: instead of choosing dimensions by hand, it *learns* vectors where similar words end up nearby and directions encode meaningful relationships, all without any human labeling.
+Di <Ch slug="embeddings" />, kita akan melihat bagaimana model bisa *mempelajari* vektor dari data. Kata serupa bisa berada berdekatan, dan arah tertentu bisa menunjukkan hubungan makna.
 
 <TryItInPyTorch notebook="vectors">
-Create vectors in PyTorch, compute dot products and cosine similarity, and build a neuron as a dot product.
+Buat vektor di PyTorch, hitung hasil kali titik dan kemiripan kosinus, lalu buat neuron dengan hasil kali titik.
 </TryItInPyTorch>

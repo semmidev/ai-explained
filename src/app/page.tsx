@@ -14,7 +14,7 @@ import { PyTorchPromo } from "@/components/home/PyTorchPromo";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Learn AI Layer by Layer: An Interactive, Visual Guide to How AI Works",
+    absolute: "Belajar AI Lapis demi Lapis — Panduan Interaktif tentang Cara Kerja AI",
   },
   alternates: {
     canonical: "/",
@@ -35,42 +35,40 @@ export default function HomePage() {
     <main className="mx-auto max-w-6xl px-6 pb-24">
       <div className="mx-auto max-w-3xl py-14 text-center sm:py-16">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          Learn AI Layer by Layer
+          Belajar AI Lapis demi Lapis
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-          A hands-on guide to how modern AI actually works, built up from
-          scratch one idea at a time. No math or coding background needed.
-          Every chapter is full of widgets you can poke, drag, and break.
+          Pelajari cara kerja AI modern dari dasar, satu konsep demi satu konsep. Kamu bisa mulai tanpa latar belakang matematika atau pemrograman. Di tiap bab, kamu bisa mengutak-atik contoh interaktif dan melihat apa yang terjadi.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
           <span>
-            <span className="font-semibold text-foreground">{readyChapters.length}</span> chapters
+            <span className="font-semibold text-foreground">{readyChapters.length}</span> bab
           </span>
           <span>
-            <span className="font-semibold text-foreground">{totalWidgets}</span> interactive widgets
+            <span className="font-semibold text-foreground">{totalWidgets}</span> contoh interaktif
           </span>
-          <span>Free, no sign-up</span>
+          <span>Gratis, tanpa pendaftaran</span>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/computation"
             className="rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-dark"
           >
-            Start with Chapter 1
+            Mulai dari Bab 1
           </Link>
           <Link href="/introduction" className="text-sm font-medium text-accent hover:text-accent-dark">
-            or read the introduction →
+            atau baca pendahuluan →
           </Link>
         </div>
         <p className="mt-5 text-sm text-muted">
-          Teaching a class?{" "}
+          Mengajar di kelas?{" "}
           <Link href="/educators" className="font-medium text-accent hover:text-accent-dark">
-            See the guide for educators
+            Baca panduan untuk pengajar
           </Link>
         </p>
       </div>
 
-      <nav aria-label="Parts of the course" className="mx-auto max-w-4xl">
+      <nav aria-label="Bagian dalam tutorial" className="mx-auto max-w-4xl">
         <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {learningPath.map((part, i) => (
             <li key={part.title}>
@@ -80,7 +78,7 @@ export default function HomePage() {
               >
                 <div className="h-1.5 rounded-full" style={{ backgroundColor: part.accent }} />
                 <div className="mt-2 font-mono text-[11px] font-semibold uppercase tracking-wider" style={{ color: part.ink }}>
-                  Part {i + 1} · {part.slugs.length} chapters
+                  Bagian {i + 1} · {part.slugs.length} bab
                 </div>
                 <div className="text-sm font-semibold text-foreground">{part.title}</div>
               </a>
@@ -110,7 +108,7 @@ export default function HomePage() {
               </div>
               <div className="mb-5 max-w-2xl pt-1 sm:pt-2">
                 <div className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: part.ink }}>
-                  Part {i + 1}
+                  Bagian {i + 1}
                 </div>
                 <h2 className="text-2xl font-bold text-foreground">{part.title}</h2>
                 <p className="mt-1 text-muted">{part.promise}</p>
@@ -140,11 +138,10 @@ export default function HomePage() {
       {upcomingChapters.length > 0 && (
         <section aria-labelledby="coming-soon" className="mt-16">
           <h2 id="coming-soon" className="text-2xl font-bold text-foreground">
-            Coming soon
+            Segera Hadir
           </h2>
           <p className="mt-1 text-muted">
-            {upcomingChapters.length} more chapters are planned, covering the
-            ideas behind today&apos;s cutting-edge models.
+            Ada {upcomingChapters.length} bab yang direncanakan untuk membahas cara kerja model AI mutakhir.
           </p>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {upcomingChapters.map((c) => (
@@ -161,7 +158,7 @@ export default function HomePage() {
       {readyAppendixes.length > 0 && (
         <section aria-labelledby="appendixes" className="mt-16">
           <h2 id="appendixes" className="text-xl font-bold text-foreground">
-            Appendixes
+            Lampiran
           </h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {readyAppendixes.map((c) => (

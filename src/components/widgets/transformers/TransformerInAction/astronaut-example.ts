@@ -4,45 +4,45 @@ import { validateExample } from "./validate";
 const layers: ExampleData["layers"] = [
   {
     id: "L0",
-    label: "Start",
-    description: "Each token shows just its dictionary meaning — what the model knows before any word has talked to any other. Tap any word to see its raw embedding.",
+    label: "Mulai",
+    description: "Masing-masing token Hanya menunjukkan kamusnya yang berarti apa yang diketahui oleh model sebelum kata apapun berbicara dengan kata lain embedding.",
     heads: [],
   },
   {
     id: "L1",
     label: "Previous-token",
-    description: "Every word pulls a copy of the word immediately before it. Tap 'Mars' to see how it picks up that 'On' came before — the seed for later realising it's a location.",
+    description: "Setiap kata menarik salinan kata segera sebelum itu. tekan 'Mars' untuk melihat bagaimana mengambil bahwa 'On' datang sebelum benih untuk menyadari itu lokasi.",
     heads: [
       {
         id: "prev",
         label: "Previous-token",
-        description: "Uses normal attention — but every token offers the same Key and the same Value. Position encoding gives a strong bias toward the token immediately before, so each word effectively pulls a copy of its predecessor.",
+        description: "Menggunakan normal attention Tapi setiap kali token menawarkan Kunci yang sama dan Nilai yang sama. Pengkodean posisi memberikan bias yang kuat terhadap token Jadi, setiap kata secara efektif menarik salinan pendahulunya.",
         kind: "positional",
       },
     ],
   },
   {
     id: "L2",
-    label: "Place in the scene",
-    description: "Words that need placing in the scene query for a scene-location. Astronaut, looked, and sky all reach Mars. Saw — coming later in the sentence — reaches both Mars AND the sky, since both are scene locations it can see.",
+    label: "Cari lokasi adegan",
+    description: "Kata-kata yang perlu ditempatkan di adegan query untuk lokasi kejadian Astronaut, tampak, dan langit semua mencapai Mars.",
     heads: [
       {
         id: "location",
-        label: "Place in the scene",
-        description: "Rule: a word that participates in the scene attends to scene-location nouns it can causally see. Mars is reachable by all four; sky is also reachable by saw (which comes after sky in the sentence).",
+        label: "Cari lokasi adegan",
+        description: "Aturan: sebuah kata yang berpartisipasi dalam adegan menghadiri noun lokasi-adegan itu dapat dilihat secara kausal. Mars dapat dicapai oleh keempat; langit juga dapat dicapai dengan melihat (yang datang setelah langit kalimat).",
         kind: "content",
       },
     ],
   },
   {
     id: "L3",
-    label: "Resolve pronouns",
-    description: "Every pronoun in the sentence attends to its noun. Tap 'her' to see it resolve to the astronaut — inheriting all the Mars context the astronaut accumulated at the previous layer.",
+    label: "Temukan acuan kata ganti",
+    description: "Setiap kata ganti dalam kalimat menghadiri kata benda. Tap 'dia' untuk melihat itu menyelesaikan ke astronot yang mewarisi semua konteks Mars astronot akumulasi di lapisan sebelumnya.",
     heads: [
       {
         id: "refers",
-        label: "Resolve pronouns",
-        description: "Rule: a pronoun attends to the nearest preceding compatible noun (matching person/gender/number). In this sentence, only 'her' matches the rule.",
+        label: "Temukan acuan kata ganti",
+        description: "Aturan: sebuah kata ganti menghadiri noun yang terdekat yang kompatibel (cocok dengan orang/gender/nomor). Dalam kalimat ini, hanya 'dia' sesuai dengan aturan.",
         kind: "content",
       },
     ],
@@ -50,33 +50,33 @@ const layers: ExampleData["layers"] = [
   {
     id: "L4",
     label: "Previous-token",
-    description: "Same head as Layer 1 — every token pulls a copy of its previous token — but now the previous tokens have been enriched by the intervening layers. 'Blue' pulls 'her' again and this time gets her's resolved meaning ('the astronaut on Mars'). 'To' pulls 'looked' again and gets its Mars-enriched rep, and so on.",
+    description: "Kepala yang sama seperti Layer 1 sama dengan setiap orang token menarik salinan sebelumnya token Tapi sekarang yang sebelumnya token telah diperkaya oleh lapisan intervening. 'Blue' menarik 'dia' lagi dan kali ini mendapatkan nya diselesaikan makna ('astronaut di Mars'). 'To' menarik 'melihat' lagi dan mendapatkan rep kaya Mars, dan sebagainya.",
     heads: [
       {
         id: "prev",
         label: "Previous-token",
-        description: "Uses normal attention — every token offers the same Key and the same Value; position encoding biases strongly toward the token immediately before. The same head from Layer 1, re-applied over the now-richer representations.",
+        description: "Menggunakan normal attention Setiap orang token menawarkan Kunci yang sama dan Nilai yang sama; pengkodean posisi dengan keras terhadap token kepala yang sama dari Layer 1, re-disediakan atas representasi yang lebih kaya sekarang.",
         kind: "positional",
       },
     ],
   },
   {
     id: "L5",
-    label: "Find what verb acts on this",
-    description: "Each word inside a verb's object-phrase pulls in its verb context. Sky (object of 'looked to') pulls 'looked'. Her (inside saw's object phrase) pulls 'saw'. Blue pulls BOTH 'saw' (its verb directly) AND 'her' (which has already absorbed saw's context via the previous-token pass) — when multiple tokens match the rule, attention pulls all of them.",
+    label: "Temukan objek kata kerja",
+    description: "Setiap kata di dalam kata kerja \"Obyek\" menarik kata kerja. Sky (objek dari 'dilihat') menarik 'looked' token sesuai dengan aturan, attention menarik semua dari mereka.",
     heads: [
       {
         id: "verb-of-object",
-        label: "Find what verb acts on this",
-        description: "Rule: a word within a verb's object-phrase pulls in its verb context. When multiple nearby tokens carry the verb's context (the verb itself, or a noun that already absorbed it), attention pulls all of them, weighted. Tap 'sky', 'her', or 'blue' to see each token's bindings.",
+        label: "Temukan objek kata kerja",
+        description: "Aturan: sebuah kata dalam sebuah kata kerja objek-rasa menarik dalam konteks kata kerja. Ketika beberapa di dekatnya token membawa konteks kata kerja (kata kerja itu sendiri, atau kata benda yang sudah diserap), attention Semuanya, ditimbang, tepuk 'sky', 'dia', atau 'biru' untuk melihat masing-masing token'S mengikat.",
         kind: "content",
       },
     ],
   },
   {
     id: "Predict",
-    label: "Predict",
-    description: "The model reads 'blue's accumulated representation and ranks possible next words. The top candidate is 'planet' because everything blue now carries — Earth-human, on Mars, looking at the sky — fingerprints exactly that word.",
+    label: "Prediksi",
+    description: "Modelnya berbunyi 'blue's akumulasi representasi dan peringkat mungkin kata-kata berikutnya. kandidat atas adalah 'planet' karena semuanya biru sekarang membawa ▪ Bumi-manusia, di Mars, melihat ke langit sidik jari persis seperti itu.",
     heads: [],
   },
 ];
@@ -762,7 +762,7 @@ export const astronautExample: ExampleData = {
   predictions,
   answerEmbedding: {
     token: "Earth",
-    description: "a blue planet, home to humans, visible from other planets in the solar system",
+    description: "planet biru, rumah bagi manusia, terlihat dari planet lain di tata surya",
   },
 };
 

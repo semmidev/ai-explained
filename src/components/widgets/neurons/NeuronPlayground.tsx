@@ -319,8 +319,8 @@ export function NeuronPlayground() {
 
   return (
     <WidgetContainer
-      title="Neurons as Smooth Logic"
-      description="Tap each gate to see a neuron smoothly shift its weights to compute it."
+      title="Neuron sebagai Logika yang Mulus"
+      description="Sentuh setiap gerbang untuk melihat neuron secara perlahan menggeser beratnya untuk menghitungnya."
       onReset={reset}
     >
       {/* Gate selector */}
@@ -344,7 +344,7 @@ export function NeuronPlayground() {
       </div>
 
       <div className="mb-2 text-center font-mono text-sm text-foreground">
-        output = sigmoid(weight<sub>A</sub> &times; input<sub>A</sub> + weight<sub>B</sub> &times; input<sub>B</sub> + bias)
+        keluaran = sigmoid Daviesweight<sub>A</sub> × masukan<sub>A</sub> + berat<sub>B</sub> × masukan<sub>B</sub> + bias
       </div>
 
       {/* Interactive neuron diagram */}
@@ -352,7 +352,7 @@ export function NeuronPlayground() {
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
-        aria-label="Interactive neuron diagram"
+        aria-label="Diagram neuron interaktif"
       >
         <defs>
           <marker
@@ -375,7 +375,7 @@ export function NeuronPlayground() {
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Input A
+          Masukan A
         </text>
         {compact && active === "inputA" && (
           <circle cx={IN_X} cy={IN_A_Y} r={27} fill="#3b82f6" opacity={0.18} />
@@ -404,7 +404,7 @@ export function NeuronPlayground() {
             fill="transparent"
             className="cursor-pointer"
             role="button"
-            aria-label="Adjust Input A"
+            aria-label="Atur Masukan A"
             onClick={() => selectFromDiagram("inputA")}
           />
         )}
@@ -430,7 +430,7 @@ export function NeuronPlayground() {
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Input B
+          Masukan B
         </text>
         {compact && active === "inputB" && (
           <circle cx={IN_X} cy={IN_B_Y} r={27} fill="#3b82f6" opacity={0.18} />
@@ -459,7 +459,7 @@ export function NeuronPlayground() {
             fill="transparent"
             className="cursor-pointer"
             role="button"
-            aria-label="Adjust Input B"
+            aria-label="Atur Masukan B"
             onClick={() => selectFromDiagram("inputB")}
           />
         )}
@@ -506,7 +506,7 @@ export function NeuronPlayground() {
             max={15}
             step={0.1}
             onChange={setW1}
-            label="Weight A"
+            label="Berat A"
             interpret={interpretWeight}
             width={90}
           />
@@ -516,7 +516,7 @@ export function NeuronPlayground() {
             x={waX}
             y={waY}
             text={`×${w1.toFixed(1)}`}
-            label="Weight A"
+            label="Berat A"
             active={active === "w1"}
             onSelect={() => selectFromDiagram("w1")}
           />
@@ -560,7 +560,7 @@ export function NeuronPlayground() {
             max={15}
             step={0.1}
             onChange={setW2}
-            label="Weight B"
+            label="Berat B"
             interpret={interpretWeight}
             width={90}
           />
@@ -570,7 +570,7 @@ export function NeuronPlayground() {
             x={wbX}
             y={wbY}
             text={`×${w2.toFixed(1)}`}
-            label="Weight B"
+            label="Berat B"
             active={active === "w2"}
             onSelect={() => selectFromDiagram("w2")}
           />
@@ -593,7 +593,7 @@ export function NeuronPlayground() {
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Sum
+          Jumlah
         </text>
         <circle
           cx={SUM_X}
@@ -687,7 +687,7 @@ export function NeuronPlayground() {
           fontSize={fontSize(9)}
           className="fill-success font-semibold uppercase tracking-wider pointer-events-none select-none"
         >
-          Activation
+          Aktivasi
         </text>
         <path d={sigmoidPath} fill="none" stroke="#10b981" strokeWidth="2" />
         <line
@@ -737,7 +737,7 @@ export function NeuronPlayground() {
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Output
+          Keluaran
         </text>
         <circle
           cx={OUT_X}
@@ -781,10 +781,10 @@ export function NeuronPlayground() {
         <div className="mt-3 space-y-2 rounded-lg bg-surface p-3">
           {(
             [
-              { param: "inputA", label: "Input A", value: inputA, min: 0, max: 1, set: setInputA, interpret: interpretInput },
-              { param: "inputB", label: "Input B", value: inputB, min: 0, max: 1, set: setInputB, interpret: interpretInput },
-              { param: "w1", label: "Weight A", value: w1, min: -15, max: 15, set: setW1, interpret: interpretWeight },
-              { param: "w2", label: "Weight B", value: w2, min: -15, max: 15, set: setW2, interpret: interpretWeight },
+              { param: "inputA", label: "Masukan A", value: inputA, min: 0, max: 1, set: setInputA, interpret: interpretInput },
+              { param: "inputB", label: "Masukan B", value: inputB, min: 0, max: 1, set: setInputB, interpret: interpretInput },
+              { param: "w1", label: "Berat A", value: w1, min: -15, max: 15, set: setW1, interpret: interpretWeight },
+              { param: "w2", label: "Berat B", value: w2, min: -15, max: 15, set: setW2, interpret: interpretWeight },
               { param: "bias", label: "Bias", value: bias, min: -20, max: 20, set: setBias, interpret: interpretBias },
             ] as const
           ).map((slider) => (
@@ -806,7 +806,7 @@ export function NeuronPlayground() {
       {/* Truth table */}
       <div className="mt-4">
         <div className="text-xs font-semibold text-foreground mb-2">
-          Input Combinations
+          Kombinasi Masukan
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
@@ -819,7 +819,7 @@ export function NeuronPlayground() {
                   B
                 </th>
                 <th className="px-2 py-1.5 text-left font-medium text-muted">
-                  Output
+                  Keluaran
                 </th>
                 {gateTargets && (
                   <>
@@ -902,7 +902,7 @@ export function NeuronPlayground() {
           onClick={() => selectGate(nextGate)}
           className="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-dark"
         >
-          Try the Next Logic Gate →
+          Cobalah Gerbang Logika Berikutnya →
         </button>
       </div>
     </WidgetContainer>

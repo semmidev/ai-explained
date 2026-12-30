@@ -843,7 +843,7 @@ export function BigramExplorer() {
   return (
     <WidgetContainer
       title="Bigram Explorer"
-      description="Given the previous word, what comes next?"
+      description="Mengingat kata sebelumnya, apa yang terjadi selanjutnya?"
       onReset={resetState}
     >
       {/* Mode tabs */}
@@ -852,7 +852,7 @@ export function BigramExplorer() {
       {mode === "explore" ? (
         <div className="space-y-4">
           <div className="text-xs text-muted">
-            Pick a starting word, then tap predictions to build a sentence one word at a time. Watch how the model only ever looks at the last word you picked.
+            Pilih kata awal, lalu tekan prediksi untuk membangun kalimat satu per satu. perhatikan bagaimana model hanya melihat pada kata terakhir yang kamu pilih.
           </div>
 
           {/* Starting word selector */}
@@ -899,7 +899,7 @@ export function BigramExplorer() {
           {bigramResults && (
             <div className="space-y-1.5">
               <div className="text-xs text-muted">
-                The model only sees &ldquo;<span className="font-mono font-bold text-foreground">{selectedWord}</span>&rdquo; — click a prediction to add it:
+                Model hanya melihat<span className="font-mono font-bold text-foreground">{selectedWord}</span>Klik prediksi untuk menambahkannya:
               </div>
               {bigramResults.map((b) => (
                 <button
@@ -926,7 +926,7 @@ export function BigramExplorer() {
               ))}
               {exploreSentence.length > 2 && (
                 <div className="mt-2 text-xs text-muted">
-                  {exploreSentence.length} words so far. Each pair makes sense, but read the whole thing — nonsense! The model forgets everything before the last word.
+                  {exploreSentence.length} Setiap pasangan masuk akal, tapi membaca semuanya omong kosong!
                 </div>
               )}
             </div>
@@ -935,7 +935,7 @@ export function BigramExplorer() {
       ) : (
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-medium text-muted">Start with:</span>
+            <span className="text-xs font-medium text-muted">Mulai dengan:</span>
             <select
               value={startWord}
               onChange={(e) => setStartWord(e.target.value)}
@@ -950,7 +950,7 @@ export function BigramExplorer() {
           </div>
 
           <SliderControl
-            label="Temperature"
+            label="Temperatur"
             value={temperature}
             min={0}
             max={2}
@@ -959,8 +959,8 @@ export function BigramExplorer() {
             formatValue={(v) => v.toFixed(1)}
           />
           <div className="-mt-1 flex justify-between text-[11px] text-muted sm:px-24 sm:text-[10px]">
-            <span>Always pick top word</span>
-            <span>Pick more randomly</span>
+            <span>Selalu pilih kata atas</span>
+            <span>Pilih secara acak</span>
           </div>
 
           <div className="flex gap-2">
@@ -968,13 +968,13 @@ export function BigramExplorer() {
               onClick={handleGenerate}
               className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
             >
-              {isGenerating ? "Stop" : "Generate"}
+              {isGenerating ? "Berhenti" : "Hasilkan"}
             </button>
             <button
               onClick={handleClear}
               className="rounded-md border border-border px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
             >
-              Clear
+              Hapus
             </button>
           </div>
 
@@ -987,8 +987,8 @@ export function BigramExplorer() {
                 )}
               </div>
               <div className="text-xs text-muted">
-                {generatedWords.length} words generated.
-                {" "}Each pair of words makes sense, but the overall text is nonsense — the model can only see one word at a time.
+                {generatedWords.length} kata-kata yang dihasilkan.
+                {" "}Setiap kata masuk akal, tetapi teks keseluruhannya tidak masuk akal.
               </div>
             </>
           )}

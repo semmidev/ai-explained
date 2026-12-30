@@ -76,7 +76,7 @@ export function ConversationsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="cv"
       css={css}
-      label="Chat bubbles rearranging into a single document with User and AI labels"
+      label="Busa Chat menyusun ulang menjadi dokumen tunggal dengan label pengguna dan AI"
     >
       <g className="cv-doc">
         <rect x={DOC.x} y={DOC.y} width={DOC.w} height={DOC.h} rx={6} fill="white" stroke="#cbd5e1" />
@@ -104,7 +104,7 @@ export function ConversationsArt({ accent }: { accent: string }) {
               fontWeight={700}
               fontFamily="var(--font-geist-mono)"
             >
-              {isUser ? "User:" : "AI:"}
+              {isUser ? "Pengguna:" : "AI:"}
             </text>
             <text y={0} fontSize={11} fill="#1e293b" fontFamily="var(--font-geist-mono)">
               {m.text}

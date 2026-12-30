@@ -1,18 +1,19 @@
 ---
 term: completion
 aliases: [completions]
+short: "Teks lanjutan yang dihasilkan model berdasarkan prompt atau konteks yang diberikan."
 firstAppearance: post-training
 ---
 
-A **completion** is the text a model writes when you hand it a piece of text to continue.
+**completion** adalah teks yang ditulis oleh model ketika kamu menyerahkannya sepotong teks untuk dilanjutkan.
 
-The text you hand over is the prompt. The model reads it and writes what comes next, and that is the completion. Chatting, reasoning and using tools are all built out of this one step, by choosing what goes into the prompt and what to do with the completion that comes back.
+Teks yang kamu berikan adalah promptModel membacanya dan menulis apa yang datang berikutnya, dan itu adalah completionChatting, penalaran dan menggunakan tool semua dibangun dari satu langkah ini, dengan memilih apa yang masuk ke prompt dan apa yang harus dilakukan dengan completion itu datang kembali.
 
-Some completions:
+Beberapa completion:
 
-- **Finishing a sentence** — the prompt is "the cat sat on the", and the completion is "mat".
-- **Answering a question** — the prompt is your question, and the completion is an answer, because on the page the model learned from, answers are what follow questions.
-- **A reply in a chat** — the prompt is every message so far, with markers saying who said what, and the completion is the next thing the assistant says.
-- **A request that is not for you** — sometimes the completion is a tool call, addressed to the program running the model rather than to the person reading.
+- **Menyelesaikan suatu kalimat** Itu.. prompt adalah "the cat sat on the", dan completion adalah "mat".
+- **Menjawab pertanyaan** ) prompt adalah pertanyaan kamu, dan completion adalah jawaban, karena di halaman model yang dipelajari dari, jawabannya adalah pertanyaan-pertanyaan berikut.
+- **Jawaban dalam percakapan** adalah prompt setiap pesan sejauh ini, dengan penanda yang mengatakan apa, dan completion adalah hal berikutnya yang dikatakan asisten.
+- **Permintaan yang bukan untukmu**, kadang-kadang completion adalah tool call, ditujukan ke program menjalankan model daripada orang yang membaca.
 
-The same machine produces all four. What changes is the prompt it was given, and who reads the completion.
+Mesin yang sama menghasilkan keempatnya. perubahan adalah prompt yang diberikan, dan yang membaca completion.

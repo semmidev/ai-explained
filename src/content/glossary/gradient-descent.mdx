@@ -1,18 +1,19 @@
 ---
 term: gradient descent
 aliases: []
+short: "Metode optimasi yang mengubah parameter ke arah berlawanan dengan gradien untuk menurunkan loss."
 firstAppearance: optimization
 ---
 
-**Gradient descent** is a more efficient way of optimizing the parameters of a model during training: nudge each parameter in the direction of its gradient, then repeat.
+**Gradient descent** adalah cara yang lebih efisien untuk mengoptimalkan parameter sebuah model selama pelatihan: menyenggol setiap parameter ke arah gradiennya, kemudian ulangi.
 
-Random search (try a tiny change, keep it if it helped, repeat) works but is hopelessly slow when there are millions of parameters — you have no idea which of the millions to change first or in what direction. Gradient descent solves this by computing, for every parameter at once, the direction that shrinks the loss fastest. That direction is the gradient; you take a small step that way, recompute, and repeat. This only works because real models are built to be **smooth** — small parameter changes give small, predictable changes in the loss, so the gradient really does point the way.
+Pencarian acak (cobalah perubahan kecil, simpanlah jika membantu, ulangi) bekerja tetapi sangat lambat ketika ada jutaan parameter ▪ kamu tidak tahu mana dari jutaan orang yang akan berubah terlebih dahulu atau ke arah mana. Gradient descent memecahkan ini dengan komputasi, untuk setiap parameter sekaligus, arah yang menyusut loss tercepat arah itu adalah gradien, anda mengambil langkah kecil seperti itu, recomput, dan ulangi. ini hanya bekerja karena model asli dibuat untuk menjadi **mulus** ▪ Perubahan parameter kecil memberikan perubahan kecil yang dapat diprediksi dalam loss, jadi gradien benar-benar menunjukkan jalan.
 
-Some examples:
+Beberapa contoh:
 
-- **A ball rolling down a hill** — gravity pulls it in the steepest direction; it stops at the bottom of the valley. The mechanical analogue, and the picture used in the optimization chapter's widget.
-- **Tuning a one-knob model** — try a setting, see the loss; the slope tells you whether to nudge the knob up or down. Step that way, repeat.
-- **Training a small neural network** — use [backpropagation](/glossary#backpropagation) to compute the gradient for every weight, then update each by a small fraction of its gradient. Repeat for millions of steps.
-- **Training ChatGPT** — the same algorithm, applied to about a trillion parameters, for months on tens of thousands of GPUs.
+- **A ball rolling down a hill** ▪ gravitasi menariknya ke arah paling curam; berhenti di bagian bawah lembah. analogi mekanis, dan gambar yang digunakan dalam widget bab optimasi.
+- **Menala model satu-knob** mencoba setting, lihat loss; kemiringan memberitahu anda apakah akan mendorong tombol naik atau turun.
+- **Melatih jaringan saraf kecil** gunakan [backpropagation](/glossary#backpropagation) untuk menghitung gradien untuk setiap berat badan, lalu perbarui setiap pecahan kecil gradiennya.
+- **Pelatihan ChatGPT** AEAlgoritma yang sama, diterapkan untuk parameter sekitar triliunan, selama berbulan-bulan puluhan ribu GPU.
 
-Without gradient descent, you'd be guessing the direction of every parameter change — hopeless when there are millions of them. Gradient descent is what makes large-model training work at all.
+Tanpa gradient descentKamu akan menebak arah setiap parameter berubah. Tidak ada harapan ketika mereka jutaan. Gradient descent adalah apa yang membuat besar model pelatihan bekerja sama sekali.

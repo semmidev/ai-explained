@@ -1,20 +1,21 @@
 ---
 term: prompt
 aliases: [prompts, prompting, prompted]
+short: "Masukan yang diberikan kepada model untuk mengarahkan keluaran yang dihasilkan."
 firstAppearance: computation
 ---
 
-A **prompt** is the text you give a language model as input.
+**prompt** adalah teks yang kamu berikan sebuah model bahasa sebagai masukan.
 
-In a chat model like ChatGPT, the prompt is everything before the model starts replying — your current message, any earlier messages in the conversation, and any "system" instructions the developer set up to steer the model's behaviour. By default, what's in the prompt is the model's only working knowledge of the current conversation.
+Dalam model obrolan seperti ChatGPT, prompt adalah segalanya sebelum model mulai menjawab pesan kamu saat ini, setiap pesan sebelumnya dalam percakapan, dan apapun "system" instruksi yang developer atur untuk mengarahkan model perilaku. Secara baku, apa yang ada di prompt model ini hanya bekerja pengetahuan percakapan saat ini.
 
-Some examples:
+Beberapa contoh:
 
-- **A simple question** — "What's the capital of France?" The model reads this and predicts the next tokens, which happen to spell out "Paris".
-- **A code completion** — your half-written code is the prompt; the model predicts what comes next.
-- **A multi-turn chat** — every message in the history (yours and the model's) is concatenated into one big prompt for predicting the next response.
-- **A system prompt** — developers can put detailed instructions in front of every user message ("You are a helpful coding assistant…") so the model behaves consistently across users.
+- **Pertanyaan sederhana** ▪ "What's the capital of France?" Model membaca ini dan memprediksi berikutnya token, yang terjadi untuk mengeja "Paris".
+- **Kode completion** (kode setengah tulisanmu) adalah prompt; model memprediksi apa yang akan terjadi selanjutnya.
+- **Percakapan multi-turn** setiap pesan dalam sejarah (kamu dan model) dikonkatenasi menjadi satu besar prompt untuk memprediksi respon berikutnya.
+- **A system prompt** Pengembang dapat menempatkan instruksi rinci di depan setiap pesan pengguna ("You are a helpful coding assistant…") sehingga model berperilaku konsisten di seluruh pengguna.
 
-Most of what a language model "knows" about the current conversation lives in the prompt — change the prompt and the response changes.
+Kebanyakan apa model bahasa "knows" tentang percakapan saat ini hidup di prompt Mengubah prompt dan respon berubah.
 
-What the model writes back is called the completion.
+Apa model menulis kembali disebut completion.

@@ -48,10 +48,10 @@ interface Sentence {
 }
 
 const SENTENCES: Sentence[] = [
-  { label: "dog blah cat it", tokens: [DOG, BLA, CAT, IT] },
-  { label: "cat blah dog it", tokens: [CAT, BLA, DOG, IT] },
-  { label: "dog cat blah it", tokens: [DOG, CAT, BLA, IT] },
-  { label: "blah dog cat it", tokens: [BLA, DOG, CAT, IT] },
+  { label: "anjing bla kucing itu", tokens: [DOG, BLA, CAT, IT] },
+  { label: "kucing bla anjing itu", tokens: [CAT, BLA, DOG, IT] },
+  { label: "Kucing anjing, bla, bla", tokens: [DOG, CAT, BLA, IT] },
+  { label: "Kucing anjing bla itu", tokens: [BLA, DOG, CAT, IT] },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -189,8 +189,8 @@ export function RoPEToyTokens() {
 
   return (
     <WidgetContainer
-      title="RoPE with Our Toy Tokens"
-      description="Drag the rotation speed from 0° to see how RoPE makes closer nouns win"
+      title="RoPE dengan Mainan Token kita"
+      description="Seret kecepatan rotasi dari 0° untuk melihat bagaimana RoPE membuat nouns lebih dekat menang"
       onReset={handleReset}
     >
       <div className="flex flex-col gap-4">
@@ -214,7 +214,7 @@ export function RoPEToyTokens() {
         {/* Rotation speed slider — the key control */}
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/30">
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-            Rotation speed (degrees per position)
+            Kecepatan rotasi (derajat per posisi)
           </div>
           <SliderControl
             label=""
@@ -227,7 +227,7 @@ export function RoPEToyTokens() {
           />
           <div className="mt-1 text-[11px] text-amber-700/70 dark:text-amber-400/70">
             {degPerPos === 0
-              ? "No rotation — attention is position-blind. Both nouns get equal scores."
+              ? "Tidak ada rotasi attention yang buta posisi."
               : `Each position rotates by ${degPerPos}°. Closer words have smaller angle difference → higher dot product.`}
           </div>
         </div>
@@ -254,7 +254,7 @@ export function RoPEToyTokens() {
                 {tok.label}
               </span>
               <span className="text-[10px] text-muted">
-                rot {i * degPerPos}°
+                membusuk {i * degPerPos}°
               </span>
             </div>
           ))}
@@ -266,9 +266,9 @@ export function RoPEToyTokens() {
             <thead>
               <tr className="text-[10px] uppercase tracking-wider text-muted">
                 <th className="pb-1.5 text-left font-medium">Token</th>
-                <th className="pb-1.5 font-medium">Distance</th>
-                <th className="pb-1.5 font-medium">Angle diff</th>
-                <th className="pb-1.5 font-medium">Dot product</th>
+                <th className="pb-1.5 font-medium">Jarak</th>
+                <th className="pb-1.5 font-medium">Diff sudut</th>
+                <th className="pb-1.5 font-medium">Hasil kali titik</th>
                 <th className="pb-1.5 font-medium">Attention</th>
               </tr>
             </thead>
@@ -336,7 +336,7 @@ export function RoPEToyTokens() {
                   {noun.label}
                 </span>
                 {" ("}
-                {noun.distance} apart{")"}
+                {noun.distance} terpisah{")"}
               </span>
             </div>
           ))}
@@ -346,19 +346,16 @@ export function RoPEToyTokens() {
         <div className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground">
           {degPerPos === 0 ? (
             <>
-              With no rotation, both nouns get <strong>identical</strong>{" "}
-              attention scores — the model can&apos;t tell which is closer.
-              Drag the rotation speed up to see RoPE break the tie.
+              Dengan tidak ada rotasi, kedua kata benda mendapatkan <strong>identik</strong>{" "}
+              attention skor ▪ Model tidak dapat mengatakan yang lebih dekat. tarik rotasi kecepatan untuk melihat RoPE mematahkan dasi.
             </>
           ) : (
             <>
               <strong style={{ color: sentence.tokens[closerNoun.idx].color }}>
                 {closerNoun.label}
               </strong>{" "}
-              is closer ({closerNoun.distance} position
-              {closerNoun.distance !== 1 ? "s" : ""} away) so its key is rotated
-              closer to <strong>it</strong>&apos;s query → higher dot product →
-              more attention. The further noun loses out.
+              lebih dekat ({closerNoun.distance} posisi
+              {closerNoun.distance !== 1 ? "s" : ""} jauh) sehingga kuncinya diputar lebih dekat ke <strong>it</strong>query → Tinggi hasil kali titik → lebih banyak attention.
             </>
           )}
         </div>

@@ -1,18 +1,19 @@
 ---
 term: neural network
-aliases: [neural networks, neural net, neural nets]
+aliases: [neural networks, neural net, neural nets, jaringan saraf]
+short: "Susunan lapisan yang mengolah data dengan parameter yang dapat dipelajari."
 firstAppearance: neurons
 ---
 
-A **neural network** is a model built by connecting lots of neurons together into layers.
+**jaringan saraf** adalah model yang dibuat dengan menghubungkan banyak neuron menjadi lapisan.
 
-Each neuron takes a weighted sum of its inputs, runs the result through an activation function, and passes its output along. Layers are stacked so each layer's outputs become the next layer's inputs. Training adjusts all the weights so the whole stack ends up producing useful outputs.
+Setiap neuron mengambil jumlah yang ditimbang dari masukan, menjalankan hasil melalui fungsi aktivasi, dan melewati keluaran bersama. Layer ditumpuk sehingga keluaran setiap lapis menjadi input lapisan berikutnya. Pelatihan menyesuaikan semua beban sehingga seluruh stack berakhir menghasilkan output berguna.
 
-Some examples:
+Beberapa contoh:
 
-- **A single neuron** — technically a one-neuron neural network. The smallest possible case.
-- **A small image classifier** — three or four layers of neurons that take pixel values in and output a probability that the image is a cat.
-- **A neural-network language model** — many layers, each containing thousands of neurons; takes a sequence of tokens in and predicts the next one.
-- **ChatGPT (GPT-4)** — hundreds of layers, hundreds of billions of parameters; still just neurons wired together into a giant network.
+- **Sebuah neuron tunggal** secara teknis jaringan saraf satu-neuron.
+- **Pemgolong gambar kecil** 3 atau 4 lapisan neuron yang mengambil nilai piksel dan menghasilkan probabilitas bahwa gambar adalah kucing.
+- **Model bahasa jaringan saraf** banyak lapisan, masing-masing berisi ribuan neuron; mengambil urutan token di dan memprediksi berikutnya.
+- **ChatGPT (GPT-4)** ratusan lapisan, ratusan miliar parameter; masih hanya neuron kabel bersama-sama ke jaringan raksasa.
 
-Pretty much all modern AI is built on neural networks. The differences between models are mostly in how the neurons are wired (feed-forward layers, attention, and so on) and how big the network is.
+Hampir semua AI modern dibangun pada jaringan saraf perbedaan antara model sebagian besar dalam bagaimana neuron kabelfeed-forward lapisan, attention, dan seterusnya) dan seberapa besar jaringan.

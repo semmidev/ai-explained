@@ -1,19 +1,20 @@
 ---
 term: activation function
-aliases: [activation functions]
+aliases: [activation functions, fungsi aktivasi]
+short: "Fungsi yang mengolah jumlah berbobot pada neuron. Fungsi nonlinier seperti ReLU memungkinkan jaringan mempelajari pola yang lebih kompleks."
 firstAppearance: neurons
 ---
 
-An **activation function** is the function applied at the end of a neuron to turn its weighted sum into a final output.
+**fungsi aktivasi** adalah fungsi yang diterapkan di akhir sebuah neuron untuk mengubah jumlah yang ditimbang menjadi keluaran akhir.
 
-Without one, stacking neurons in layers would collapse mathematically into a single linear model — you'd get nothing extra from depth. The activation function is what makes deep networks more powerful than shallow ones.
+Tanpa satu, menumpuk neuron dalam lapisan akan runtuh secara matematis menjadi model linear tunggal kamu akan mendapatkan apa-apa ekstra dari kedalaman. fungsi aktivasi adalah apa yang membuat jaringan dalam lebih kuat daripada yang dangkal.
 
-Some common activation functions:
+Beberapa fungsi aktivasi umum:
 
-- **sigmoid** — smoothly squashes any number into the range 0 to 1. Big positive inputs become close to 1, big negative inputs become close to 0, with a smooth slope in between. The classic activation, used in the neurons chapter's examples.
-- **ReLU** — `max(0, x)`. Passes positive numbers through unchanged; turns negatives into 0. Simpler than sigmoid and very widely used.
-- **Swish** (also called **SiLU**) — `x · sigmoid(x)`. Like ReLU for positive values, but with a small dip below zero on the negative side. Neurons that want to switch "off" settle at the bottom of the dip rather than drifting into ReLU's flat dead zone — which is why most frontier models prefer Swish.
-- **tanh** — like sigmoid but ranges from −1 to 1 instead of 0 to 1.
-- **softmax** — applied at the very end of a classifier to turn raw scores into probabilities that sum to 1.
+- **sigmoid** secara lancar melumatkan angka apapun ke dalam jangkauan 0 sampai 1. Masukan positif besar menjadi dekat dengan 1, input negatif besar mendekati 0, dengan kemiringan halus di antaranya. Aktivasi klasik, yang digunakan dalam contoh-contoh bab neuron.
+- **RLU** ▪ `max(0, x)`. Melewati angka positif melalui tidak berubah; mengubah negatif menjadi 0. Sederhana daripada sigmoid dan sangat umum digunakan.
+- **Swish** (juga dipanggil) **SiLU**) — `x · sigmoid(x)`Seperti ReLU untuk nilai positif, tetapi dengan dip kecil di bawah nol pada sisi negatif. Neuron yang ingin beralih "off" menetap di bagian bawah dip daripada hanyut ke zona mati ReLU yang mengapa sebagian besar model paling mutakhir Lebih suka Swish.
+- **tanh** seperti sigmoid tetapi berkisar dari &#123;1}1 ke 1 bukan 0 ke 1.
+- **softmax** terapan pada akhir dari klasifikasi untuk mengubah skor mentah menjadi probabilitas yang jumlahnya menjadi 1.
 
-All activation functions share one critical property: they're smooth enough that training can use small parameter nudges to improve the model.
+Semua fungsi aktivasi berbagi satu properti kritis: mereka cukup halus sehingga pelatihan dapat menggunakan parameter kecil dorongan untuk meningkatkan model.

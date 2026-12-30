@@ -196,14 +196,14 @@ export function LinearCollapseDemo() {
   return (
     <WidgetContainer
       title="Linear Collapse Demo"
-      description="See what happens when you remove the activation function"
+      description="Lihat apa yang terjadi ketika kamu menghapus fungsi aktivasi"
       onReset={buildAndReset}
     >
       <div className="flex flex-col gap-4 lg:flex-row">
         {/* Controls */}
         <div className="flex flex-col gap-3 lg:w-52">
           <SliderControl
-            label="Depth"
+            label="Kedalaman"
             value={depth}
             min={1}
             max={5}
@@ -212,7 +212,7 @@ export function LinearCollapseDemo() {
             formatValue={(v) => `${v} layers`}
           />
           <ToggleControl
-            label="Activation function"
+            label="Fungsi aktivasi"
             checked={useActivation}
             onChange={setUseActivation}
           />
@@ -225,7 +225,7 @@ export function LinearCollapseDemo() {
                 : "bg-accent/10 text-accent hover:bg-accent/20"
             }`}
           >
-            {training ? "Stop" : "Train"}
+            {training ? "Berhenti" : "Kereta"}
           </button>
 
           {epoch > 0 && (
@@ -243,7 +243,7 @@ export function LinearCollapseDemo() {
 
           {!useActivation && (
             <div className="mt-2 rounded-md bg-warning/10 px-3 py-2 text-[10px] text-warning leading-relaxed">
-              <strong>No activation:</strong> No matter how many layers, the decision boundary stays straight — all layers collapse to one.
+              <strong>Tidak ada aktivasi:</strong> Tidak peduli berapa banyak lapisan, batas keputusan tetap lurus. Semua lapisan runtuh menjadi satu.
             </div>
           )}
         </div>
@@ -284,7 +284,7 @@ export function LinearCollapseDemo() {
             ))}
           </svg>
           <div className="mt-1 text-center text-[10px] text-muted">
-            Blue = class 0, Orange = class 1. Background shows network prediction.
+            Biru = kelas 0, Orange = kelas 1. Latar belakang menunjukkan prediksi jaringan.
           </div>
         </div>
       </div>

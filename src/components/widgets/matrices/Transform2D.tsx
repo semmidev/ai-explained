@@ -77,9 +77,9 @@ interface Preset {
 
 const PRESETS: Preset[] = [
   { label: "Identity", e1: [1, 0], e2: [0, 1] },
-  { label: "Rotate 90\u00b0", e1: [0, 1], e2: [-1, 0] },
-  { label: "Rotate 45\u00b0", e1: [0.707, 0.707], e2: [-0.707, 0.707] },
-  { label: "Scale 2\u00d7", e1: [2, 0], e2: [0, 2] },
+  { label: "Putar 90\\u00b0", e1: [0, 1], e2: [-1, 0] },
+  { label: "Putar 45\\u00b0", e1: [0.707, 0.707], e2: [-0.707, 0.707] },
+  { label: "Skala 2\\u00d7", e1: [2, 0], e2: [0, 2] },
   { label: "Stretch X", e1: [2, 0], e2: [0, 1] },
   { label: "Shear", e1: [1, 0], e2: [0.5, 1] },
   { label: "Reflect", e1: [-1, 0], e2: [0, 1] },
@@ -183,13 +183,13 @@ export function Transform2D() {
 
   return (
     <WidgetContainer
-      title="2D Matrix Transformation"
-      description="Four numbers control where two basis vectors land — and all of 2D space follows"
+      title="Transformasi Matrix 2D"
+      description="Empat kontrol angka di mana dua basis vektor tanah dan semua ruang 2D berikut"
       onReset={handleReset}
     >
       {/* Shape selector */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-muted">Shape:</span>
+        <span className="text-xs font-medium text-muted">Bentuk:</span>
         {SHAPE_OPTIONS.map((s) => (
           <button
             key={s.id}
@@ -442,9 +442,9 @@ export function Transform2D() {
           </div>
           <div className="mt-1 text-xs text-muted">
             {Math.abs(det) < 0.01
-              ? "Singular \u2014 a dimension collapses!"
+              ? "Singular \\u2014 dimensi runtuh!"
               : det < 0
-                ? "Orientation flipped"
+                ? "Orientasi dibalik"
                 : `Area \u00d7 ${Math.abs(det).toFixed(2)}`}
           </div>
         </div>
@@ -455,7 +455,7 @@ export function Transform2D() {
         {/* ê₁ (red) — where x-axis lands */}
         <div className="rounded-lg border-2 border-red-400 bg-red-500/5 p-2.5">
           <div className="mb-1.5 text-xs font-semibold text-red-500">
-            ê&#x2081; &mdash; where x-axis lands
+            ê1 ▪ Dimana x-axis mendarat
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -496,7 +496,7 @@ export function Transform2D() {
         {/* ê₂ (green) — where y-axis lands */}
         <div className="rounded-lg border-2 border-green-500 bg-green-500/5 p-2.5">
           <div className="mb-1.5 text-xs font-semibold text-green-600">
-            ê&#x2082; &mdash; where y-axis lands
+            ê2. di mana y-axis mendarat
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">

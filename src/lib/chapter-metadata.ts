@@ -5,7 +5,7 @@ import { getOgDiagram } from "./og-diagrams";
 export function chapterMetadata(slug: string): Metadata {
   const ch = getChapter(slug);
   if (!ch) {
-    return { title: "Chapter not found" };
+    return { title: "Bab tidak ditemukan" };
   }
   // Chapters with a curated diagram get their own OG image; others fall back
   // to the site-wide branded card.
@@ -18,6 +18,7 @@ export function chapterMetadata(slug: string): Metadata {
       canonical: `/${slug}`,
     },
     openGraph: {
+      locale: "id_ID",
       title,
       description: ch.description,
       images: [ogImage],

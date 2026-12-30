@@ -1,18 +1,19 @@
 ---
 term: positional encoding
 aliases: [positional encodings, position encoding, position encodings]
+short: "Cara memberikan informasi tentang urutan atau posisi token kepada model."
 firstAppearance: positions
 ---
 
-A **positional encoding** is the technique used to give an attention-based model a sense of where each token is in the sequence, since attention by itself is position-blind.
+A **positional encoding** adalah teknik yang digunakan untuk memberikan sebuah model berbasis perhatian rasa di mana setiap token dalam urutan, karena attention dengan sendirinya adalah buta posisi.
 
-Without a positional encoding, "the dog bit the man" and "the man bit the dog" would produce identical attention patterns — the model would see which words are present but not which came first. Positional encoding fixes this so word order matters. The two main approaches used in practice are ALiBi (linear distance penalties added to attention scores) and RoPE (rotating each token's query and key vectors by an angle proportional to position).
+Tanpa positional encoding, "the dog bit the man" dan "the man bit the dog" akan menghasilkan identik attention pola-pola model akan melihat kata-kata mana yang ada tapi bukan yang datang pertama. Positional encoding Dua pendekatan utama yang digunakan dalam praktek adalah ALiBi (hukuman jarak linear ditambahkan ke attention dan RoPE (Membusuk masing-masing token's query dan vektor key (Dan demi yang mengatur dan menjalankan segala macam urusan) demi malaikat-malaikat yang mencabut nyawa orang-orang mukmin secara pelan-pelan.
 
-Some examples:
+Beberapa contoh:
 
-- **No positional encoding** — attention treats the words as a bag with no order; "dog bit man" = "man bit dog". Broken for language.
-- **ALiBi** — subtract a small penalty from each attention score proportional to the distance between tokens. Used by BLOOM and MPT.
-- **RoPE** — rotate each token's query and key vectors by an angle proportional to position; the dot product then naturally falls off with distance. Used by Llama, Mistral, Gemma, Qwen, DeepSeek.
-- **Combined with causal masking** — positional encoding handles *distance*; causal masking handles *direction* (each token can only attend to earlier tokens).
+- **Tidak ada positional encoding** — attention Perlakukan kata-kata sebagai tas tanpa perintah; "dog bit man" = "man bit dog". rusak untuk bahasa.
+- **Alibi** mengurangi hukuman kecil dari masing-masing attention skor proporsional dengan jarak antara token. Digunakan oleh BLOOM dan MPT.
+- **RoPE** ▪ Berputar masing-masing token's query dan vektor key oleh sudut proporsional ke posisi; yang hasil kali titik kemudian secara alami jatuh dengan jarak digunakan oleh Llama, Mistral, Gemma, Qwen, DeepSeek.
+- **Gabungan dengan causal masking** — positional encoding handel *jarak*; causal masking handel *arah* (Each token hanya dapat menghadiri sebelumnya token).
 
-Positional encoding is one of the under-appreciated pieces of modern transformers — without it, attention couldn't tell a sentence from a bag of words.
+Positional encoding adalah salah satu bagian yang kurang dihargai dari transformer modern tanpa itu, attention tidak bisa mengatakan sebuah kalimat dari sekantong kata.

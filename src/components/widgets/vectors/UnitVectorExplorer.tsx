@@ -55,12 +55,12 @@ export function UnitVectorExplorer() {
 
   return (
     <WidgetContainer
-      title="Unit Vectors"
-      description="A unit vector has magnitude 1 — the standard size for a vector"
+      title="Satuan Vektor"
+      description="Sebuah vektor unit memiliki skala 1 ▪ ukuran standar untuk sebuah vektor"
       onReset={handleReset}
     >
       <p className="text-sm text-muted mb-3">
-        Design your own animal! Drag any slider to change a property. The other properties automatically scale down so the vector stays a unit vector — the sum of squares always equals 1.
+        Mendesain hewan kamu sendiri! Tarik slider apapun untuk mengubah properti. Properti lain secara otomatis turun jadi vektor tetap satuan vektor å jumlah kotak selalu sama dengan 1.
       </p>
       <div className="grid gap-4 sm:grid-cols-2 items-start">
         <div className="space-y-3">
@@ -69,7 +69,7 @@ export function UnitVectorExplorer() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="w-full rounded-md border border-foreground/10 bg-foreground/[0.02] px-3 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent/30"
-            placeholder="Name your animal..."
+            placeholder="Sebutkan nama binatangmu..."
           />
           {ANIMAL_PROPS.map((prop, i) => (
             <SliderControl
@@ -93,7 +93,7 @@ export function UnitVectorExplorer() {
             animate={false}
           />
           <div className="rounded-lg bg-foreground/[0.03] p-3">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Sum of squares</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Jumlah dari kotak</div>
             <div className="font-mono text-sm">
               {values.map((v, i) => (
                 <span key={i}>

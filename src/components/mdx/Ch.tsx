@@ -28,7 +28,7 @@ export function Ch({ slug }: ChProps) {
     if (process.env.NODE_ENV !== "production") {
       console.warn(`<Ch>: no chapter for slug "${slug}"`);
     }
-    return <>that chapter</>;
+    return <>bab itu</>;
   }
 
   return <Link href={`/${chapter.slug}`}>{getChapterRefLabel(chapter)}</Link>;

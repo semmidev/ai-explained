@@ -162,14 +162,14 @@ export function ResidualConnection() {
 
   return (
     <WidgetContainer
-      title="Residual Connections"
-      description="See how each layer's discoveries add up in a single token's vector."
+      title="Koneksi Residu"
+      description="Lihat bagaimana penemuan masing-masing lapisan ditambahkan dalam vektor token tunggal."
       onReset={handleReset}
     >
       {/* Toggle */}
       <div className="mb-5">
         <ToggleControl
-          label="Residual connections (keep earlier layers' work)"
+          label="Koneksi residu (tetapkan layer awal&#x27; bekerja)"
           checked={residualEnabled}
           onChange={setResidualEnabled}
         />
@@ -242,7 +242,7 @@ export function ResidualConnection() {
         <VectorRow
           values={finalValues}
           color="#333"
-          label="= Final vector"
+          label="=Vektor akhir"
           maxAbs={maxAbs}
         />
       </div>
@@ -257,16 +257,11 @@ export function ResidualConnection() {
       >
         {residualEnabled ? (
           <>
-            Each row is what one layer figured out about this word. The final
-            vector is the sum of all of them — it contains everything every layer
-            discovered. Try cranking one slider up to see that layer dominate, or
-            turning it down to zero to see what the vector looks like without it.
+            Setiap baris adalah apa yang satu lapisan tahu tentang kata ini. vektor terakhir adalah jumlah dari mereka semua itu berisi segala lapisan yang ditemukan. coba engkol satu slider sampai untuk melihat lapisan mendominasi, atau mengubahnya turun ke nol untuk melihat seperti apa vektor tanpa itu.
           </>
         ) : (
           <>
-            Without residuals, only the last layer&apos;s output survives.
-            Everything the earlier layers discovered is thrown away. Toggle
-            residuals back on to see all the layers&apos; contributions stack up.
+            Tanpa sisa-sisa, hanya keluaran lapisan terakhir bertahan. semua lapisan sebelumnya ditemukan dibuang. alihkan sisa kembali untuk melihat semua kontribusi lapisan menumpuk.
           </>
         )}
       </div>

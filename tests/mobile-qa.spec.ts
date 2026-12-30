@@ -31,7 +31,7 @@ test("@mobile-qa NumbersEverywhere mobile snapshot", async ({ page }) => {
   await snapshotWidget(
     page,
     "/computation",
-    "Numbers Everywhere",
+    "Angka di Mana-Mana",
     "numbers-everywhere.png",
   );
 });
@@ -40,7 +40,7 @@ test("@mobile-qa FunctionMachine mobile snapshot", async ({ page }) => {
   await snapshotWidget(
     page,
     "/computation",
-    "The Function Machine",
+    "Mesin Fungsi",
     "function-machine.png",
   );
 });
@@ -49,7 +49,7 @@ test("@mobile-qa NetworkOverview mobile snapshot", async ({ page }) => {
   await snapshotWidget(
     page,
     "/neurons",
-    "A Neural Network",
+    "Contoh Jaringan Saraf",
     "network-overview.png",
   );
 });

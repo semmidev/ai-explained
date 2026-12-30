@@ -49,7 +49,7 @@ export function PositionsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="pa"
       css={css}
-      label="Each word in a sentence gets a dial rotated according to its position"
+      label="Setiap kata dalam kalimat mendapat dial diputar menurut posisinya"
     >
       {WORDS.map((word, i) => {
         const x = FIRST_X + i * SPACING;

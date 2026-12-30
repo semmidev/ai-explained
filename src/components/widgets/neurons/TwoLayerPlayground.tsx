@@ -451,15 +451,15 @@ export function TwoLayerPlayground() {
 
   return (
     <WidgetContainer
-      title="Two-Layer Playground"
-      description="Two hidden neurons combine their boundaries to solve problems one neuron can't."
+      title="Dua Layer Playground"
+      description="Dua neuron tersembunyi menggabungkan batasan mereka untuk memecahkan masalah satu neuron tidak bisa."
       onReset={reset}
     >
       <div className="flex flex-col gap-3">
         {/* Row 1: Network Diagram */}
         <div>
           <div className="text-[10px] font-medium text-muted mb-1">
-            Network ({clickPos ? "clicked point" : "center"} values)
+            Jaringan ({clickPos ? "titik yang diklik" : "tengah"} nilai)
           </div>
           <svg viewBox={`0 0 ${NW} ${NH}`} className="w-full" style={{ maxHeight: 200 }}>
             <defs>
@@ -511,7 +511,7 @@ export function TwoLayerPlayground() {
             <line x1={HX + 20} y1={H2_Y} x2={OX - 20} y2={OY + 5} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
 
             {/* Output */}
-            <text x={OX} y={OY - 24} textAnchor="middle" className="fill-foreground text-[10px] font-bold pointer-events-none select-none">Output</text>
+            <text x={OX} y={OY - 24} textAnchor="middle" className="fill-foreground text-[10px] font-bold pointer-events-none select-none">Keluaran</text>
             <circle cx={OX} cy={OY} r={20} fill={outputColor(probeOut)} stroke={outputColor(probeOut)} strokeWidth="2" />
             <text x={OX} y={OY + 5} textAnchor="middle" className="fill-white text-[13px] font-bold font-mono pointer-events-none select-none">
               {probeOut.toFixed(2)}
@@ -532,7 +532,7 @@ export function TwoLayerPlayground() {
           <div className="bg-foreground/[0.03] rounded-lg p-2">
             <div className="text-[10px] font-bold text-foreground mb-1">H1</div>
             <div className="flex flex-col gap-1">
-              <WeightSlider value={wH1a} min={-20} max={20} step={0.1} onChange={setWH1a} label="wA" />
+              <WeightSlider value={wH1a} min={-20} max={20} step={0.1} onChange={setWH1a} label="WA" />
               <WeightSlider value={wH1b} min={-20} max={20} step={0.1} onChange={setWH1b} label="wB" />
               <WeightSlider value={bH1} min={-30} max={30} step={0.1} onChange={setBH1} label="bias" />
             </div>
@@ -540,13 +540,13 @@ export function TwoLayerPlayground() {
           <div className="bg-foreground/[0.03] rounded-lg p-2">
             <div className="text-[10px] font-bold text-foreground mb-1">H2</div>
             <div className="flex flex-col gap-1">
-              <WeightSlider value={wH2a} min={-20} max={20} step={0.1} onChange={setWH2a} label="wA" />
+              <WeightSlider value={wH2a} min={-20} max={20} step={0.1} onChange={setWH2a} label="WA" />
               <WeightSlider value={wH2b} min={-20} max={20} step={0.1} onChange={setWH2b} label="wB" />
               <WeightSlider value={bH2} min={-30} max={30} step={0.1} onChange={setBH2} label="bias" />
             </div>
           </div>
           <div className="bg-foreground/[0.03] rounded-lg p-2">
-            <div className="text-[10px] font-bold text-foreground mb-1">Output</div>
+            <div className="text-[10px] font-bold text-foreground mb-1">Keluaran</div>
             <div className="flex flex-col gap-1">
               <WeightSlider value={wO1} min={-20} max={20} step={0.1} onChange={setWO1} label="wH1" />
               <WeightSlider value={wO2} min={-20} max={20} step={0.1} onChange={setWO2} label="wH2" />
@@ -560,7 +560,7 @@ export function TwoLayerPlayground() {
           {/* Canvas */}
           <div className="flex-shrink-0">
             <div className="text-[10px] font-medium text-muted mb-1">
-              Network output across input space
+              Keluaran jaringan melintasi ruang masukan
             </div>
             <div
               className="relative rounded-lg overflow-hidden border border-border cursor-crosshair"
@@ -610,10 +610,10 @@ export function TwoLayerPlayground() {
                 )}
                 {/* Axis labels */}
                 <text x={CANVAS_SIZE / 2} y={CANVAS_SIZE - 4} textAnchor="middle" fill="white" fontSize="11" fontWeight="bold" opacity={0.7}>
-                  Input A →
+                  Masukan →
                 </text>
                 <text x={8} y={CANVAS_SIZE / 2} textAnchor="middle" fill="white" fontSize="11" fontWeight="bold" opacity={0.7} transform={`rotate(-90, 8, ${CANVAS_SIZE / 2})`}>
-                  Input B →
+                  Masukan B →
                 </text>
               </svg>
             </div>
@@ -621,7 +621,7 @@ export function TwoLayerPlayground() {
 
           {/* Challenges Panel */}
           <div className="flex-1 min-w-0">
-            <div className="text-[10px] font-semibold text-foreground mb-2">Challenges</div>
+            <div className="text-[10px] font-semibold text-foreground mb-2">Tantangan</div>
             <div className="flex flex-col gap-1.5">
               {CHALLENGES.map((ch, idx) => (
                 <button
@@ -637,7 +637,7 @@ export function TwoLayerPlayground() {
                 >
                   {challengeSolved && activeChallengeIdx === idx ? "✓ " : ""}
                   {ch.name}
-                  {!ch.solvable && <span className="text-[9px] text-muted ml-1">(hard)</span>}
+                  {!ch.solvable && <span className="text-[9px] text-muted ml-1">(keras)</span>}
                 </button>
               ))}
             </div>
@@ -651,28 +651,28 @@ export function TwoLayerPlayground() {
                       : "bg-accent text-white hover:bg-accent/80"
                   }`}
                 >
-                  {isOptimizing ? "Stop" : "Optimize"}
+                  {isOptimizing ? "Berhenti" : "Optimasi"}
                 </button>
                 {optimizeStatus === "solved" && (
                   <div className="mt-1.5 text-[11px] font-medium text-success text-center">
-                    Solved!
+                    Dipecahkan!
                   </div>
                 )}
                 {optimizeStatus === "impossible" && (
                   <div className="mt-1.5 text-[11px] font-medium text-warning text-center">
-                    Two neurons can&apos;t solve this — it needs more neurons!
+                    Dua neuron tidak dapat memecahkan hal ini. Ini membutuhkan lebih banyak neuron!
                   </div>
                 )}
                 {optimizeStatus === "done" && (
                   <div className="mt-1.5 text-[11px] text-accent text-center">
-                    Got stuck — try randomizing the weights for a different starting point.
+                    Terjebak dan mencoba mengacak berat badan untuk titik awal yang berbeda.
                   </div>
                 )}
                 <button
                   onClick={randomizeWeights}
                   className="mt-2 w-full px-3 py-1.5 text-[11px] font-medium rounded-md bg-foreground/5 text-foreground hover:bg-foreground/10 transition-colors"
                 >
-                  Randomize Weights
+                  Berat Acak
                 </button>
               </div>
             )}

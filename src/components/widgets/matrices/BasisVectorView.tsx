@@ -101,10 +101,10 @@ interface Preset {
 
 const PRESETS: Preset[] = [
   { label: "Identity", r1: [1, 0], r2: [0, 1] },
-  { label: "Rotate 90\u00b0", r1: [0, -1], r2: [1, 0] },
+  { label: "Putar 90\\u00b0", r1: [0, -1], r2: [1, 0] },
   { label: "Shear", r1: [1, 0.5], r2: [0, 1] },
-  { label: "Scale 2\u00d7", r1: [2, 0], r2: [0, 1] },
-  { label: "Reflect X", r1: [-1, 0], r2: [0, 1] },
+  { label: "Skala 2\\u00d7", r1: [2, 0], r2: [0, 1] },
+  { label: "Perenungan X", r1: [-1, 0], r2: [0, 1] },
   { label: "Collapse", r1: [1, 0], r2: [1, 0] },
 ];
 
@@ -320,13 +320,13 @@ export function BasisVectorView() {
 
   return (
     <WidgetContainer
-      title="The Row View: New Measurement Directions"
-      description="Each row defines a direction to measure along — colored lines show where measurements are equal"
+      title="Pandangan Baris: Arah Pengukuran Baru"
+      description="Setiap baris mendefinisikan arah untuk mengukur sepanjang garis berwarna menunjukkan di mana pengukuran sama"
       onReset={handleReset}
     >
       {/* Shape selector */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-muted">Shape:</span>
+        <span className="text-xs font-medium text-muted">Bentuk:</span>
         {SHAPE_OPTIONS.map((s) => (
           <button
             key={s.id}
@@ -347,7 +347,7 @@ export function BasisVectorView() {
         {/* Left: Original space with new-coordinate iso-lines */}
         <div className="flex-1">
           <div className="mb-1 text-center text-xs font-medium text-muted">
-            Original space
+            Ruang asal
           </div>
           <svg
             ref={svgRef}
@@ -374,7 +374,7 @@ export function BasisVectorView() {
         {/* Right: New coordinate space */}
         <div className="flex-1">
           <div className="mb-1 text-center text-xs font-medium text-muted">
-            New coordinate space
+            Ruang koordinat baru
           </div>
           <svg
             viewBox={`0 0 ${SVG_W} ${SVG_H}`}
@@ -407,7 +407,7 @@ export function BasisVectorView() {
             </span>
             <span className="text-lg leading-none text-muted">]</span>
             <span className="ml-1 text-[10px] text-red-400">
-              {"\u2190 new x"}
+              {"\\u2190 x baru"}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -420,7 +420,7 @@ export function BasisVectorView() {
             </span>
             <span className="text-lg leading-none text-muted">]</span>
             <span className="ml-1 text-[10px] text-green-500">
-              {"\u2190 new y"}
+              {"\\u2190 y baru"}
             </span>
           </div>
         </div>
@@ -431,12 +431,12 @@ export function BasisVectorView() {
         {/* Row 1 (red) — new x measurement direction */}
         <div className="rounded-lg border-2 border-red-400 bg-red-500/5 p-2.5">
           <div className="mb-1.5 text-xs font-semibold text-red-500">
-            Row 1 &mdash; new x measurement direction
+            Arah pengukuran x baru baris 1
           </div>
           <div className="grid grid-cols-1 gap-y-1 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-0">
             <div className="flex items-center gap-1.5">
               <span className="w-10 shrink-0 text-[11px] font-medium sm:text-[10px] text-red-400">
-                old x
+                x lama
               </span>
               <input
                 type="range"
@@ -476,12 +476,12 @@ export function BasisVectorView() {
         {/* Row 2 (green) — new y measurement direction */}
         <div className="rounded-lg border-2 border-green-500 bg-green-500/5 p-2.5">
           <div className="mb-1.5 text-xs font-semibold text-green-600">
-            Row 2 &mdash; new y measurement direction
+            Arah pengukuran y baru
           </div>
           <div className="grid grid-cols-1 gap-y-1 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-0">
             <div className="flex items-center gap-1.5">
               <span className="w-10 shrink-0 text-[11px] font-medium sm:text-[10px] text-green-500">
-                old x
+                x lama
               </span>
               <input
                 type="range"

@@ -24,9 +24,7 @@ export default function GlossaryPage() {
       <div className="prose prose-lg max-w-none">
         <ChapterHeader slug="glossary" />
         <p>
-          Every technical word this tutorial uses, with a short definition and
-          links to the chapters where it appears. Click any word with a dotted
-          underline in a chapter to see its entry without leaving the page.
+          Setiap kata teknis yang digunakan tutorial ini, dengan definisi pendek dan link ke bab dimana ia muncul. Klik setiap kata dengan garis bawah titik dalam bab untuk melihat entrinya tanpa meninggalkan halaman.
         </p>
       </div>
 
@@ -56,14 +54,14 @@ export default function GlossaryPage() {
                 </GlossaryRenderProvider>
                 {introduced && (
                   <p className="glossary-card-refs">
-                    <span className="font-medium">Introduced in: </span>
+                    <span className="font-medium">Diperkenalkan di </span>
                     <Link href={`/${introduced}`}>
                       {chapterTitle(introduced)}
                     </Link>
                     {others.length > 0 && (
                       <>
                         <span className="mx-2">·</span>
-                        <span className="font-medium">Also appears in: </span>
+                        <span className="font-medium">Juga dibahas di </span>
                         {others.map((slug, i) => (
                           <span key={slug}>
                             <Link href={`/${slug}`}>{chapterTitle(slug)}</Link>

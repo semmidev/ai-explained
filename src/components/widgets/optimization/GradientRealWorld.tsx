@@ -15,28 +15,28 @@ interface Example {
 const EXAMPLES: Example[] = [
   {
     id: "runner",
-    label: "Running coach",
+    label: "Pelatih lari",
     errorOnly: "\"Your time was 14.2 seconds.\"",
     withGradient: "\"Your time was 14.2 seconds — try lengthening your stride.\"",
     why: "The time tells you how far off you are. The coaching tip tells you which direction to change. You don't have to guess what to try next.",
   },
   {
     id: "writer",
-    label: "Story feedback",
+    label: "umpan balik cerita",
     errorOnly: "\"I'd give it 3 out of 5 stars.\"",
     withGradient: "\"I'd give it 3 out of 5 — the middle section was confusing and I lost track of who was speaking.\"",
     why: "The rating tells you the error. The specific feedback tells you exactly what to fix. You can go straight to the problem instead of changing things at random.",
   },
   {
     id: "chef",
-    label: "Restaurant review",
+    label: "Ulasan restoran",
     errorOnly: "\"The food was okay, not great.\"",
     withGradient: "\"The food was okay — I'd like it spicier, and the sauce was too thick.\"",
     why: "\"Okay, not great\" gives you a score but no direction. \"Spicier and thinner sauce\" tells you exactly which knobs to turn and which way.",
   },
   {
     id: "teacher",
-    label: "Exam results",
+    label: "Hasil ujian",
     errorOnly: "\"You scored 72%.\"",
     withGradient: "\"You scored 72% — you lost most of your marks on the algebra questions.\"",
     why: "The score tells you the size of the error. Knowing where you lost marks tells you where to focus your studying.",
@@ -64,8 +64,8 @@ export function GradientRealWorld() {
 
   return (
     <WidgetContainer
-      title="Gradients in Real Life"
-      description="Knowing the error is good — knowing which direction to change is much better"
+      title="Gradien dalam Kehidupan Sejati"
+      description="Mengetahui kesalahan itu baik. Mengetahui arah mana untuk berubah jauh lebih baik"
       onReset={reset}
     >
       <WidgetTabs tabs={GRADIENT_TABS} activeTab={selectedId} onTabChange={setSelectedId} />
@@ -74,7 +74,7 @@ export function GradientRealWorld() {
         {/* Error only */}
         <div className="rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm">
           <div className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: ERROR_COLOR }}>
-            Error only
+            Hanya kesalahan
           </div>
           <div className="text-muted italic">{ex.errorOnly}</div>
         </div>
@@ -82,7 +82,7 @@ export function GradientRealWorld() {
         {/* With gradient */}
         <div className="rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm">
           <div className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: GRADIENT_COLOR }}>
-            Error + gradient
+            Galat + gradiasi
           </div>
           <div className="text-muted italic">{ex.withGradient}</div>
         </div>

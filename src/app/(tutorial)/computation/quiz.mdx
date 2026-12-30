@@ -1,84 +1,80 @@
 <Quiz slug="computation">
 
 <Question>
-According to the chapter, every color you've ever seen can be described by:
+Berapa angka yang diperlukan untuk mewakili sebuah warna dalam model RGB?
 
-<Choice correct>Three numbers</Choice>
-<Choice>One number</Choice>
-<Choice>Two numbers</Choice>
-<Choice>A million numbers</Choice>
+<Choice correct>Tiga angka</Choice>
+<Choice>Satu angka</Choice>
+<Choice>Dua angka</Choice>
+<Choice>Satu juta angka</Choice>
 
 <Feedback>
-Every color can be described by three numbers: how much red, green, and blue light to mix. (Or three numbers for cyan/magenta/yellow if you're painting.) Change the three numbers and you get a different color — a foundational example of *everything inside a computer is numbers*.
+RGB memakai tiga angka untuk menentukan banyaknya cahaya merah, hijau, dan biru yang dicampur. Mengubah ketiga angka itu menghasilkan warna yang berbeda.
 </Feedback>
 </Question>
 
 <Question>
-The chapter describes an AI model as a "machine with knobs." What's the technical name for those knobs?
+Dalam bab ini, model AI diibaratkan sebagai mesin dengan beberapa pengatur. Apa nama teknis untuk nilai yang bisa diatur?
 
-<Choice>Functions</Choice>
-<Choice correct>Parameters</Choice>
-<Choice>Algorithms</Choice>
-<Choice>Tokens</Choice>
+<Choice>Fungsi</Choice>
+<Choice correct>Parameter</Choice>
+<Choice>Algoritme</Choice>
+<Choice>Token</Choice>
 
 <Feedback>
-The adjustable numbers inside a model are called *parameters*. Different parameter settings make the same model compute different functions, so the whole game of AI becomes "find the right knob settings." (Algorithms, functions, and tokens are all real AI words, but only *parameter* means a knob you can adjust.)
+Nilai yang dapat disesuaikan di dalam model disebut *parameter*. Model yang sama bisa menjalankan fungsi yang berbeda saat nilai parameternya berubah.
 </Feedback>
 </Question>
 
 <Question>
-Three very different tasks — recognizing whether a photo shows a cat, translating English to French, and generating a sunset image from a prompt — have something deep in common according to this chapter. What?
+Apa kesamaan tugas mengenali kucing dalam foto, menerjemahkan bahasa Inggris ke bahasa Prancis, dan membuat gambar matahari terbenam dari sebuah prompt?
 
-<Choice>They all require AGI (artificial general intelligence)</Choice>
-<Choice>They all need a giant lookup table to work</Choice>
-<Choice correct>They all have the same shape: numbers go in, numbers come out</Choice>
-<Choice>They all involve text somewhere</Choice>
+<Choice>Semuanya membutuhkan kecerdasan umum buatan (AGI)</Choice>
+<Choice>Semuanya memerlukan tabel pencarian raksasa</Choice>
+<Choice correct>Semuanya menerima angka sebagai masukan dan menghasilkan angka sebagai keluaran</Choice>
+<Choice>Semuanya selalu melibatkan teks</Choice>
 
 <Feedback>
-Every kind of intelligent task is a *function*: numbers in, numbers out. The inputs and outputs look totally different from the outside (pixels vs. words vs. audio), but inside the computer they're all just numbers, and the problem is always the same shape: find the right function from in-numbers to out-numbers.
+Setiap tugas bisa dipandang sebagai *fungsi*. Walaupun dari luar hasilnya bisa berupa label atau gambar, data di dalam komputer tetap berupa angka. Tantangannya adalah menemukan fungsi yang mengubah masukan menjadi keluaran yang tepat.
 </Feedback>
 </Question>
 
 <Question>
-Tuning a model with just 4 parameters by hand was already hard. Real AI models have *billions* of parameters. According to the chapter, what follows?
+Empat parameter saja sulit diatur secara manual. Bagaimana kita bisa mengatur *miliaran* parameter dalam model AI?
 
-<Choice>Most real AI models actually use far fewer parameters in practice</Choice>
-<Choice>Real models only solve simple problems where billions of knobs are manageable</Choice>
-<Choice>Real AI models don't have parameters at all; they use a different approach</Choice>
-<Choice correct>The parameters must be set by an automatic process, not by humans</Choice>
+<Choice>Sebagian besar model sanggup menggunakan jauh lebih sedikit parameter dalam praktik</Choice>
+<Choice>Model hanya diberi tugas sederhana agar pengaturan miliaran parameter mudah dikelola</Choice>
+<Choice>Model sungguhan memakai pendekatan yang tidak memerlukan parameter</Choice>
+<Choice correct>Parameter diatur melalui proses otomatis</Choice>
 
 <Feedback>
-Tuning four knobs by hand is already frustrating. Tuning billions is unimaginable, so we need an *automatic* process to find the right knob settings. That automatic process is what *optimization* is about.
+Mencari pengaturan terbaik satu per satu tidak praktis. Kita memakai *optimasi* untuk mencari nilai parameter yang membuat model bekerja lebih baik secara otomatis.
 </Feedback>
 </Question>
 
 <Question>
-Why can't we just build a giant lookup table for image recognition — every possible image paired with its correct label?
+Mengapa kita tidak bisa membuat tabel pencarian yang memasangkan setiap gambar yang mungkin dengan label yang benar?
 
-<Choice>Looking up the answer in such a table would be too slow to be useful</Choice>
-<Choice correct>The table would need too many entries to ever build</Choice>
-<Choice>Lookup tables can hold only text, not images or sound</Choice>
-<Choice>There's no actual function that maps images to labels</Choice>
+<Choice>Proses mencari jawaban dalam tabel terlalu lambat</Choice>
+<Choice correct>Tabel itu akan membutuhkan terlalu banyak entri untuk dibuat</Choice>
+<Choice>Tabel pencarian hanya bisa menyimpan teks</Choice>
+<Choice>Tidak ada fungsi yang memetakan gambar ke label</Choice>
 
 <Feedback>
-Even for a tiny 8×8 grayscale image, the number of possible inputs is 256⁶⁴, far more than the atoms in the observable universe. The lookup table works *in principle* but is impossible *in practice* because the number of combinations is too big.
-
-(A) sounds plausible — yes, searching that table would be slow — but the actual killer is that the table can't even be *built*. (D) is tempting too, but the function does exist in principle: there is some assignment of labels to images that would be correct; we just couldn't write them all down.
+Untuk gambar skala abu-abu berukuran 8×8 piksel saja, ada 256⁶⁴ kemungkinan masukan. Jumlah itu melampaui jumlah atom di alam semesta teramati. Bahkan sebelum kita memikirkan cara mencari jawaban di tabel itu, ukuran tabelnya sudah membuat pendekatan ini mustahil diterapkan.
 </Feedback>
 </Question>
 
 <Question>
-A friend argues: "The Church-Turing thesis says that if all intellectual tasks a human can do are computable functions (and we believe they are), then any sufficiently powerful computer can compute all of them. So building any AI is just a matter of getting a more powerful computer." What's the most important thing this argument misses?
+Seorang teman berpendapat bahwa jika berpikir bisa dilakukan lewat komputasi, kita hanya perlu membuat komputer yang lebih kuat untuk membangun AI. Apa yang terlewat dalam argumen itu?
 
-<Choice correct>Even if the function is computable, we still need to find the right one</Choice>
-<Choice>Some tasks (like emotion) might simply be impossible for a computer</Choice>
-<Choice>Computers will never be fast enough to match what a human brain does</Choice>
-<Choice>The Church-Turing thesis only applies to math problems, not to language</Choice>
+<Choice correct>Walaupun fungsinya bisa dihitung, kita tetap perlu menemukan fungsi yang tepat</Choice>
+<Choice>Beberapa tugas, seperti memahami emosi, pasti mustahil dikerjakan komputer</Choice>
+<Choice>Komputer tidak akan pernah cukup cepat untuk menyamai kerja otak manusia</Choice>
+<Choice>Tesis Church–Turing hanya berlaku untuk tugas matematika</Choice>
 
 <Feedback>
-Church-Turing tells us a sufficiently powerful computer *could* compute the function. But we still have to find *which* function — out of all the functions a model with billions of knobs could compute, which is the one that recognizes cats, or translates French, or writes poems? That search problem is what training is all about.
-
-(B) and (C) reject ideas we should accept — thinking *is* computation, and in principle computers can match minds. (D) is just false; the thesis covers any function, not only mathematical ones.
+Kemampuan menjalankan suatu fungsi dan kemampuan menemukan fungsi itu adalah dua hal berbeda. Model dengan miliaran parameter bisa merepresentasikan banyak fungsi. Kita masih harus menentukan pengaturan yang membuatnya mengenali gambar kucing, menerjemahkan puisi, atau melakukan tugas lain yang kita inginkan.
 </Feedback>
 </Question>
 

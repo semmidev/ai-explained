@@ -1,24 +1,22 @@
-Every layer of a neural network does the same two things to the numbers passing through it: multiply and add. That operation has a name, matrix multiplication, and it also has a geometric meaning. Each layer is a transformation of space itself, and once you can see the shape of that transformation, a lot of what networks do stops being mysterious.
+Lapisan jaringan saraf sering mengolah angka dengan perkalian dan penjumlahan. Bagian linear dari perhitungan ini dapat ditulis sebagai perkalian matriks. Dengan melihat bagaimana operasi itu mengubah ruang, kita bisa memahami apa yang dikerjakan lapisan pada representasi masukan.
 
-## Starting Simple: One Dimension
+## Memulai dari Satu Dimensi {/* id: starting-simple-one-dimension */}
 
-Before we tackle the full complexity of matrices, start with the simplest possible case: one dimension.
-
-In one dimension, a "matrix" is just a single number. You multiply every input by that number. Multiply by 2, and everything stretches away from zero. Multiply by 0.5, and everything contracts toward zero. Multiply by &minus;1, and everything flips to the other side.
+Dalam satu dimensi, matriks berukuran 1 × 1 hanya berisi satu angka. Kalikan setiap masukan dengan angka itu. Faktor 2 membuat titik menjauh dari nol, faktor 0,5 membuat semuanya mendekati nol, dan faktor &minus;1 membalik arahnya.
 
 <Transform1DWidget>
-Drag the slider to different values. What happens when you multiply by 0? By &minus;1? By a number between 0 and 1? Zero itself never moves, no matter what you multiply by. It's a **fixed point** of every linear transformation.
+Ubah faktor pengali. Apa yang terjadi pada 0, &minus;1, atau nilai antara 0 dan 1? Titik nol selalu tetap di tempatnya. Nol adalah **titik tetap** pada setiap transformasi linear.
 </Transform1DWidget>
 
-A simple but important idea: in 1D, the number "1" is a **basis vector**. Think of it as a building block arrow that you stretch or shrink to reach any other number. Every other number is just some multiple of 1. When you multiply by 2, you're saying "take the basis vector 1, and stretch it to 2." That single number tells you where the basis vector lands after the transformation, and *everything else follows automatically*.
+Dalam satu dimensi, angka 1 dapat dipakai sebagai **vektor basis**. Setiap angka lain merupakan kelipatan dari 1. Jika transformasi mengubah 1 menjadi 2, setiap kelipatan 1 juga ikut berubah sesuai faktor 2. Jadi, posisi vektor basis setelah transformasi sudah menentukan apa yang terjadi pada semua titik lain.
 
-In 1D, there's not much a "matrix" can do: stretch, shrink, flip, or collapse to a point. One number, one effect. Now add a dimension.
+Dalam satu dimensi, satu angka cukup untuk menyatakan peregangan, penyusutan, pembalikan, atau pemampatan ke satu titik. Dengan dua dimensi, pilihan transformasinya bertambah.
 
-## Two Dimensions: Where It Gets Interesting
+## Transformasi dalam Dua Dimensi {/* id: two-dimensions-where-it-gets-interesting */}
 
-In 1D we had one basis vector (one building block arrow). In 2D we have **two**: one pointing right along the x-axis, and one pointing up along the y-axis. Every point in 2D is some combination of "go right" and "go up". It's built from those two building blocks.
+Dalam dua dimensi, kita memakai dua vektor basis. Satu menunjuk ke kanan di sumbu x dan satu menunjuk ke atas di sumbu y. Setiap titik adalah gabungan dari kelipatan dua arah itu.
 
-A 2&times;2 matrix tells you where each basis vector lands. That takes **four numbers**, arranged in a grid:
+Sebuah matriks 2&times;2 menentukan ke mana masing-masing vektor basis berpindah. Empat angka itu tersusun seperti berikut.
 
 <div className="my-6 flex justify-center">
 <div className="inline-block rounded-lg border border-border bg-surface px-6 py-3 font-mono text-lg">
@@ -27,103 +25,90 @@ A 2&times;2 matrix tells you where each basis vector lands. That takes **four nu
 </div>
 </div>
 
-The <span style={{color: "#ef4444"}}>first column</span> (a, c) tells you where the x-axis basis vector ends up. The <span style={{color: "#22c55e"}}>second column</span> (b, d) tells you where the y-axis basis vector ends up. Everything else (every point in the entire plane) just follows along.
-
-Four numbers. That's it. But watch what they can do:
+<span style={{color: "#ef4444"}}>Kolom pertama</span> (a, c) menentukan hasil transformasi vektor basis sumbu x. <span style={{color: "#22c55e"}}>Kolom kedua</span> (b, d) menentukan hasil untuk vektor basis sumbu y. Karena setiap titik adalah kombinasi kedua basis, perubahan ini menentukan hasil untuk seluruh bidang.
 
 <Transform2DWidget>
-Switch to the **Cat** and try the presets. Hit **Rotate 90&deg;**. The cat spins a quarter turn. **Shear**. The cat leans over like it's dodging something. **Reflect**. Mirror-image cat! **Collapse**. The cat gets squished into a line (poor cat). Now switch to the **Mona Lisa** and try **Rotate 45&deg;**. Can you tell she's tilted? Try making your own transformation: can you make the Mona Lisa twice as wide but the same height? (Hint: drag *a* to 2. You're stretching the x-axis basis vector to twice its length.)
+Pilih gambar kucing dan coba preset rotasi 90&deg; untuk memutarnya seperempat putaran. Preset shear memiringkan bentuk, refleksi membuat bayangan cermin, dan collapse memipihkan gambar menjadi garis. Lalu pilih **Mona Lisa** dan coba rotasi 45&deg;. Bisakah kamu membuatnya dua kali lebih lebar dengan tinggi yang sama? Mulai dari matriks identitas, lalu geser *a* ke 2 untuk meregangkan sumbu x.
 </Transform2DWidget>
 
 <KeyInsight>
-A 2&times;2 matrix is completely defined by four numbers. Those four numbers control every possible 2D linear transformation: rotation, scaling, shearing, reflection, and collapse. The first column tells you where the x-axis basis vector goes. The second tells you where the y-axis basis vector goes. Everything else follows.
+Empat angka dalam matriks 2&times;2 cukup untuk menentukan transformasi linear dua dimensi, termasuk rotasi, penskalaan, shear, refleksi, dan pemampatan ke garis. Setiap kolom menentukan hasil transformasi satu vektor basis.
 </KeyInsight>
 
-## Another Way to See It: New Axes
+## Cara Lain Melihat Transformasi: Sumbu Baru {/* id: another-way-to-see-it-new-axes */}
 
-Don't worry if this section doesn't fully click right away. The main point is that there are two useful ways to read what a matrix does.
+Selain membaca pengaruh setiap kolom terhadap vektor basis, kita bisa membaca setiap **baris** sebagai resep untuk menghitung satu koordinat keluaran.
 
-There's a second way to read a matrix. Instead of thinking "where do the old basis vectors end up?" (the columns), think about the **rows**: each row defines a new basis vector in terms of the old ones.
+<span style={{color: "#ef4444"}}>Baris pertama</span> menggabungkan sebagian koordinat x dan y lama untuk mendapatkan x baru. <span style={{color: "#22c55e"}}>Baris kedua</span> melakukan hal yang sama untuk y baru. Setiap baris menyatakan arah dan skala pengukuran.
 
-The <span style={{color: "#ef4444"}}>first row</span> says: "my new x-axis is made of this much old-x and this much old-y." The <span style={{color: "#22c55e"}}>second row</span> does the same for the new y-axis. You're defining a new coordinate system by pointing arrows in the old space and saying "measure along *these* directions instead."
-
-The left panel below shows the original image with the new axes drawn on top. The faint colored grid lines show where integer values of each new coordinate fall. The right panel shows the result of re-measuring the image using those new axes.
+Panel kiri menampilkan gambar asli dan panah arah pengukuran. Garis kisi menunjukkan titik-titik yang memiliki koordinat baru yang sama. Panel kanan memperlihatkan hasil saat gambar diukur dengan cara tersebut.
 
 <BasisVectorViewWidget>
-Start with **Identity**. The new axes match the old ones, so nothing changes. Now hit **Rotate 90&deg;**. The red arrow (new x-axis) now points down and the green arrow (new y-axis) points right. The cat rotates because we're measuring along different directions. Try **Shear**. The red arrow tilts, mixing in some old-y into the new x-measurement, and the cat leans. Try **Collapse**. The green arrow shrinks to nothing, destroying the y-measurement entirely.
+Mulai dari matriks identitas. Arah pengukuran baru sama dengan yang lama. Lalu coba rotasi 90&deg;. Panah merah untuk mengukur x baru mengarah ke bawah dan panah hijau untuk mengukur y baru mengarah ke kanan. Coba shear untuk mencampurkan sebagian nilai y lama ke pengukuran x. Pada preset collapse, salah satu arah pengukuran hilang sehingga tinggi gambar menjadi nol.
 
-The faint grid lines on the left are perpendicular to the arrows. They mark where each new coordinate equals 0, 1, 2, etc. The arrow tells you *which direction* you're measuring along.
+Garis samar di kiri tegak lurus terhadap panah yang warnanya sama. Garis itu menandai titik dengan nilai koordinat baru 0, 1, 2, dan seterusnya.
 </BasisVectorViewWidget>
 
-This dual interpretation ("where do old axes land?" via columns vs. "what are my new measurement directions?" via rows) is the same math read two ways. Both are useful. In neural networks, the row view is especially natural: each output neuron computes a **dot product** (multiply matching pairs of numbers together and add them up) with one row of the weight matrix, measuring how much the input aligns with that row's direction.
+Kedua cara membaca matriks tersebut menghasilkan perhitungan yang sama. Cara membaca baris berguna dalam jaringan saraf. Satu neuron keluaran menghitung **hasil kali titik** antara vektor masukan dan satu baris matriks bobot.
 
-## Changing Dimensions
+## Mengubah Jumlah Dimensi {/* id: changing-dimensions */}
 
-So far our matrices have been square, 2&times;2 matrices mapping 2D to 2D. But matrices don't have to be square. A **1&times;2 matrix** takes a 2D point and produces a single number. It *projects* two dimensions down to one.
+Matriks tidak harus persegi. Matriks **1&times;2** mengubah titik dua dimensi menjadi satu angka. Operasi itu disebut *proyeksi*.
 
-This is dimension reduction, and it's everywhere in neural networks. A layer with 768 inputs and 64 outputs is a 64&times;768 matrix. It takes a high-dimensional representation and squishes it down to a smaller one, keeping (hopefully) the important information and discarding the rest.
-
-Below, you can see 2D points being projected onto a line. Each colored point has a letter so you can track where it lands. Rotate the line and watch the points slide along it.
+Lapisan dengan 768 masukan dan 64 keluaran, misalnya, menggunakan matriks 64&times;768. Lapisan tersebut merangkum representasi berdimensi tinggi menjadi representasi yang lebih kecil. Tujuannya adalah tetap menangkap informasi yang berguna.
 
 <DimensionProjectionWidget>
-Start with the **Arrow** shape. At **0&deg;** (horizontal line), you're only keeping each point's x-coordinate, and the arrow gets squished onto the x-axis. Switch to **90&deg;** (vertical) and you keep only the y-coordinate. Now try **45&deg;**. You get a mix of both.
+Mulai dari bentuk panah. Pada 0&deg;, hanya koordinat x yang dipertahankan. Pada 90&deg;, hanya koordinat y yang dipertahankan. Pada 45&deg;, keduanya ikut memengaruhi hasil proyeksi.
 
-Some directions preserve the shape's structure better than others. At 0&deg;, points B and C land in almost the same spot. They're "confused." At 45&deg;, all the points spread out more evenly. Finding the direction that preserves the most information is a key idea in data science.
+Pada 0&deg;, titik B dan C jatuh hampir di tempat yang sama. Pada 45&deg;, titik-titik lebih tersebar. Pilihan arah proyeksi ikut menentukan informasi mana yang bertahan.
 </DimensionProjectionWidget>
 
-When the matrix has **more rows than columns**, it does the opposite. It *embeds* a lower dimension into a higher one. A 768&times;1 matrix takes a single number and places it into a 768-dimensional space. Neural networks do both: expanding dimensions to create richer representations, then compressing them back down.
+Matriks dengan **lebih banyak baris daripada kolom** memetakan masukan ke ruang berdimensi lebih tinggi. Misalnya, matriks 768&times;1 memetakan satu angka ke vektor 768 dimensi. Jaringan saraf dapat memperbesar dimensi untuk mengolah representasi, lalu menguranginya kembali.
 
-## The Neural Network Connection
+## Hubungan dengan Jaringan Saraf {/* id: the-neural-network-connection */}
 
-A single layer in a neural network does three things in sequence:
+Lapisan yang kita bahas melakukan tiga operasi:
 
-1. **Matrix multiply**: multiply the inputs by a weight matrix (rotate and stretch the space)
-2. **Add bias**: shift everything by a fixed offset (translate the space)
-3. **Apply activation function**: bend the space non-linearly (e.g., clip all negative values to zero (an operation called **ReLU**, a fancy name for a simple idea))
+1. **Perkalian matriks.** Transformasikan vektor masukan dengan matriks bobot.
+2. **Penambahan bias.** Geser hasilnya dengan nilai tetap.
+3. **Fungsi aktivasi.** Terapkan fungsi nonlinier. Contohnya, **ReLU** mengganti nilai negatif dengan nol.
 
-The matrix part is everything we've been exploring. The bias is a simple shift; it moves the origin. And the activation function is the crucial non-linear ingredient that lets neural networks learn things that pure matrices can't.
+Matriks dapat meregangkan atau merotasi ruang. Bias menggesernya. Aktivasi mengubah bentuk representasi secara nonlinier.
 
-Without activation functions, stacking layers would be pointless: a matrix times a matrix is just another matrix. Two rotations compose into one rotation. But add a non-linear bend between each layer, and suddenly you can build arbitrarily complex transformations.
+Jika lapisan hanya melakukan perkalian matriks, beberapa lapisan dapat diringkas menjadi satu matriks. Jika setiap lapisan diselingi fungsi nonlinier, kombinasi tersebut bisa melakukan transformasi yang lebih kompleks.
 
 <NeuronVsMatrixWidget>
-Adjust the weight sliders and watch both views update at the same time. The neuron diagram and the geometric view are showing the **exact same math**, just drawn differently! Try **Rotate 90&deg;**. The neuron weights become [0, &minus;1, 1, 0] and the colored dots spin a quarter turn. Try **Collapse to line**. One output neuron goes dead and the dots all squish onto a single line.
+Geser pengatur bobot dan lihat kedua tampilan berubah bersamaan. Diagram neuron dan diagram geometri menampilkan **perhitungan yang sama**. Coba rotasi 90&deg;. Bobotnya menjadi [0, &minus;1, 1, 0] dan titik-titik berputar seperempat putaran. Coba juga memipihkan bentuk menjadi garis sehingga salah satu keluaran menjadi nol.
 </NeuronVsMatrixWidget>
 
-This dual interpretation is profound:
-
-- In the **neuron view**, we think: *"Each output computes a weighted sum of inputs."*
-- In the **matrix view**, we think: *"The layer rotates and stretches the input space."*
-
-Both are true simultaneously. They're just two ways of seeing the same math.
+Dari sudut pandang neuron, tiap keluaran menghitung jumlah berbobot. Dari sudut pandang geometri, matriks mengubah ruang masukan. Keduanya menggambarkan operasi yang sama.
 
 <KeyInsight>
-A neural network layer and a matrix transformation are the same thing, drawn differently. When we train a neural network, we're learning the right matrix at each layer: the right geometric transformation to apply to the data. Real neural networks work in hundreds or thousands of dimensions. A single layer in a typical language model transforms a 768-dimensional space, with over half a million matrix entries, but the math is identical to our 2D examples. Just... bigger.
+Saat melatih jaringan saraf, kita menyesuaikan matriks bobot dan bias di setiap lapisan. Di ruang berdimensi 768, matriks persegi dapat memiliki lebih dari setengah juta entri, tetapi perhitungan dasarnya sama dengan contoh dua dimensi.
 </KeyInsight>
 
-## But Wait, We Forgot the Activation Function
+## Peran Fungsi Aktivasi {/* id: but-wait-we-forgot-the-activation-function */}
 
-In the previous section, we said a neural network layer is a matrix multiplication. That's almost true, but we left out two ingredients. After the matrix transforms the space, the network adds a **bias** (a fixed shift) and then applies an **activation function** to every output value.
+Setelah perkalian matriks dan penambahan **bias**, lapisan menerapkan **fungsi aktivasi**. Dalam contoh ini, **sigmoid** memetakan nilai ke rentang 0 hingga 1. Bias menentukan pada bagian mana dari kurva sigmoid sebuah nilai akan diproses.
 
-Once again we'll be using the **sigmoid** activation function, which squashes every value into the range 0 to 1. The bias shifts the data before the sigmoid acts on it, controlling *where* in the sigmoid's curve each value lands. What do these extra steps look like geometrically? A matrix transformation preserves straight lines. It can rotate, stretch, and shear, but a straight line always stays straight. The sigmoid breaks that rule. It *warps* the space, bending straight edges into curves and crushing everything into a small box.
+Transformasi linear memetakan garis lurus ke garis lurus atau memampatkannya. Fungsi nonlinier seperti sigmoid dapat membengkokkan garis dan memampatkan bagian yang memiliki nilai besar.
 
 <ActivationEffectWidget>
-Start with **Identity**. The arrow looks normal because sigmoid undoes itself when the matrix doesn't change anything. Now try **Stretch 3&times;**. The arrow warps and squashes because the sigmoid clips values far from zero, bending straight edges into curves. **Spin &amp; grow**. A big rotation gets warped into a blob. **Shift up** keeps the matrix at identity but adds a positive bias to the y-output, pushing everything toward the top of the sigmoid's range. **Funhouse** combines skewed weights with uneven biases for an asymmetric distortion. Try switching to **Cat** or **Mona Lisa** to see the warping effect on a real image.
+Mulai dari preset identitas, lalu coba peregangan 3&times; dan perhatikan bagaimana sigmoid mengubah tepi yang lurus. Coba rotasi dan peregangan bersama, atau geser bias y ke atas. Pilih gambar kucing atau **Mona Lisa** untuk melihat dampaknya pada bentuk yang lebih rumit.
 </ActivationEffectWidget>
 
-This is why activation functions matter so much. Without them, every layer would just be another matrix, and stacking matrices just gives you one big matrix. With activation functions bending the space between each layer, the network can fold and warp its input into shapes that no single matrix could produce.
+Lapisan yang diselingi aktivasi dapat membentuk representasi yang tidak bisa dihasilkan oleh sebuah matriks tunggal.
 
-## Training Is Geometry
+## Melihat Pelatihan dari Sudut Pandang Geometri {/* id: training-is-geometry */}
 
-When you train a neural network, you're searching for the right sequence of geometric transformations. Each layer rotates, stretches, and (with activation functions) bends the input space, gradually reshaping it until the data is arranged in a way that makes the answer obvious.
+Melatih jaringan saraf juga bisa dipandang sebagai pencarian rangkaian transformasi yang sesuai. Setiap lapisan dapat mengubah ruang masukan sehingga pola yang relevan menjadi lebih mudah dibedakan.
 
-Imagine data points from two classes tangled together in a spiral. No single straight line can separate them. But a matrix transformation can stretch and rotate the spiral, and an activation function can fold it. Stack enough of these transform-and-fold operations, and you can untangle any pattern into neatly separated clusters.
+Bayangkan titik-titik dari dua kelas saling melilit seperti spiral. Satu garis lurus mungkin tidak cukup untuk memisahkannya. Gabungan peregangan, rotasi, dan aktivasi nonlinier dapat mengubah representasinya sehingga pemisahan menjadi lebih mudah.
 
-That's what training discovers: the right sequence of rotations, stretches, and folds to make the problem simple.
+## Selanjutnya {/* id: whats-next */}
 
-## What's Next
-
-We've seen that every neural network layer is a matrix transformation, a geometric reshaping of space. But how does the network actually *find* the right matrices? In future chapters, we'll see how gradient descent rolls downhill through a landscape with millions of dimensions, automatically discovering the transformations that untangle data.
+Kita sudah melihat hubungan antara matriks dan perubahan bentuk ruang. Gradient descent dapat menyesuaikan bobot untuk menemukan urutan transformasi yang membantu model menyelesaikan tugasnya.
 
 <TryItInPyTorch notebook="matrix-math">
-Apply rotation, stretch, and shear matrices to shapes, prove that nn.Linear is just matrix multiplication, compare ReLU and sigmoid, and see why activation functions prevent layers from collapsing.
+Terapkan rotasi, penskalaan, dan shear pada bentuk. Lihat bagaimana nn.Linear menghitung transformasi linear dengan bias opsional, lalu bandingkan ReLU dan sigmoid untuk memahami peran aktivasi.
 </TryItInPyTorch>

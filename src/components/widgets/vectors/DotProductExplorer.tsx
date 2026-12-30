@@ -125,8 +125,8 @@ export function DotProductExplorer() {
 
   return (
     <WidgetContainer
-      title="The Dot Product"
-      description="Drag the two vectors and watch the dot product change"
+      title="Hasil kali titik"
+      description="Tarik dua vektor dan menonton perubahan hasil kali titik"
       onReset={handleReset}
     >
       <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
@@ -172,12 +172,12 @@ export function DotProductExplorer() {
         <div className="space-y-3 min-w-[200px]">
           {/* Word descriptions */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">What&apos;s happening</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Apa yang terjadi?</div>
             <div className="text-sm">
-              <span className="font-semibold text-blue-500">a</span> is {magnitudeWord(magA)} ({magA.toFixed(2)})
+              <span className="font-semibold text-blue-500">a</span> adalah {magnitudeWord(magA)} ({magA.toFixed(2)})
             </div>
             <div className="text-sm">
-              <span className="font-semibold text-amber-500">b</span> is {magnitudeWord(magB)} ({magB.toFixed(2)})
+              <span className="font-semibold text-amber-500">b</span> adalah {magnitudeWord(magB)} ({magB.toFixed(2)})
             </div>
             <div className="text-sm" style={{ color: dotColor }}>
               {directionWord(similarity)} ({similarity.toFixed(2)})
@@ -186,11 +186,11 @@ export function DotProductExplorer() {
 
           {/* Method 1: length × length × similarity */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Method 1: lengths × similarity</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Metode 1: panjang × kesamaan</div>
             <div className="font-mono text-xs space-y-0.5">
-              <div>length(<span className="text-blue-500">a</span>) = {magA.toFixed(2)}</div>
-              <div>length(<span className="text-amber-500">b</span>) = {magB.toFixed(2)}</div>
-              <div>similarity = {similarity.toFixed(2)}</div>
+              <div>panjang tahun (day)<span className="text-blue-500">a</span>) = {magA.toFixed(2)}</div>
+              <div>panjang tahun (day)<span className="text-amber-500">b</span>) = {magB.toFixed(2)}</div>
+              <div>Persamaan = {similarity.toFixed(2)}</div>
             </div>
             <div className="mt-1 border-t border-foreground/10 pt-1 font-mono text-sm font-bold" style={{ color: dotColor }}>
               {magA.toFixed(2)} × {magB.toFixed(2)} × {similarity.toFixed(2)} = {dotProduct.toFixed(2)}
@@ -199,7 +199,7 @@ export function DotProductExplorer() {
 
           {/* Method 2: multiply and add */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Method 2: multiply & add</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Metode 2: kalikan &amp; tambah</div>
             <div className="font-mono text-xs space-y-0.5">
               <div>
                 <span className="text-blue-500">{a[0].toFixed(2)}</span> × <span className="text-amber-500">{b[0].toFixed(2)}</span> = {(a[0] * b[0]).toFixed(2)}
@@ -215,7 +215,7 @@ export function DotProductExplorer() {
 
           {/* Same answer callout */}
           <div className="text-center text-xs text-muted italic">
-            Both methods give the same answer!
+            Kedua metode itu memberikan jawaban yang sama!
           </div>
         </div>
       </div>

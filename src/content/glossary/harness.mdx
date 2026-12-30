@@ -1,18 +1,19 @@
 ---
 term: harness
 aliases: [harnesses, agent harness]
+short: "Program yang menjalankan model dan mengatur konteks, percakapan, serta penggunaan tool."
 firstAppearance: conversations
 ---
 
-A **harness** is the ordinary program that runs a model: it builds the prompt, reads what the model writes, runs any tools, and decides when to stop.
+**harness** adalah program biasa yang menjalankan model: membuat prompt, membaca apa yang ditulis, menjalankan setiap tool, dan memutuskan kapan harus berhenti.
 
-The model only turns text into more text. Everything around that is the harness. When an agent searches the web, the harness is what actually made the request, because the model can only write down that it would like one made.
+Model hanya mengubah teks menjadi lebih teks. Semua yang ada di sekitarnya adalah harness. Ketika seorang agen mencari web, harness adalah apa yang sebenarnya membuat permintaan, karena model hanya dapat menuliskan bahwa ia akan seperti satu dibuat.
 
-What a harness does:
+Apa harness tidak:
 
-- **Builds the prompt** — glues the system prompt, the conversation so far, and anything else needed into the one stream of text the model completes.
-- **Runs the tools** — sees a tool call, stops generation, does the search, and pastes the result back in as a new message.
-- **Loops** — lets the model write again, and keeps going until it produces an ordinary reply instead of another tool call.
-- **Hides the plumbing** — shows the human the messages meant for them, and not the traffic between the model and the tools.
+- **Membangun prompt** lem system prompt, percakapan sejauh ini, dan apa pun yang diperlukan ke dalam satu aliran teks selesai model.
+- **Menjalankan tool** melihat sebuah tool call, menghentikan pembuatan, melakukan pencarian, dan menempelkan hasilnya kembali sebagai pesan baru.
+- **Loop** memungkinkan model menulis lagi, dan terus sampai menghasilkan jawaban biasa bukan tool call. lain.
+- **Sembunyikan pipanya** ▪ Menunjukkan kepada manusia pesan yang dimaksudkan untuk mereka, dan bukan lalu lintas antara model dan tool.
 
-Two products built on the same model can behave very differently because their harnesses differ.
+Dua produk yang dibangun pada model yang sama dapat berperilaku sangat berbeda karena harness mereka berbeda.

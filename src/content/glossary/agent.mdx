@@ -1,18 +1,19 @@
 ---
 term: agent
-aliases: [agents, agentic]
+aliases: [agents, agentic, agen]
+short: "Sistem yang menggabungkan model dengan program untuk menjalankan tindakan melalui tool dan memberikan hasilnya kembali ke model."
 firstAppearance: agents
 ---
 
-An **agent** is a model wrapped in a program that reads what the model writes, acts on it, and writes back.
+**agen** adalah model yang dibungkus dalam program yang membaca apa yang ditulis oleh model, bertindak di atasnya, dan menulis kembali.
 
-The model itself only turns text into more text. On its own it can tell you how to book a table; it cannot book one. Put a program around it that spots when the model asks for something and goes and does it, and the pair together can get things done. The program is called the harness, and the model inside is exactly the same model as before.
+Model itu sendiri hanya mengubah teks menjadi lebih banyak. Pada dirinya sendiri dapat memberitahu kamu bagaimana memesan tabel; tidak bisa buku satu. Masukkan program di sekitarnya bahwa tempat-tempat ketika model meminta sesuatu dan pergi dan melakukannya, dan pasangan bersama-sama dapat menyelesaikannya. Program ini disebut harness, dan model di dalamnya persis model yang sama seperti sebelumnya.
 
-What that lets the pair do:
+Apa yang memungkinkan pasangan melakukan:
 
-- **Look something up** — the model writes a search, the harness runs it, and the results come back as another message for the model to read.
-- **Work in steps** — the model reads what came back, decides what to do next, and writes again, round and round until it has an answer for you.
-- **Fetch instructions** — the model asks for a skill, and a page of instructions arrives, which it then follows.
-- **Remember** — the model saves a note in one conversation and searches for it in another, weeks later.
+- **Cari sesuatu** ▪ Model menulis pencarian, harness menjalankannya, dan hasilnya kembali sebagai pesan lain bagi model untuk dibaca.
+- **Bekerja di langkah-langkah** ▪ Modelnya membaca apa yang kembali, memutuskan apa yang harus dilakukan selanjutnya, dan menulis lagi, berputar-putar sampai ia punya jawaban untukmu.
+- **Fetch instruksi** ▪ Model meminta skill, dan halaman instruksi tiba, yang kemudian berikut.
+- **Ingat** å model menyimpan catatan dalam satu percakapan dan mencarinya dalam minggu berikutnya.
 
-Two products built on the same model can feel very different, because most of what an agent can do is decided by the harness around it.
+Dua produk yang dibuat dengan model yang sama bisa terasa sangat berbeda, karena kebanyakan dari apa yang dapat dilakukan seorang agen adalah diputuskan oleh harness di sekitarnya.

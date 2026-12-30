@@ -23,9 +23,9 @@ const SENTENCES = [
 
 type TabId = "attention" | "residual" | "changes";
 const TABS: { id: TabId; label: string }[] = [
-  { id: "attention", label: "Attention Heads" },
-  { id: "residual", label: "Residual Stream" },
-  { id: "changes", label: "What Changed?" },
+  { id: "attention", label: "Attention head" },
+  { id: "residual", label: "Stream Residu" },
+  { id: "changes", label: "Apa yang Berubah?" },
 ];
 
 function AttentionTab({
@@ -48,7 +48,7 @@ function AttentionTab({
     <div>
       {/* Layer selector */}
       <div className="mb-2 flex items-center gap-2">
-        <span className="text-[10px] font-medium text-muted">Layer:</span>
+        <span className="text-[10px] font-medium text-muted">Lapis:</span>
         {Array.from({ length: config.num_layers }, (_, l) => (
           <button
             key={l}
@@ -127,8 +127,7 @@ function AttentionTab({
       </div>
 
       <div className="mt-2 text-[10px] text-muted">
-        Each cell shows how much attention word (row) pays to word (column).
-        Try different heads — they specialize in different patterns!
+        Setiap sel menunjukkan berapa banyak kata attention (row) membayar untuk kata (kolumn). Coba kepala yang berbeda ▪ mereka mengkhususkan diri dalam pola yang berbeda!
       </div>
     </div>
   );
@@ -147,7 +146,7 @@ function ResidualTab({
   return (
     <div>
       <div className="mb-3 text-xs text-muted">
-        How the last word&apos;s ({tokens[tokens.length - 1]}) representation changes layer by layer:
+        Bagaimana kata terakhir ({tokens[tokens.length - 1]}) lapis perubahan representasi demi lapis:
       </div>
       <div className="flex flex-col gap-2">
         {result.layerOutputs.map((output, l) => {
@@ -161,7 +160,7 @@ function ResidualTab({
           return (
             <div key={l} className="flex items-center gap-2">
               <span className="w-14 shrink-0 text-right text-[10px] font-medium text-muted">
-                Layer {l + 1}
+                Lapis {l + 1}
               </span>
               <div className="flex gap-px">
                 {Array.from({ length: dimCount }, (_, d) => {
@@ -187,9 +186,7 @@ function ResidualTab({
         })}
       </div>
       <div className="mt-2 text-[10px] text-muted">
-        Blue = positive, red = negative. Watch how the pattern evolves — each
-        layer refines the representation while preserving the overall structure
-        (thanks to residual connections).
+        Biru = positif, merah = negatif. perhatikan bagaimana pola berkembang ▪ setiap lapisan memurnikan representasi sambil menjaga struktur keseluruhan (terima kasih kepada koneksi sisa).
       </div>
     </div>
   );
@@ -223,7 +220,7 @@ function ChangesTab({
   return (
     <div>
       <div className="mb-3 text-xs text-muted">
-        What each layer <em>added</em> to the representation (the residual):
+        Apa setiap lapis <em>ditambahkan</em> kepada representasi (sisa-sisa):
       </div>
       <div className="flex flex-col gap-2">
         {diffs.map((d) => {
@@ -238,7 +235,7 @@ function ChangesTab({
           return (
             <div key={d.layer} className="flex items-center gap-2">
               <span className="w-14 shrink-0 text-right text-[10px] font-medium text-muted">
-                Layer {d.layer}
+                Lapis {d.layer}
               </span>
               <div className="flex gap-px">
                 {Array.from({ length: dimCount }, (_, i) => {
@@ -275,9 +272,7 @@ function ChangesTab({
         })}
       </div>
       <div className="mt-2 text-[10px] text-muted">
-        Green = positive change, orange = negative change. The bar on the right
-        shows total change magnitude. Notice how each layer makes different-sized
-        adjustments — some layers do more work than others.
+        Hijau = perubahan positif, oranye = perubahan negatif. bar di sebelah kanan menunjukkan skala perubahan total. perhatikan bagaimana setiap lapis membuat penyesuaian berbeda-ukuran ▪ beberapa lapisan melakukan lebih banyak pekerjaan daripada yang lain.
       </div>
     </div>
   );
@@ -325,7 +320,7 @@ export function TransformerXRay() {
     return (
       <WidgetContainer
         title="Transformer X-Ray"
-        description="See inside a transformer — attention patterns, residual stream, and more"
+        description="Lihat di dalam transformer attention pola, aliran sisa, dan lebih"
       >
         <div className="flex items-center justify-center py-12">
           <div className="flex items-center gap-3 text-sm text-muted">
@@ -333,7 +328,7 @@ export function TransformerXRay() {
               <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" className="opacity-20" />
               <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
             </svg>
-            Loading model…
+            Memuat model..
           </div>
         </div>
       </WidgetContainer>
@@ -344,10 +339,10 @@ export function TransformerXRay() {
     return (
       <WidgetContainer
         title="Transformer X-Ray"
-        description="See inside a transformer — attention patterns, residual stream, and more"
+        description="Lihat di dalam transformer attention pola, aliran sisa, dan lebih"
       >
         <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-700 dark:text-amber-400">
-          {error} — The model hasn&apos;t been trained and uploaded yet.
+          {error} ▪ Modelnya belum dilatih dan diunggah.
         </div>
       </WidgetContainer>
     );
@@ -356,7 +351,7 @@ export function TransformerXRay() {
   return (
     <WidgetContainer
       title="Transformer X-Ray"
-      description="See inside a transformer — attention patterns, residual stream, and layer contributions"
+      description="Lihat di dalam transformer attention pola, aliran sisa, dan kontribusi lapis"
       onReset={handleReset}
     >
       {/* Sentence selector */}
@@ -371,7 +366,7 @@ export function TransformerXRay() {
                 : "bg-surface text-muted hover:text-foreground"
             }`}
           >
-            &ldquo;{s.length > 30 ? s.slice(0, 28) + "…" : s}&rdquo;
+            “{s.length > 30 ? s.slice(0, 28) + "…" : s}”
           </button>
         ))}
       </div>
@@ -383,7 +378,7 @@ export function TransformerXRay() {
           value={sentence}
           onChange={(e) => setSentence(e.target.value)}
           className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-          placeholder="Type a sentence to analyze..."
+          placeholder="Ketik kalimat untuk dianalisa..."
         />
       </div>
 
@@ -392,7 +387,7 @@ export function TransformerXRay() {
       <div className="min-h-[250px]">
         {!result ? (
           <div className="py-8 text-center text-sm text-muted">
-            Type a sentence to see its internals
+            Ketik kalimat untuk melihat internalnya
           </div>
         ) : tab === "attention" ? (
           <AttentionTab

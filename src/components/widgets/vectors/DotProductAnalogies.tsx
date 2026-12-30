@@ -110,7 +110,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: "color",
-    label: "Color",
+    label: "Warna",
     xAxis: "Red",
     yAxis: "Blue",
     detectorLabel: "Filter",
@@ -226,8 +226,8 @@ export function DotProductAnalogies() {
 
   return (
     <WidgetContainer
-      title="Dot Products in Real Life"
-      description="The same operation answers different questions"
+      title="Hasil kali titik dalam Kehidupan Nyata"
+      description="Operasi yang sama menjawab pertanyaan yang berbeda"
       onReset={handleReset}
     >
       <WidgetTabs

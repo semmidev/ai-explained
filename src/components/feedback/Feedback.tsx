@@ -13,22 +13,18 @@ export function Feedback() {
 
   return (
     <section className="mt-12 border-t border-foreground/10 pt-8">
-      <Callout type="info" title="I&apos;d love to hear from you.">
-        I want every chapter to be easy for everyone to understand. Please
-        send a message if anything was unclear, if you&apos;d like something
-        explained in more depth, or if there&apos;s something about this part
-        of AI you wanted to understand that the chapter didn&apos;t cover.
-        I&apos;ll get an email and reply when I can.
+      <Callout type="info" title="Kirim masukan">
+        Kalau ada bagian yang membingungkan, topik yang perlu dijelaskan lebih dalam, atau pertanyaan yang belum dibahas, kirimkan pesan. Saya akan membalas lewat email jika sempat.
       </Callout>
       {status === "success" ? (
         <p className="mt-4 rounded-md bg-success/10 p-4 text-sm">
-          Thanks — your message is on its way. I&apos;ll reply when I can.
+          Terima kasih. Pesanmu sudah terkirim.
         </p>
       ) : (
         <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
           <HoneypotField />
           <label className="grid gap-1 text-sm">
-            <span>Your name (optional)</span>
+            <span>Nama kamu (opsional)</span>
             <input
               type="text"
               name="name"
@@ -38,9 +34,9 @@ export function Feedback() {
           </label>
           <label className="grid gap-1 text-sm">
             <span>
-              Your email{" "}
+              Email kamu{" "}
               <span className="text-foreground/60">
-                (required, so I can reply)
+                (wajib diisi agar saya bisa membalas)
               </span>
             </span>
             <input
@@ -52,7 +48,7 @@ export function Feedback() {
             />
           </label>
           <label className="grid gap-1 text-sm">
-            <span>Message</span>
+            <span>Pesan</span>
             <textarea
               name="message"
               required
@@ -73,7 +69,7 @@ export function Feedback() {
               disabled={status === "submitting"}
               className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-background disabled:opacity-60"
             >
-              {status === "submitting" ? "Sending…" : "Send"}
+              {status === "submitting" ? "Mengirim…" : "Kirim"}
             </button>
           </div>
         </form>

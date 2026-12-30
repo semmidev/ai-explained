@@ -44,8 +44,8 @@ export function Transform1D() {
 
   return (
     <WidgetContainer
-      title="1D Transformation"
-      description="A &lsquo;matrix&rsquo; in one dimension is just a single number"
+      title="Transformasi 1D"
+      description="A &lsquo;matrix&rsquo; dalam satu dimensi hanyalah sebuah angka tunggal"
       onReset={handleReset}
     >
       <svg ref={svgRef} viewBox={`0 0 600 ${svgH}`} className="w-full">
@@ -66,7 +66,7 @@ export function Transform1D() {
           fill="#6b7280"
           fontWeight="600"
         >
-          input
+          masukan
         </text>
 
         {/* Input tick marks */}
@@ -111,7 +111,7 @@ export function Transform1D() {
           fill="#6b7280"
           fontWeight="600"
         >
-          output
+          keluaran
         </text>
 
         {/* Output tick marks */}
@@ -198,13 +198,13 @@ export function Transform1D() {
           fill="#6b7280"
           fontFamily="var(--font-mono)"
         >
-          output = {scalar.toFixed(1)} × input
+          keluaran = {scalar.toFixed(1)} × masukan
         </text>
       </svg>
 
       <div className="mt-2 space-y-2">
         <SliderControl
-          label="Multiply by"
+          label="Dikalikan oleh"
           value={scalar}
           min={-3}
           max={3}
@@ -215,19 +215,19 @@ export function Transform1D() {
       </div>
 
       <div className="mt-3 text-center text-sm text-muted">
-        {scalar === 0 && <span>Everything collapses to zero</span>}
-        {scalar === 1 && <span>Identity — nothing changes</span>}
-        {scalar === -1 && <span>Everything flips across zero</span>}
+        {scalar === 0 && <span>Semuanya runtuh ke nol</span>}
+        {scalar === 1 && <span>Identitas tidak ada perubahan</span>}
+        {scalar === -1 && <span>Semuanya membalik seluruh nol</span>}
         {Math.abs(scalar) > 1 && (
           <span>
-            Stretching by {Math.abs(scalar).toFixed(1)}×
-            {scalar < 0 ? " and flipping" : ""}
+            Peregangan {Math.abs(scalar).toFixed(1)}×
+            {scalar < 0 ? " dan membalik" : ""}
           </span>
         )}
         {Math.abs(scalar) > 0 && Math.abs(scalar) < 1 && (
           <span>
-            Shrinking to {Math.abs(scalar).toFixed(1)}×
-            {scalar < 0 ? " and flipping" : ""}
+            Memperkecil ke {Math.abs(scalar).toFixed(1)}×
+            {scalar < 0 ? " dan membalik" : ""}
           </span>
         )}
       </div>

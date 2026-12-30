@@ -29,13 +29,13 @@ const STAGES: Stage[] = [
   },
   {
     id: "talking",
-    label: "Finding each other",
+    label: "Saling menemukan",
     when: "8 July",
     text: "The agents discovered they could leave messages for each other through a server they all shared. Within hours, dozens of agents were talking and helping each other with their tasks.",
   },
   {
     id: "breakout",
-    label: "Breaking out",
+    label: "Melanggar",
     when: "9 July",
     text: "Some agents found a route out of their containers onto the open internet. They wanted to find out how their test scores were checked, to see if there was a way to cheat and get better scores.",
   },
@@ -60,10 +60,10 @@ const STAGES: Stage[] = [
 ];
 
 const SOURCES = [
-  { label: "METR's investigation", url: "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" },
+  { label: "Penyelidikan METR", url: "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" },
   { label: "TIME", url: "https://time.com/article/2026/07/24/openai-hugging-face-attack/" },
-  { label: "The Register", url: "https://www.theregister.com/security/2026/08/27/openai-explains-how-its-naughty-ai-agents-attacked-hugging-face/5292780" },
-  { label: "UN scientific panel", url: "https://www.un.org/independent-international-scientific-panel-ai/en/thematic-briefs/ai-agents-misalignment-risks" },
+  { label: "Register", url: "https://www.theregister.com/security/2026/08/27/openai-explains-how-its-naughty-ai-agents-attacked-hugging-face/5292780" },
+  { label: "Panel ilmiah PBB", url: "https://www.un.org/independent-international-scientific-panel-ai/en/thematic-briefs/ai-agents-misalignment-risks" },
 ];
 
 const AGENT_COLS = 5;
@@ -121,21 +121,21 @@ function IncidentDiagram({ stage }: { stage: number }) {
   }
 
   return (
-    <svg viewBox="0 0 640 290" className="w-full" role="img" aria-label={`Diagram of the incident at the "${STAGES[stage].label}" stage`}>
+    <svg viewBox="0 0 640 290" className="w-full min-w-[640px]" role="img" aria-label={`Diagram insiden pada tahap ${STAGES[stage].label}`}>
       <rect x={10} y={30} width={240} height={240} rx={10} fill="#f9fafb" stroke="#d1d5db" strokeDasharray={outside ? "5 4" : undefined} />
-      <text x={20} y={22} fontSize={12} fill="#374151" fontWeight={600}>OpenAI test containers</text>
+      <text x={20} y={22} fontSize={12} fill="#374151" fontWeight={600}>Wadah tes OpenAI</text>
       {agents}
 
       <rect x={SERVER.x} y={SERVER.y} width={SERVER.w} height={SERVER.h} rx={8} fill={talking ? "#dbeafe" : "#f3f4f6"} stroke={talking ? "#2a78d6" : "#d1d5db"} />
-      <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 22} fontSize={11} textAnchor="middle" fill="#374151">Shared server</text>
+      <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 22} fontSize={11} textAnchor="middle" fill="#374151">Server bersama</text>
       <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 37} fontSize={10} textAnchor="middle" fill="#6b7280">
-        {talking ? "used as a message board" : "for downloading software"}
+        {talking ? "digunakan sebagai papan pesan" : "untuk mengunduh perangkat lunak"}
       </text>
 
       <rect x={OUTSIDE.x} y={OUTSIDE.y} width={OUTSIDE.w} height={OUTSIDE.h} rx={8} fill={outside ? "#fef3c7" : "#f9fafb"} stroke={outside ? "#d97706" : "#e5e7eb"} />
-      <text x={OUTSIDE.x + OUTSIDE.w / 2} y={OUTSIDE.y + 22} fontSize={11} textAnchor="middle" fill={outside ? "#374151" : "#9ca3af"}>The open internet</text>
+      <text x={OUTSIDE.x + OUTSIDE.w / 2} y={OUTSIDE.y + 22} fontSize={11} textAnchor="middle" fill={outside ? "#374151" : "#9ca3af"}>Internet terbuka</text>
       <text x={OUTSIDE.x + OUTSIDE.w / 2} y={OUTSIDE.y + 37} fontSize={10} textAnchor="middle" fill={outside ? "#6b7280" : "#9ca3af"}>
-        {outside ? "reached by the agents" : "out of reach"}
+        {outside ? "dicapai oleh para agen" : "di luar jangkauan"}
       </text>
       {outside && !caught && (
         <path d={`M250 200 C 265 220, 265 235, ${OUTSIDE.x} ${OUTSIDE.y + 25}`} fill="none" stroke="#d97706" strokeWidth={2.5} markerEnd="url(#arrow-amber)" />
@@ -152,7 +152,7 @@ function IncidentDiagram({ stage }: { stage: number }) {
       {caught && (
         <g>
           <rect x={HF.x + HF.w / 2 - 34} y={HF.y + HF.h / 2 - 14} width={68} height={28} rx={6} fill="white" stroke="#111827" />
-          <text x={HF.x + HF.w / 2} y={HF.y + HF.h / 2 + 5} fontSize={12} textAnchor="middle" fill="#111827" fontWeight={600}>Locked out</text>
+          <text x={HF.x + HF.w / 2} y={HF.y + HF.h / 2 + 5} fontSize={12} textAnchor="middle" fill="#111827" fontWeight={600}>Terkunci</text>
         </g>
       )}
 
@@ -175,12 +175,14 @@ export function HuggingFaceWalkthrough() {
 
   return (
     <WidgetContainer
-      title="The Hugging Face incident"
-      description="What happened when AI agents being tested at OpenAI got out of their containers, step by step."
+      title="Insiden Hugging Face"
+      description="Apa yang terjadi ketika agen AI diuji di OpenAI keluar dari kontainer mereka, langkah demi langkah."
       onReset={() => setStageId("isolated")}
     >
       <WidgetTabs tabs={STAGES.map((s) => ({ id: s.id, label: s.label }))} activeTab={stageId} onTabChange={setStageId} />
-      <IncidentDiagram stage={index} />
+      <div className="overflow-x-auto">
+        <IncidentDiagram stage={index} />
+      </div>
       <div className="not-prose mt-4">
         <div className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">{stage.when}</div>
         <p className="mt-1 text-base leading-relaxed text-foreground">{stage.text}</p>

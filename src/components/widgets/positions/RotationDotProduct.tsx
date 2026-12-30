@@ -102,15 +102,15 @@ export function RotationDotProduct() {
 
   return (
     <WidgetContainer
-      title="Rotation Doesn't Change the Dot Product"
-      description="Two unit vectors on a circle. Drag them or use the sliders — the dot product depends only on the angle between them."
+      title="Rotasi Tidak Mengubah Hasil kali titik"
+      description="Dua unit vektor pada lingkaran. tarik mereka atau gunakan penggeser hasil kali titik hanya bergantung pada sudut antara mereka."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
         {/* Sliders */}
         <div className="flex flex-col gap-2">
           <SliderControl
-            label="Base angle"
+            label="Sudut dasar"
             value={baseAngle}
             min={0}
             max={359}
@@ -119,7 +119,7 @@ export function RotationDotProduct() {
             formatValue={(v) => `${v}°`}
           />
           <SliderControl
-            label="Angle between"
+            label="Sudut antara"
             value={diffAngle}
             min={-180}
             max={180}
@@ -247,7 +247,7 @@ export function RotationDotProduct() {
             {/* Vector components */}
             <div className="rounded-lg border border-border bg-surface text-xs">
               <div className="px-3 py-2 border-b border-border font-medium text-muted">
-                Vector components
+                Komponen Vektor
               </div>
               <div className="px-3 py-2 space-y-1.5 font-mono text-[12px]">
                 <div>
@@ -272,7 +272,7 @@ export function RotationDotProduct() {
             {/* Dot product calculation — the headline result */}
             <div className="rounded-lg border-2 border-accent/60 bg-accent/5 text-xs shadow-sm">
               <div className="px-3 py-2 border-b border-accent/30 font-semibold uppercase tracking-wide text-accent text-[11px]">
-                Dot product
+                Hasil kali titik
               </div>
               <div className="px-3 py-2 space-y-1.5 font-mono text-[12px]">
                 {["x", "y"].map((dim, i) => (
@@ -299,12 +299,10 @@ export function RotationDotProduct() {
             {/* The key insight: cos(diff) */}
             <div className="rounded-lg border border-accent/30 bg-accent/5 px-3 py-2.5 text-xs">
               <div className="font-medium text-accent mb-1">
-                cos({diffAngle}°) = {cosDiff.toFixed(4)}
+                cos[aliran] albîn{diffAngle}°) = {cosDiff.toFixed(4)}
               </div>
               <div className="text-foreground/70 leading-relaxed">
-                The dot product always equals cos(angle between).
-                Slide the base angle — the individual x and y values change,
-                but the dot product stays the same.
+                hasil kali titik selalu sama dengan cos merekangle antara). geser sudut dasar dari masing-masing nilai x dan y berubah, tapi hasil kali titik tetap sama.
               </div>
             </div>
           </div>

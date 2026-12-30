@@ -16,7 +16,7 @@ const N_POSITIONS = 50;
 const SHAPES: Shape[] = [
   {
     id: "linear",
-    title: "Steady decline",
+    title: "Penurunan stabil",
     alibiCan: true,
     score: (d) => Math.max(0.05, 1 - d * 0.02),
     task:
@@ -24,7 +24,7 @@ const SHAPES: Shape[] = [
   },
   {
     id: "sharp",
-    title: "Sharp local focus",
+    title: "Tetapkan fokus lokal",
     alibiCan: false,
     score: (d) => 0.05 + 0.95 * Math.exp(-d * 0.7),
     task:
@@ -32,7 +32,7 @@ const SHAPES: Shape[] = [
   },
   {
     id: "wide",
-    title: "Wide and flat",
+    title: "Lebar dan datar",
     alibiCan: false,
     score: (d) => 0.55 + 0.45 * Math.exp(-d * 0.04),
     task:
@@ -40,7 +40,7 @@ const SHAPES: Shape[] = [
   },
   {
     id: "twostage",
-    title: "Close focus + long tail",
+    title: "Tutup fokus + ekor panjang",
     alibiCan: false,
     score: (d) =>
       0.6 * Math.exp(-d * 0.5) + 0.4 * Math.max(0.1, 1 - d * 0.015),
@@ -123,7 +123,7 @@ function ShapeChart({
         opacity={0.5}
         fill="currentColor"
       >
-        distance from word →
+        jarak dari kata →
       </text>
       {/* Rotated, so the glyphs extend left of x: keep x far enough in that
           the label isn't clipped by the SVG's left edge. */}
@@ -146,7 +146,7 @@ export function DistancePenaltyShapes() {
   return (
     <WidgetContainer
       title="Shapes of Distance Falloff"
-      description='ALiBi can only produce the first shape — a straight-line decline. Each of the others suits a different kind of "what should I look at?" question.'
+      description='Alibi hanya dapat menghasilkan bentuk pertama dari penurunan garis lurus masing-masing cocok dengan jenis yang berbeda "what should I look at?" pertanyaan.'
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {SHAPES.map((s) => (
@@ -169,7 +169,7 @@ export function DistancePenaltyShapes() {
                     : "bg-purple-500 text-white"
                 }`}
               >
-                {s.alibiCan ? "ALiBi can do this" : "Needs RoPE"}
+                {s.alibiCan ? "Alibi bisa melakukan ini" : "Needs RoPE"}
               </span>
             </div>
             <ShapeChart score={s.score} alibiCan={s.alibiCan} />

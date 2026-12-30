@@ -226,8 +226,8 @@ export function TwoNeuronXOR() {
 
   return (
     <WidgetContainer
-      title="Two Neurons Solve XOR"
-      description="Tap a neuron to select it and adjust its weights. Tap an input to toggle it."
+      title="Dua Neurons Solve XOR"
+      description="Sentuh sebuah neuron untuk memilihnya dan atur bobotnya. Tekan input untuk menjungkitkannya."
       onReset={reset}
     >
       <div className="flex flex-col lg:flex-row gap-4">
@@ -385,7 +385,7 @@ export function TwoNeuronXOR() {
                 fontSize={nodeTextSize(9)}
                 className="fill-white font-semibold pointer-events-none select-none"
               >
-                Out
+                Keluar
               </text>
               <text
                 x={OUT_X}
@@ -403,13 +403,13 @@ export function TwoNeuronXOR() {
 
             {/* Layer labels */}
             <text x={IN_X} y={30} textAnchor="middle" className="fill-muted font-medium pointer-events-none select-none" fontSize={fontSize(10)}>
-              Inputs
+              Masukan
             </text>
             <text x={HID_X} y={30} textAnchor="middle" className="fill-muted font-medium pointer-events-none select-none" fontSize={fontSize(10)}>
-              Hidden
+              Tersembunyi
             </text>
             <text x={OUT_X} y={30} textAnchor="middle" className="fill-muted font-medium pointer-events-none select-none" fontSize={fontSize(10)}>
-              Output
+              Keluaran
             </text>
           </svg>
 
@@ -451,7 +451,7 @@ export function TwoNeuronXOR() {
         {/* Truth table + optimize */}
         <div className="lg:w-72">
           <div className="text-xs font-semibold text-foreground mb-2">
-            XOR Truth Table
+            XOR Table Kebenaran
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
@@ -461,7 +461,7 @@ export function TwoNeuronXOR() {
                   <th className="px-1.5 py-1.5 text-left font-medium text-muted">B</th>
                   <th className="px-1.5 py-1.5 text-left font-medium text-muted">H1</th>
                   <th className="px-1.5 py-1.5 text-left font-medium text-muted">H2</th>
-                  <th className="px-1.5 py-1.5 text-left font-medium text-muted">Out</th>
+                  <th className="px-1.5 py-1.5 text-left font-medium text-muted">Keluar</th>
                   <th className="px-1.5 py-1.5 text-left font-medium text-muted">XOR</th>
                   <th className="px-1.5 py-1.5 text-center font-medium text-muted"></th>
                 </tr>
@@ -553,11 +553,11 @@ export function TwoNeuronXOR() {
                   : "bg-accent text-white hover:bg-accent/80"
               }`}
             >
-              {isOptimizing ? "Stop" : "Optimize"}
+              {isOptimizing ? "Berhenti" : "Optimasi"}
             </button>
             {allCorrect && (
               <div className="text-[11px] font-medium text-success text-center">
-                XOR solved!
+                XOR dipecahkan!
               </div>
             )}
           </div>

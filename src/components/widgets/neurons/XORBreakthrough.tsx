@@ -123,7 +123,7 @@ export function XORBreakthrough() {
   return (
     <WidgetContainer
       title="XOR Breakthrough"
-      description="Toggle between 1 and 2 layers to see how hidden layers solve XOR"
+      description="Jungkitkan antara 1 dan 2 lapis untuk melihat bagaimana lapisan tersembunyi memecahkan XOR"
       onReset={reset}
     >
       {/* Layer toggle */}
@@ -136,7 +136,7 @@ export function XORBreakthrough() {
               : "bg-foreground/5 text-muted hover:bg-foreground/10"
           }`}
         >
-          1 Layer
+          1 Lapisan
         </button>
         <button
           onClick={() => setUseTwoLayers(true)}
@@ -146,17 +146,17 @@ export function XORBreakthrough() {
               : "bg-foreground/5 text-muted hover:bg-foreground/10"
           }`}
         >
-          2 Layers
+          2 Lapisan
         </button>
         <span className={`ml-2 text-xs font-medium ${correct ? "text-success" : "text-error/60"}`}>
-          {correct ? "✓ XOR solved!" : "✗ XOR not solved"}
+          {correct ? "XOR selesai!" : "XOR tidak terpecahkan"}
         </span>
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row">
         {/* Input space */}
         <div className="flex-1">
-          <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">Input Space</div>
+          <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">Ruang Masukan</div>
           <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="w-full max-w-[260px] rounded-lg border border-border">
             {inputHeatmap.map((c, i) => (
               <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} fill={c.color} />
@@ -195,7 +195,7 @@ export function XORBreakthrough() {
         {/* Hidden space (only shown for 2 layers) */}
         {useTwoLayers && (
           <div className="flex-1">
-            <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">Hidden Layer Space</div>
+            <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">Ruang Lapis Tersembunyi</div>
             <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="w-full max-w-[260px] rounded-lg border border-border">
               {hiddenHeatmap.map((c, i) => (
                 <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} fill={c.color} />
@@ -251,7 +251,7 @@ export function XORBreakthrough() {
               })}
             </svg>
             <div className="mt-1 text-[10px] text-muted text-center">
-              The hidden layer <strong>moved the points</strong> — XOR is now separable with one line!
+              Lapisan tersembunyi <strong>pindah poin</strong> XOR sekarang dipisahkan dengan satu baris!
             </div>
           </div>
         )}
@@ -259,7 +259,7 @@ export function XORBreakthrough() {
         {!useTwoLayers && (
           <div className="flex-1 flex items-center justify-center">
             <div className="rounded-lg border border-dashed border-border p-6 text-center text-xs text-muted">
-              Switch to <strong>2 Layers</strong> to see the hidden layer&apos;s transformed space
+              Tukar ke <strong>2 Lapisan</strong> untuk melihat lapis tersembunyi ruang berubah
             </div>
           </div>
         )}
@@ -267,14 +267,14 @@ export function XORBreakthrough() {
 
       {/* Network diagram */}
       <div className="mt-4">
-        <div className="text-[10px] font-semibold text-muted uppercase tracking-wider mb-2">Network Architecture</div>
+        <div className="text-[10px] font-semibold text-muted uppercase tracking-wider mb-2">Arsitektur Jaringan</div>
         <div className="flex items-center justify-center gap-3 text-xs text-muted">
           <div className="flex flex-col items-center gap-1">
             <div className="flex gap-1">
               <div className="h-6 w-6 rounded-full bg-foreground/10 flex items-center justify-center text-[9px]">A</div>
               <div className="h-6 w-6 rounded-full bg-foreground/10 flex items-center justify-center text-[9px]">B</div>
             </div>
-            <span className="text-[9px]">Input</span>
+            <span className="text-[9px]">Masukan</span>
           </div>
           <span className="text-muted/40">→</span>
           {useTwoLayers && (
@@ -284,14 +284,14 @@ export function XORBreakthrough() {
                   <div className="h-6 w-6 rounded-full bg-accent/20 flex items-center justify-center text-[9px] text-accent">H1</div>
                   <div className="h-6 w-6 rounded-full bg-accent/20 flex items-center justify-center text-[9px] text-accent">H2</div>
                 </div>
-                <span className="text-[9px]">Hidden</span>
+                <span className="text-[9px]">Tersembunyi</span>
               </div>
               <span className="text-muted/40">→</span>
             </>
           )}
           <div className="flex flex-col items-center gap-1">
             <div className="h-6 w-6 rounded-full bg-success/20 flex items-center justify-center text-[9px] text-success">y</div>
-            <span className="text-[9px]">Output</span>
+            <span className="text-[9px]">Keluaran</span>
           </div>
         </div>
       </div>

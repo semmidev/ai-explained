@@ -52,8 +52,8 @@ function TruthTable({
         <tr className="border-b border-border">
           <th className="px-2 py-1.5 font-semibold text-muted">A</th>
           <th className="px-2 py-1.5 font-semibold text-muted">B</th>
-          <th className="px-2 py-1.5 font-semibold text-muted">Output</th>
-          <th className="px-2 py-1.5 font-semibold text-muted">IF/THEN?</th>
+          <th className="px-2 py-1.5 font-semibold text-muted">Keluaran</th>
+          <th className="px-2 py-1.5 font-semibold text-muted">JIKA / MEREKA?</th>
         </tr>
       </thead>
       <tbody>
@@ -128,8 +128,8 @@ export function ArithmeticVsBooleanDemo() {
 
   return (
     <WidgetContainer
-      title="Arithmetic vs Boolean: Can You Build AND?"
-      description="Challenge: Build an AND gate using only + and ×. Then discover what you're missing."
+      title="Aritmetik vs Boolean: Dapatkah kamu Membangun DAN?"
+      description="Tantangan: Buat gerbang AND hanya menggunakan + dan ×."
       onReset={handleReset}
     >
       <div className="grid gap-6 md:grid-cols-2">
@@ -137,7 +137,7 @@ export function ArithmeticVsBooleanDemo() {
         <div className="space-y-4">
           <div className="space-y-3">
             <SliderControl
-              label="Input A"
+              label="Masukan A"
               value={inputs.a}
               min={0}
               max={1}
@@ -146,7 +146,7 @@ export function ArithmeticVsBooleanDemo() {
               formatValue={(v) => String(v)}
             />
             <SliderControl
-              label="Input B"
+              label="Masukan B"
               value={inputs.b}
               min={0}
               max={1}
@@ -181,13 +181,13 @@ export function ArithmeticVsBooleanDemo() {
 
           <div className="space-y-2 rounded-lg border border-border p-3">
             <ToggleControl
-              label="Add threshold (step function)"
+              label="Tambahkan threshold (fungsi langkah)"
               checked={useThreshold}
               onChange={setUseThreshold}
             />
             {useThreshold && (
               <SliderControl
-                label="Threshold"
+                label="Ambang batas"
                 value={threshold}
                 min={0}
                 max={3}
@@ -220,19 +220,19 @@ export function ArithmeticVsBooleanDemo() {
             }`}
           >
             {andCheck
-              ? "You built AND! The threshold is the seed of a neuron."
+              ? "Kamu membangun dan ambang batas adalah benih dari neuron."
               : operation === "×" && !useThreshold
-                ? "A × B gives 1 only when both are 1... but also gives 0.5 × 0.5 = 0.25. Not quite boolean. Try the threshold!"
+                ? "A × B memberikan 1 hanya ketika keduanya adalah 1... tetapi juga memberikan 0.5 × 0.5 = 0.25. Tidak cukup boolean. Coba ambang pintu!"
                 : !useThreshold
-                  ? "A + B gives 2 when both are 1. That's not AND (should be 1). Can you fix it?"
-                  : "Adjust the threshold until AND works for all inputs."}
+                  ? "A + B memberi 2 ketika keduanya adalah 1."
+                  : "Sesuaikan ambang batas sampai AND bekerja untuk semua masukan."}
           </div>
         </div>
 
         {/* Truth table */}
         <div>
           <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">
-            Truth Table
+            Tabel Kebenaran
           </h4>
           <TruthTable ops={ops} hasThreshold={useThreshold} />
 
@@ -240,24 +240,15 @@ export function ArithmeticVsBooleanDemo() {
             <p className="text-xs leading-relaxed text-foreground/70">
               {!useThreshold ? (
                 <>
-                  <strong>The problem:</strong> Addition and multiplication are
-                  smooth and continuous — they can&apos;t produce sharp 0/1 decisions.
-                  You need something that <em>thresholds</em> — that makes a
-                  hard decision. Toggle on the threshold to see.
+                  <strong>Masalahnya:</strong> Addition and multiplikasi are smooth and kontinyu those can&apos;t productions sharp 0/1 decisions <em>batas</em> Membuat keputusan yang sulit, Melayang di ambang pintu untuk melihat.
                 </>
               ) : andCheck ? (
                 <>
-                  <strong>The insight:</strong> A weighted sum + a threshold
-                  step function = a logic gate. This is exactly what a neuron
-                  does: inputs × weights, sum them up, apply an activation
-                  function. You just invented the fundamental unit of neural
-                  networks.
+                  <strong>Wawasan:</strong> Jumlah yang ditimbang + fungsi langkah ambang batas = gerbang logika. Inilah yang dilakukan neuron: masukan ×, jumlahkan mereka, menerapkan fungsi aktivasi. kamu baru saja menemukan satuan fundamental jaringan saraf.
                 </>
               ) : (
                 <>
-                  <strong>Hint:</strong> For A + B, you need a threshold between
-                  1 and 2 (so that a single 1 doesn&apos;t pass, but 1+1=2 does). For
-                  A × B, try a threshold between 0 and 1.
+                  <strong>Petunjuk:</strong> Untuk A + B, kamu perlu ambang batas antara 1 dan 2 (sehingga satu 1 tidak lulus, tapi 1+1 = 2). Untuk A × B, cobalah batas antara 0 dan 1.
                 </>
               )}
             </p>

@@ -5,11 +5,11 @@ import type { LayerId } from "@/components/widgets/transformers/TransformerInAct
  * Tied to the simple "the dog chased its tail" example used by the overview widget.
  */
 export const LAYER_SUMMARIES: Record<LayerId, string> = {
-  L0: "These are just dictionary meanings — 'dog' means dog, 'its' means its — before the model has thought about how the words fit together.",
-  L1: "Every word grabs a copy of the word right before it. The simplest kind of context: who's my neighbor?",
-  L2: "The pronoun 'its' looks back for nouns it could refer to. It finds two: 'dog' (which after L1 reads 'a specific dog'), and 'chased' (which after L1 reads 'a dog that is chasing'). Both carry the dog-noun, just with different extra info. 'its' pulls both in.",
-  L3: "(unused in this example)",
-  L4: "(unused in this example)",
-  L5: "(unused in this example)",
-  Predict: "The model reads the last word's row and matches it against every word in its vocabulary. Top guess: 'tail'.",
+  L0: "Model mulai dari representasi awal setiap token. 'dog' dan 'its' belum diberi informasi dari token lain.",
+  L1: "Setiap token mengambil informasi dari token tepat sebelumnya. Ini memberikan konteks tentang token tetangganya.",
+  L2: "Kata ganti 'its' melihat ke belakang untuk mencari acuannya. Ia mendapat informasi dari 'dog' dan 'chased'. Keduanya merujuk pada anjing dengan informasi tambahan yang berbeda.",
+  L3: "(tidak dipakai pada contoh ini)",
+  L4: "(tidak dipakai pada contoh ini)",
+  L5: "(tidak dipakai pada contoh ini)",
+  Predict: "Model mencocokkan representasi token terakhir dengan kosakatanya. Prediksi teratasnya adalah 'tail'.",
 };

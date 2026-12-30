@@ -28,8 +28,8 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "Tokenization",
     diagramLabel: "Tokenizer",
     description:
-      "Splits raw text into tokens.\n\n Common words get their own token; rare words are assembled from pieces (e.g. \"unbreakable\" → \"un\", \"break\", \"able\").",
-    chapterLinks: [{ label: "Chapter 5: Embeddings", href: "/embeddings" }],
+      "Pecah teks mentah ke token.\n\n Kata umum mendapatkan mereka sendiri token; langka kata dirakit dari potongan (mis. \"unbreakable\" → \"un\", \"break\", \"able\").",
+    chapterLinks: [{ label: "Bab 5: Embedding", href: "/embeddings" }],
     color: "#e9d5ff",
     border: "#9333ea",
   },
@@ -38,8 +38,8 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "Embedding",
     diagramLabel: "Token Embedding",
     description:
-      "Converts each token to a vector that represents its meaning.\n\n Similar words end up with similar vectors. Directions in the space also carry meaning — for example, the direction from 'king' to 'queen' is similar to the direction from 'man' to 'woman'.\n\n The mapping from tokens to embedding vectors is learned, just like every other part of the neural network.",
-    chapterLinks: [{ label: "Chapter 5: Embeddings", href: "/embeddings" }],
+      "Mengkonversi setiap token ke vektor yang merepresentasikan maknanya.\n\n kata serupa berakhir dengan vektor serupa. Arah di ruang angkasa juga membawa makna å sebagai contoh, arah dari 'king' ke 'queen' mirip dengan arah dari 'man' ke 'woman'.\n\n\n\n pemetaan dari token ke embedding Vektor dipelajari, sama seperti setiap bagian lain dari jaringan saraf.",
+    chapterLinks: [{ label: "Bab 5: Embedding", href: "/embeddings" }],
     color: "#d1fae5",
     border: "#059669",
   },
@@ -48,10 +48,10 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "Attention",
     diagramLabel: "Multi-Head Attention",
     description:
-      "Find related words and get information from them.\n\n Each token is mapped to a query vector, a key vector, and a value vector. If another token's key matches this token's query, we pull in that token's value vector. We use softmax applied to the dot product of query and key to determine how much we pull in each value.\n\n A causal mask ensures that a token only pays attention to tokens before it.\n\n This step also includes positional encoding so that it takes account of word position.\n\n There may be multiple attention \"heads\" in one attention block — meaning that we run attention multiple times, using different keys, queries, and values, to model different kinds of word relationships.",
+      "Cari kata-kata terkait dan dapatkan informasi dari mereka.\n\n Masing-masing token dipetakan ke sebuah query vektor, a vektor key, dan vektor valueJika yang lain tokenKuncinya cocok dengan ini token's query, kita tarik itu token's vektor valueKami menggunakan softmax diterapkan ke hasil kali titik dari query dan kunci untuk menentukan berapa banyak kita menarik dalam setiap nilai.\n\n Sebuah topeng sebabl memastikan bahwa token hanya membayar attention ke token sebelum itu.\n\n Langkah ini juga termasuk positional encoding sehingga mengambil account dari posisi kata.\n\n Mungkin Ada multiple attention \"heads\" dalam satu attention blok ı berarti bahwa kita menjalankan attention beberapa kali, menggunakan kunci, pertanyaan, dan nilai-nilai yang berbeda, untuk model jenis hubungan kata yang berbeda.",
     chapterLinks: [
-      { label: "Chapter 7: Attention", href: "/attention" },
-      { label: "Chapter 8: Positional Encoding", href: "/positions" },
+      { label: "Bab 7: Attention", href: "/attention" },
+      { label: "Bab 8: Positional encoding", href: "/positions" },
     ],
     color: "#fed7aa",
     border: "#f97316",
@@ -61,7 +61,7 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "Add Residual",
     diagramLabel: "Add Residual",
     description:
-      "This is a simple one. Add the result of the attention block to the embedding we previously had for the token.\n\n This ensures that each layer of the transformer is adding new information to what we already know.",
+      "Ini adalah satu sederhana attention blok ke embedding kami sebelumnya telah untuk token.\n\n Ini memastikan bahwa setiap lapis transformer adalah menambahkan informasi baru ke apa yang sudah kita ketahui.",
     chapterLinks: [],
     color: "#fecaca",
     border: "#dc2626",
@@ -71,7 +71,7 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "Layer Norm",
     diagramLabel: "Layer Norm",
     description:
-      "A simple one. Scale the values of the embedding so the average is 0 and the spread is 1.\n\n Without this, the values in the embedding could get really big or really small, which makes the model harder to train.",
+      "Skala nilai embedding sederhana jadi rata-rata 0 dan penyebarannya adalah 1.\n\n Tanpa ini, nilai-nilai di embedding bisa benar-benar besar atau sangat kecil, yang membuat model lebih sulit dilatih.",
     chapterLinks: [],
     color: "#fef08a",
     border: "#ca8a04",
@@ -81,8 +81,8 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "Feed Forward",
     diagramLabel: "Feed-Forward Network",
     description:
-      "Do a bit of thinking to process what we learned from the other tokens.\n\n Each transformer layer has its own two-layer neural network which it applies to each token.",
-    chapterLinks: [{ label: "Chapter 3: Neural Networks", href: "/neurons" }],
+      "Lakukan sedikit pemikiran untuk memproses apa yang kita pelajari dari token. lainnya.\n\n\n lapisan transformer memiliki sendiri dua-layer jaringan saraf yang berlaku untuk setiap token.",
+    chapterLinks: [{ label: "Bab 3: Neural Networks", href: "/neurons" }],
     color: "#bfdbfe",
     border: "#3b82f6",
   },
@@ -91,7 +91,7 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "Add Residual",
     diagramLabel: "Add Residual",
     description:
-      "This is a simple one. Add the result of the feed forward network to the embedding we already had for the token.\n\n This ensures that the feed forward network is computing a modification to what we already knew and doesn't need to worry about having to preserve existing knowledge.\n\n Residuals also make the network easier to train.",
+      "Ini adalah satu sederhana. Tambahkan hasil dari jaringan maju feed ke embedding kami sudah memiliki untuk token.\n\n Ini memastikan bahwa jaringan maju feed adalah komputasi modifikasi untuk apa yang kita sudah tahu dan tidak perlu khawatir tentang harus melestarikan pengetahuan yang ada.\n\n Residituals juga membuat jaringan lebih mudah dilatih.",
     chapterLinks: [],
     color: "#fecaca",
     border: "#dc2626",
@@ -101,7 +101,7 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "Layer Norm",
     diagramLabel: "Layer Norm",
     description:
-        "A simple one. Scale the values of the embedding so the average is 0 and the spread is 1.\n\n Without this, the values in the embedding could get really big or really small, which makes the model harder to train.\n\n The same as the layer norm applied after attention, except that this one is after the feed forward network.",
+        "Skala nilai-nilai dari embedding sehingga rata-rata adalah 0 dan penyebaran adalah 1.\n\n Tanpa ini, nilai-nilai dalam embedding bisa benar-benar besar atau benar-benar kecil, yang membuat model lebih sulit untuk melatih.\n\n Sama dengan norma lapis diterapkan setelah attention, kecuali bahwa satu ini adalah setelah jaringan maju feed.",
     chapterLinks: [],
     color: "#fef08a",
     border: "#ca8a04",
@@ -111,7 +111,7 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "× N Layers",
     diagramLabel: "More Transformer Layers",
     description:
-      "A typical transformer stacks many transformer layers on top of each other.\n\n Each transformer layer computes a more sophisticated embedding for each token, incorporating more knowledge from other tokens.\n\n State-of-the-art models like GPT-5 don't disclose how many layers they have, but GPT-3 was 96 layers.",
+      "Khas transformer stacks many transformer lapisan di atas satu sama lain.\n\n Masing-masing transformer lapis menghitung lebih canggih embedding untuk masing-masing token, menghubungkan lebih banyak pengetahuan dari yang lain token.\n\n State-of-the-art model seperti GPT-5 tidak mengungkapkan berapa banyak lapisan yang mereka miliki, tetapi GPT-3 adalah 96 lapisan.",
     chapterLinks: [],
     color: "#f3f4f6",
     border: "#9ca3af",
@@ -121,8 +121,8 @@ const BLOCKS: BlockInfo[] = [
     tabLabel: "Output",
     diagramLabel: "Next Token Probabilities",
     description:
-      "If the transformer is being used for next word prediction, then at the end of the transformer, we identify the likely next token.\n\n The way this works is a lot like how attention works. We compute a query vector from the final token's representation, take the dot product of that query with the embedding of every word in the vocabulary, and then use softmax to get the probability of each possible next token.",
-    chapterLinks: [{ label: "Chapter 6: Next-Word Prediction", href: "/next-word-prediction" }],
+      "Jika transformer sedang digunakan untuk prediksi kata berikutnya, kemudian pada akhir transformer, kami mengidentifikasi kemungkinan berikutnya token.\n\n Cara ini bekerja adalah banyak seperti bagaimana attention Kami menghitung sebuah query vektor dari akhir token's representasi, mengambil hasil kali titik itu query dengan embedding dari setiap kata dalam kosakata, dan kemudian menggunakan softmax untuk mendapatkan kemungkinan setiap mungkin berikutnya token.",
+    chapterLinks: [{ label: "Bab 6: Prediksi kata berikutnya", href: "/next-word-prediction" }],
     color: "#fce7f3",
     border: "#db2777",
   },
@@ -334,7 +334,7 @@ function MobilePopup({
       }`}
       style={{ top: `${anchorPct}%` }}
       role="region"
-      aria-label="Block details"
+      aria-label="Rincian blok"
     >
       <div
         className="relative rounded-lg border-2 bg-white p-3 shadow-lg"
@@ -361,11 +361,11 @@ function MobilePopup({
           </span>
           <div className="flex items-center gap-2">
             <span className="text-[11px] text-muted">
-              {tabIdx + 1} of {total}
+              {tabIdx + 1} dari {total}
             </span>
             <button
               onClick={onClose}
-              aria-label="Close"
+              aria-label="Tutup"
               className="-mr-2 -mt-2 rounded-md p-2 text-muted transition-colors hover:bg-foreground/5 hover:text-foreground sm:-mr-1 sm:-mt-1 sm:p-1"
             >
               <svg
@@ -410,7 +410,7 @@ function MobilePopup({
               onClick={onPrev}
               className="rounded-md bg-accent px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-accent/90"
             >
-              ← Previous
+              ❑ Sebelumnya
             </button>
           ) : (
             <span />
@@ -420,7 +420,7 @@ function MobilePopup({
               onClick={onNext}
               className="rounded-md bg-accent px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-accent/90"
             >
-              Next Block →
+              Blok Berikutnya →
             </button>
           ) : (
             <span />
@@ -466,8 +466,8 @@ export function TransformerBlockDiagram() {
 
   return (
     <WidgetContainer
-      title="The Transformer — Component by Component"
-      description="Tap any box to learn about it, then hit Next Block to continue."
+      title="The Transformer Component by Component"
+      description="Tekan setiap kotak untuk belajar tentang hal itu, kemudian memukul Blok Berikutnya untuk melanjutkan."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
@@ -510,7 +510,7 @@ export function TransformerBlockDiagram() {
               fill="#333"
               className="select-none"
             >
-              Transformer Block
+              Blok Transformer
             </text>
 
             {/* ── Arrows (bottom to top) ── */}
@@ -594,7 +594,7 @@ export function TransformerBlockDiagram() {
         <div className="hidden flex-1 flex-col lg:flex">
           <div className="flex-1 rounded-lg border border-border bg-surface p-5">
             <div className="mb-1 text-sm text-muted">
-              {tabIdx + 1} of {BLOCKS.length}
+              {tabIdx + 1} dari {BLOCKS.length}
             </div>
             <div
               className="mb-3 inline-block rounded-md px-3 py-1.5 font-bold"
@@ -636,7 +636,7 @@ export function TransformerBlockDiagram() {
                 }}
                 className="rounded-lg bg-accent px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent/90"
               >
-                ← Previous
+                ❑ Sebelumnya
               </button>
             )}
             {tabIdx < BLOCKS.length - 1 && (
@@ -647,7 +647,7 @@ export function TransformerBlockDiagram() {
                 }}
                 className="rounded-lg bg-accent px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent/90"
               >
-                Next Block →
+                Blok Berikutnya →
               </button>
             )}
           </div>

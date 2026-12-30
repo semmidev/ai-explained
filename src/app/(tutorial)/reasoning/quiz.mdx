@@ -1,67 +1,67 @@
 <Quiz slug="reasoning">
 
 <Question>
-How is a reasoning model different from a non-reasoning model?
+Bagaimana model penalaran berbeda dari model non-alasan?
 
-<Choice>Its answers get checked by a second model before you see them</Choice>
-<Choice>A new memory component is added to the architecture</Choice>
-<Choice correct>It writes hidden thinking messages before answering</Choice>
-<Choice>Attention is replaced by a search algorithm</Choice>
+<Choice>Jawabannya diperiksa oleh model kedua sebelum kamu melihat mereka</Choice>
+<Choice>Komponen memori baru ditambahkan ke arsitektur</Choice>
+<Choice correct>Menulis pesan berpikir tersembunyi sebelum menjawab</Choice>
+<Choice>Attention digantikan oleh algoritma pencarian</Choice>
 
 <Feedback>
-Nothing about the architecture changes. The model writes hidden messages to itself, reads them back as context, and writes the reply you see once it thinks it has worked out the answer. Its own output becomes its scratch paper.
+Tidak ada tentang perubahan arsitektur. Model menulis pesan tersembunyi pada dirinya sendiri, membacanya kembali sebagai konteks, dan menulis jawaban yang kamu lihat setelah dia pikir telah bekerja keluar. Keluarannya sendiri menjadi kertas goresan.
 </Feedback>
 </Question>
 
 <Question>
-Why do hidden thinking messages make a model better at hard questions?
+Mengapa pesan berpikiran tersembunyi membuat model yang lebih baik pada pertanyaan-pertanyaan sulit?
 
-<Choice correct>They let it work through the problem a step at a time</Choice>
-<Choice>They are run through a larger version of the same model</Choice>
-<Choice>They let it look up problems it has already been shown</Choice>
-<Choice>They give it a longer memory of earlier conversations</Choice>
+<Choice correct>Mereka membiarkannya bekerja melalui masalah satu per satu</Choice>
+<Choice>Mereka menjalankan melalui versi yang lebih besar model yang sama</Choice>
+<Choice>Mereka membiarkannya mencari masalah itu sudah ditunjukkan</Choice>
+<Choice>Mereka memberikan memori yang lebih panjang dari percakapan sebelumnya</Choice>
 
 <Feedback>
-Each token gets a fixed amount of computation, the same number of layers whether the question is easy or hard, so a question needing ten steps does not get ten times the thinking just for being harder. Writing the steps out gets around that. Each step is written down, and the model reads its own words back before writing the next one, so it can work through the problem the way you would on paper rather than having to see the whole answer at once.
+Masing-masing token mendapatkan sejumlah perhitungan tetap, jumlah lapisan yang sama apakah pertanyaan itu mudah atau sulit, sehingga pertanyaan membutuhkan sepuluh langkah tidak mendapatkan sepuluh kali pemikiran hanya untuk menjadi lebih keras. Menulis langkah keluar akan sekitar itu. Setiap langkah ditulis turun, dan model membaca kata-kata sendiri kembali sebelum menulis berikutnya, sehingga dapat bekerja melalui masalah cara kamu akan di atas kertas daripada harus melihat seluruh jawaban sekaligus.
 </Feedback>
 </Question>
 
 <Question>
-A model's hidden thinking messages:
+Pesan berpikir tersembunyi sebuah model:
 
-<Choice>Are written after the answer, in order to explain it</Choice>
-<Choice correct>Help produce the answer, but may not be the real reason</Choice>
-<Choice>Are a record of which training examples were looked up</Choice>
-<Choice>Are a proof that the answer it gave you is correct</Choice>
+<Choice>Ditulis setelah jawabannya, untuk menjelaskannya</Choice>
+<Choice correct>Membantu menghasilkan jawaban, tapi mungkin bukan alasan yang sebenarnya</Choice>
+<Choice>Adalah catatan tentang contoh pelatihan yang ditelusuri</Choice>
+<Choice>Adalah bukti bahwa jawaban yang diberikan adalah benar</Choice>
 
 <Feedback>
-The model writes the thinking first and reads it back, so it really is doing the work, and the answer changes because of what is in it. What it does not guarantee is honesty about why. Give a model a hint of the answer you want and it will often take the hint, then write confident thinking that never mentions it. People do the same: the reasons someone gives are not always the reasons that convinced them.
+Model ini menulis pemikirannya terlebih dahulu dan membacanya kembali, jadi ia benar-benar melakukan pekerjaan, dan jawaban berubah karena apa yang ada di dalamnya. apa yang tidak menjamin adalah kejujuran tentang mengapa. berikan contoh petunjuk dari jawaban yang kamu inginkan dan seringkali akan mengambil petunjuk, lalu tulis dengan yakin bahwa tidak pernah menyebutkan hal itu. orang melakukan hal yang sama: alasan seseorang memberi tidak selalu alasan yang meyakinkan mereka.
 </Feedback>
 </Question>
 
 <Question>
-What does most of the work in training a reasoning model?
+Apa yang paling penting dalam melatih model penalaran?
 
-<Choice correct>Many attempts, rewarding the ones that got it right</Choice>
-<Choice>Experts writing out worked solutions for it to copy</Choice>
-<Choice>A second model marking each line of the thinking</Choice>
-<Choice>Searching possible lines of reasoning as you ask it</Choice>
+<Choice correct>Banyak upaya, bermanfaat bagi yang benar</Choice>
+<Choice>Para pakar menulis solusi yang efektif untuk menyalinnya</Choice>
+<Choice>Model kedua menandai setiap baris pemikiran</Choice>
+<Choice>Mencari kemungkinan alur penalaran seperti yang kamu minta</Choice>
 
 <Feedback>
-Worked examples do help, and there are millions of them: the web is full of homework help, textbook solutions and forum answers with the working shown, and curated sets of good reasoning are used in fine-tuning too. What they do not cover is breadth and difficulty, because the problems people write up are the standard ones. The method that scales needs nothing but an answer a computer can mark. The model attempts a problem many times over, whole attempts that reached the right answer are made more likely, and the working itself is never marked at all. Habits like finishing a search survive because attempts containing them get there more often.
+Contoh yang berhasil membantu, dan ada jutaan dari mereka: web penuh dengan bantuan PR, solusi buku teks dan jawaban forum dengan cara kerja, dan set penalaran yang baik digunakan di fine-tuning juga. Apa yang mereka tidak menutupi adalah luas dan sulit, karena masalah yang ditulis orang adalah standar satu-satunya jawaban. Metode bahwa skala tidak membutuhkan apa-apa kecuali jawaban komputer dapat menandai.
 </Feedback>
 </Question>
 
 <Question>
-Reasoning training improved maths and code far more than most other kinds of question. Why?
+Alasan pelatihan meningkatkan matematika dan kode jauh lebih dari kebanyakan jenis pertanyaan lainnya.
 
-<Choice>Maths and code are most of the pre-training text</Choice>
-<Choice>Their answers are shorter, so they are easier to learn</Choice>
-<Choice>The network has a separate part for symbols</Choice>
-<Choice correct>It is easy to tell whether an answer is correct</Choice>
+<Choice>Matematika dan kode sebagian besar teks pre-training</Choice>
+<Choice>Jawaban mereka lebih pendek, sehingga mereka lebih mudah untuk belajar</Choice>
+<Choice>Jaringan memiliki bagian terpisah untuk simbol</Choice>
+<Choice correct>Sangat mudah untuk mengatakan apakah jawaban itu benar</Choice>
 
 <Feedback>
-Run the code, check the arithmetic: it is easy to tell whether an answer is correct, and it costs nothing to find out, which makes the training signal as sharp as it gets. That is not to say nothing else can be judged. Judging is easier than producing almost everywhere, and a person or another model can judge a poem or a business plan more easily than create one. The judging is just noisier and more subjective there, so the same training pulls in the same direction more weakly.
+Jalankan kode, periksa aritmatika: mudah untuk mengetahui apakah jawaban itu benar, dan biaya tidak ada yang perlu dicari, yang membuat sinyal pelatihan setajam yang didapat. bukan berarti tidak ada lagi yang dapat dinilai. dilihat lebih mudah daripada memproduksi hampir di mana-mana, dan model lain dapat menilai sebuah puisi atau rencana bisnis lebih mudah daripada menciptakan satu. juri lebih berisik dan lebih subjektif di sana, sehingga pelatihan yang sama menarik ke arah yang sama lebih lemah.
 </Feedback>
 </Question>
 

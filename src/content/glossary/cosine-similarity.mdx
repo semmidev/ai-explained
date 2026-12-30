@@ -1,20 +1,21 @@
 ---
 term: cosine similarity
-aliases: []
+aliases: [kemiripan kosinus]
+short: "Ukuran kemiripan arah dua vektor yang dihitung dari kosinus sudut di antara keduanya."
 firstAppearance: vectors
 ---
 
-**Cosine similarity** is the dot product of two unit vectors — a single number from −1 to 1 measuring how similar the two vectors are.
+**Kemiripan kosinus** adalah hasil kali titik dari dua unit vektor å sebuah angka tunggal dari ▪1 ke 1 mengukur seberapa mirip kedua vektor tersebut.
 
-Because both vectors are scaled to size 1, the dot product depends only on the direction they point: 1 if they point the same way, 0 if they're at right angles, −1 if they point in opposite directions. Vector sizes can't sneak in to distort the comparison.
+Karena kedua vektor diskalakan ke ukuran 1, hasil kali titik hanya tergantung pada arah yang mereka tunjuk: 1 jika mereka menunjuk dengan cara yang sama, 0 jika mereka berada pada sudut kanan, ○1 jika mereka menunjuk ke arah yang berlawanan. Ukuran vector tidak dapat menyelinap masuk untuk mendistorsi perbandingan.
 
-Some examples:
+Beberapa contoh:
 
-- **A vector compared with itself** — cosine similarity = 1. Same direction exactly.
-- **Two vectors at right angles** — cosine similarity = 0. They share nothing.
-- **A bear vector and a dog vector** — cosine similarity high (≈ 0.8) because they share many properties. A bear and a mouse is much lower.
-- **Two word embeddings** — "cat" and "dog" have high cosine similarity because they appear in similar contexts and the embedding has placed them nearby. "Cat" and "democracy" sit nearly perpendicular.
+- **Sebuah vektor dibandingkan dengan sendirinya**, kemiripan kosinus = 1.
+- **Dua vektor pada sudut kanan** kemiripan kosinus = 0. Mereka tidak berbagi apapun.
+- **Sebuah vektor beruang dan vektor anjing** ( kemiripan kosinus tinggi 0,8) karena mereka berbagi banyak sifat.
+- **Dua kata embedding** — "cat" dan "dog" memiliki tinggi kemiripan kosinus karena mereka muncul dalam konteks yang sama dan embedding Mereka berada di dekatku dan tidak jauh dari situ. "Cat" dan "democracy" Duduk hampir tegak lurus.
 
-Cosine similarity is how AI models compare meaning at scale — search, recommendation, clustering, and retrieval all ultimately ask "how close is this vector to that one?" and answer with cosine similarity.
+Kemiripan kosinus adalah bagaimana model AI membandingkan makna pada skala pencarian, rekomendasi, pengelompokan, dan pengambilan semua akhirnya bertanya "how close is this vector to that one?" dan menjawab dengan kemiripan kosinus.
 
-If you're familiar with trigonometry, it's called *cosine* similarity because it's the cosine of the angle between the two vectors.
+Jika kamu akrab dengan trigonometri, itu disebut kesamaan *cosin* karena cosin dari sudut antara dua vektor.

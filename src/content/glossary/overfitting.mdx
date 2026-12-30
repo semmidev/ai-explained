@@ -1,18 +1,19 @@
 ---
 term: overfitting
 aliases: [overfit, overfits, overfitted]
+short: "Kondisi ketika model terlalu mengikuti kekhasan data pelatihan dan kurang berhasil menangani data baru."
 firstAppearance: next-word-prediction
 ---
 
-**Overfitting** is when a model has learned its training data so precisely that it predicts well on examples it has seen, but poorly on anything new.
+**Overfitting** adalah ketika sebuah model telah mempelajari data pelatihannya dengan sangat tepat sehingga ia memprediksi baik pada contoh yang telah terlihat, tapi buruk pada sesuatu yang baru.
 
-A model that overfits has memorised quirks of the training set instead of learning the underlying patterns. It's the opposite of useful generalisation: training error keeps falling, but real-world performance gets worse.
+Sebuah model yang overfits memiliki ciri khas dari set pelatihan daripada mempelajari pola-pola yang mendasari. ini adalah kebalikan dari umumisasi yang berguna: kesalahan pelatihan terus jatuh, tapi kinerja dunia nyata semakin buruk.
 
-Some examples:
+Beberapa contoh:
 
-- **A student who memorises past exam papers** — aces those exact questions but gets stuck on anything slightly different. Same shape as overfitting.
-- **A bigram model trained on a tiny corpus** — assigns high probability only to the exact word pairs it saw, and is helpless when new sentences contain unseen pairs.
-- **A neural network with too many parameters for too little training data** — fits every training example exactly, including the noise, and generalises poorly.
-- **A frontier model trained too long on a narrow slice of data** — starts reproducing specific training examples verbatim rather than generalising from the patterns in them.
+- **Seorang siswa yang menghafal kertas ujian masa lalu** aces tersebut pertanyaan-pertanyaan yang tepat tetapi terjebak pada sesuatu yang sedikit berbeda. bentuk sama dengan overfitting.
+- **Model bigram dilatih pada korpus kecil** memberikan kemungkinan tinggi hanya untuk pasangan kata yang tepat ia lihat, dan tidak berdaya ketika kalimat baru berisi pasangan yang tak terlihat.
+- **Sebuah jaringan saraf dengan parameter terlalu banyak untuk data pelatihan terlalu sedikit** cocok dengan setiap contoh pelatihan, termasuk kebisingan, dan generalises buruk.
+- **model paling mutakhir dilatih terlalu lama pada seiris sempit data** mulai mereproduksi contoh pelatihan spesifik verbatim daripada mengkomersialisasi dari pola-pola di dalamnya.
 
-The opposite is *underfitting* — a model that hasn't even managed to fit the training data well. The sweet spot is in between: fit the patterns, ignore the noise.
+Sebaliknya adalah *kurang pas* sebuah model yang bahkan belum berhasil sesuai dengan data pelatihan dengan baik. titik manis di antara: sesuai pola, mengabaikan kebisingan.

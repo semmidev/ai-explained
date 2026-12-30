@@ -90,7 +90,7 @@ export interface Approach {
 export const approaches: Approach[] = [
   {
     id: "ideal",
-    label: "Write the ideal answer",
+    label: "Tulis jawaban yang ideal",
     intro:
       "Pay people to write the response you wanted, and train the model to produce it.",
     visual: {
@@ -104,7 +104,7 @@ export const approaches: Approach[] = [
   },
   {
     id: "comparison",
-    label: "Let a rater pick a winner",
+    label: "Biarkan tikus memilih pemenang",
     intro:
       "Show a person two responses to the same question and ask which is better.",
     visual: {
@@ -122,7 +122,7 @@ export const approaches: Approach[] = [
   },
   {
     id: "constitution",
-    label: "Let the model judge",
+    label: "Biarkan hakim model",
     intro:
       "Write the rules down, then have a second copy of the same model check responses against them.",
     visual: {
@@ -142,7 +142,7 @@ export const approaches: Approach[] = [
   },
   {
     id: "usage",
-    label: "Watch what real users do",
+    label: "Perhatikan apa yang pengguna nyata lakukan",
     intro:
       "Chat products see billions of real conversations, and you can often tell how happy the user is with the model by how they reply to it.",
     visual: {
@@ -164,7 +164,7 @@ export const approaches: Approach[] = [
   },
   {
     id: "checker",
-    label: "Check the answer",
+    label: "Periksa jawabannya",
     intro:
       "For maths, code and puzzles, a proposed answer can be checked against the question it came from.",
     visual: {

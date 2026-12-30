@@ -178,8 +178,8 @@ export function RotationPosition() {
 
   return (
     <WidgetContainer
-      title="Rotation and Dot Product"
-      description="Two pointers on a circle, each rotated by their position — the dot product depends only on the gap"
+      title="Rotasi dan Hasil kali titik"
+      description="Dua pointer pada lingkaran, masing-masing diputar oleh posisi mereka ▪ hasil kali titik hanya tergantung pada celah"
       onReset={handleReset}
     >
       <div className="flex flex-col gap-4">
@@ -190,7 +190,7 @@ export function RotationPosition() {
             {/* Sliders */}
             <div className="flex flex-col gap-2">
               <SliderControl
-                label="Token A position"
+                label="Token A posisi"
                 value={posA}
                 min={0}
                 max={maxPosA}
@@ -206,7 +206,7 @@ export function RotationPosition() {
                 formatValue={(v) => SENTENCE[v] ?? String(v)}
               />
               <SliderControl
-                label="Gap"
+                label="Celah"
                 value={gap}
                 min={0}
                 max={currentMaxGap}
@@ -226,7 +226,7 @@ export function RotationPosition() {
                 formatValue={(v) => String(v)}
               />
               <SliderControl
-                label="Speed"
+                label="Kecepatan"
                 value={degPerPos}
                 min={5}
                 max={30}
@@ -242,7 +242,7 @@ export function RotationPosition() {
               <span className="font-mono text-3xl font-bold text-accent">
                 {dotViaComponents.toFixed(4)}
               </span>
-              <span className="text-sm text-muted">(gap = {gap})</span>
+              <span className="text-sm text-muted">(Tersedak = {gap})</span>
             </div>
 
             {/* Circle visualization */}
@@ -488,17 +488,17 @@ export function RotationPosition() {
           <div ref={tableContainerRef} className="rounded-lg border border-border bg-surface shrink-0 max-h-[400px] overflow-y-auto min-w-[240px]">
             <div className="px-3 py-2 border-b border-border sticky top-0 bg-surface z-10">
               <span className="text-[10px] font-bold uppercase tracking-wider text-muted">
-                Dot product for each gap
+                Hasil kali titik untuk setiap celah
               </span>
               <div className="text-[10px] text-muted mt-0.5 normal-case">
-                from <span className="font-bold text-blue-500">{SENTENCE[posA]}</span> at position {posA}
+                dari <span className="font-bold text-blue-500">{SENTENCE[posA]}</span> pada posisi {posA}
               </div>
             </div>
             <table className="w-full text-xs font-mono">
               <thead>
                 <tr className="text-[10px] uppercase text-muted">
-                  <th className="px-3 py-1.5 text-left font-medium">Gap</th>
-                  <th className="px-3 py-1.5 text-left font-medium">Word</th>
+                  <th className="px-3 py-1.5 text-left font-medium">Celah</th>
+                  <th className="px-3 py-1.5 text-left font-medium">Kata</th>
                   <th className="px-3 py-1.5 text-right font-medium">A · B</th>
                 </tr>
               </thead>
@@ -564,10 +564,10 @@ export function RotationPosition() {
           <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] text-xs w-48">
             <div className="py-2 px-3 font-medium border-b border-foreground/10 bg-foreground/[0.02]">
               <span className="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
-                Dot product
+                Hasil kali titik
               </span>
               <br />
-              multiply &amp; add
+              kalikan &amp; tambah
             </div>
             {["x", "y"].map((dim, i) => (
               <div key={dim} className="flex items-center py-1.5 px-3 border-b border-foreground/5 last:border-b-0 font-mono text-[11px]">

@@ -116,8 +116,8 @@ export function DepthComparison() {
   if (loading) {
     return (
       <WidgetContainer
-        title="Depth Comparison"
-        description="Compare transformers with 1, 2, and 4 layers"
+        title="Pembandingan Kedalaman"
+        description="Bandingkan transformer dengan 1, 2, dan 4 lapis"
       >
         <div className="flex items-center justify-center py-12">
           <div className="flex items-center gap-3 text-sm text-muted">
@@ -141,7 +141,7 @@ export function DepthComparison() {
                 strokeLinecap="round"
               />
             </svg>
-            Loading models…
+            Memuat model..
           </div>
         </div>
       </WidgetContainer>
@@ -152,8 +152,8 @@ export function DepthComparison() {
 
   return (
     <WidgetContainer
-      title="Depth Comparison"
-      description="Same prompt, different depths — see how more layers = better understanding"
+      title="Pembandingan Kedalaman"
+      description="prompt yang sama, kedalaman yang berbeda melihat bagaimana lebih banyak lapisan = pemahaman yang lebih baik"
       onReset={handleReset}
     >
       {/* Prompt selector */}
@@ -168,7 +168,7 @@ export function DepthComparison() {
                 : "bg-surface text-muted hover:text-foreground"
             }`}
           >
-            &ldquo;{p}&rdquo;
+            “{p}”
           </button>
         ))}
       </div>
@@ -181,9 +181,7 @@ export function DepthComparison() {
 
       {!anyLoaded ? (
         <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-700 dark:text-amber-400">
-          Models haven&apos;t been trained and uploaded yet. This widget will show
-          side-by-side predictions from 1-layer, 2-layer, and 4-layer
-          transformers once the model weights are available.
+          Model belum dilatih dan diunggah. Widget ini akan menampilkan prediksi berdampingan dari 1-layer, 2-layer, dan 4-layer transformer setelah berat model tersedia.
         </div>
       ) : (
         /* Side-by-side results */
@@ -207,9 +205,9 @@ export function DepthComparison() {
               </div>
 
               {r.error ? (
-                <div className="text-xs text-red-400">Error running model</div>
+                <div className="text-xs text-red-400">Galat saat menjalankan model</div>
               ) : !r.loaded ? (
-                <div className="text-xs text-muted">Not loaded</div>
+                <div className="text-xs text-muted">Tidak dimuat</div>
               ) : (
                 <div className="flex flex-col gap-1">
                   {r.predictions.map((pred, i) => {
@@ -243,9 +241,7 @@ export function DepthComparison() {
       )}
 
       <div className="mt-3 text-[10px] text-muted">
-        Same architecture, same training data — the only difference is the
-        number of layers. More layers = more rounds of &ldquo;gather context,
-        think about it&rdquo; = better predictions.
+        Arsitektur yang sama, data pelatihan yang sama hanya perbedaan adalah jumlah lapisan.
       </div>
     </WidgetContainer>
   );

@@ -1,111 +1,102 @@
-To understand what a word means, we often need to look at other words in the document, including some that came much earlier. The technique AI models use to do that is called *Attention*. In this chapter we'll explain how it works.
+Untuk memahami arti sebuah kata, sering kali kita perlu melihat kata lain dalam dokumen yang sama, termasuk kata yang muncul jauh sebelumnya. Teknik yang dipakai model AI untuk menghubungkan kata-kata itu disebut *attention*.
 
-## Some Tokens Need Other Tokens
+## Token Membutuhkan Konteks dari Token Lain {/* id: some-tokens-need-other-tokens */}
 
-You often can't tell what a token means on its own. Take "bank": is it a place for money, or the side of a river? You have to look at the tokens around it. A token like "it" is even harder: it can stand for almost anything, so you have to look back to find what it points to.
+Arti token sering kali baru jelas ketika kita melihat konteksnya. Dalam bahasa Inggris, "bank" bisa berarti tempat menyimpan uang atau tepi sungai. Untuk tahu arti yang dimaksud, kita harus melihat token di sekitarnya. Kata ganti seperti "it" bisa merujuk pada hampir apa saja, jadi kita perlu melihat ke belakang untuk menemukan acuannya.
 
 <WhyAttentionMattersWidget>
-Each sentence has one highlighted token. Follow the arrow to the token it depends on. Flip through the examples: the token it needs might be what a pronoun stands for, who did an action, where a scene is set, or a name from far back.
+Di setiap kalimat, satu token disorot. Ikuti panah ke token yang membantu menjelaskan maknanya. Berganti-gantilah antara contoh untuk melihat berbagai hubungan, seperti acuan kata ganti, pelaku tindakan, latar suatu adegan, atau nama yang disebut jauh sebelumnya.
 </WhyAttentionMattersWidget>
 
-Different tokens need different things in order for us to understand what they mean. "it" needs the thing it stands for. "opened" needs whoever did the opening. "sky" needs the planet it hangs over. "treaty" needs a name from pages ago.
+Informasi yang dibutuhkan berbeda-beda. Untuk memahami "it", kita perlu tahu apa yang dirujuk. Untuk "opened", kita mungkin perlu tahu siapa yang membuka. Untuk "sky", kita perlu tahu planet mana yang sedang diceritakan. Makna "treaty" bisa bergantung pada nama yang disebut beberapa halaman sebelumnya.
 
+## Mencari Kecocokan {/* id: searching-for-a-match */}
 
-## Searching for a Match
+Bagaimana model tahu token mana yang bisa membantu menjelaskan makna sebuah token?
 
-So how do we know which tokens we need to "pay attention to" in order to understand the meaning of a particular token?
+Mekanisme attention memberi setiap token tiga komponen:
 
-The "Attention" algorithm does this by giving each token three things:
+- **Query** menggambarkan informasi yang sedang dicari token, seperti kata yang kamu ketik di kotak pencarian.
+- **Key** menggambarkan informasi yang ditawarkan token kepada token lain, seperti judul halaman web.
+- **Value** berisi informasi yang benar-benar diberikan token saat dipilih, seperti isi halaman web.
 
-- A token's **query** is what it is looking for, like the words you type into a search box.
-- A token's **key** is what it advertises to the other tokens, like the title of a web page.
-- A token's **value** is the information it provides if you pay attention to it, like the contents of the page.
-
-To understand a token, we take that token's **query** and compare it against every other token's **key** to find the tokens whose **keys** seem most similar to that **query**. 
-
-This might seem a bit confusing, but it makes more sense once you play with the playground below:
+Untuk memahami sebuah token, model membandingkan **query** token itu dengan **key** token lain. Kecocokan tertinggi membantu model menentukan sumber informasi yang paling relevan.
 
 <AnsweringQuestionsWidget>
-Each example shows the highlighted token's query, the key of the token it matches, and the value it pulls in. Tap the other underlined tokens to see that their keys don't fit. Flip through the examples to find strong matches and one loose match.
+Setiap contoh menunjukkan query dari token yang disorot, key dari token yang cocok, dan value yang diambil. Tekan token bergaris bawah lainnya untuk melihat mengapa key mereka kurang sesuai. Bandingkan contoh dengan kecocokan kuat dan contoh dengan kecocokan yang lebih lemah.
 </AnsweringQuestionsWidget>
 
+## Menilai Kecocokan dengan Hasil Kali Titik {/* id: matching-with-the-dot-product */}
 
-## Matching with the Dot Product
+Bagaimana komputer menentukan apakah query cocok dengan key? Sejauh ini kita menuliskan keduanya dalam bahasa Inggris sehari-hari. Namun, membandingkan teks secara langsung sulit. Bagaimana kita tahu bahwa "a place with a sky" cocok dengan "a planet"?
 
-How does a computer decide whether a query matches a key? So far we've written queries and keys in plain English, but comparing English text is tricky. How do we know that "a place with a sky" matches "a planet"?
+Di <Ch slug="vectors" /> dan <Ch slug="embeddings" />, kita sudah melihat bahwa model AI dapat merepresentasikan berbagai hal menggunakan vektor. Kita juga bisa memakai hasil kali titik untuk menilai seberapa mirip dua vektor.
 
-In <Ch slug="vectors" /> and <Ch slug="embeddings" /> we showed that AI models can represent almost anything using vectors. We also showed that we can use the dot product to compare two vectors to see how similar their meanings are. 
-
-Indeed this is how Attention compares a query to a key. The query and key are both vectors, and their dot product gives a single **match score** we can read as a similarity from 0 (nothing in common) to 1 (a perfect match).
+Begitulah attention membandingkan query dengan key. Keduanya merupakan vektor, dan hasil kali titiknya menghasilkan satu **skor kecocokan**. Pada contoh ini, skor 0 menandakan tidak ada kecocokan dan 1 menandakan kecocokan sempurna.
 
 <MatchingQuestionsWidget>
-The same examples, with each key now scored against the query, from 0 to 1. The score is the dot product of the query and the key. The "bank" example is a loose match (0.6) and still wins.
+Lihat kembali contoh tadi. Setiap key sekarang mendapat skor dari 0 hingga 1 berdasarkan hasil kali titiknya dengan query. Pada contoh "bank", skor 0,6 menunjukkan kecocokan yang kurang kuat, tetapi masih lebih tinggi daripada pilihan lainnya.
 </MatchingQuestionsWidget>
 
-From here on we'll write each query and key in plain English and the match as a single score. Underneath they're still vectors and dot products.
+Selanjutnya, kita akan terus menulis query dan key dalam bahasa Inggris biasa dan menampilkan kecocokannya sebagai satu angka. Di balik tampilan itu, perhitungannya tetap memakai vektor dan hasil kali titik.
 
-## Dividing Your Attention
+## Membagi Bobot Attention {/* id: dividing-your-attention */}
 
-Usually more than one token matches, at least a little. So instead of crowning a single winner, attention blends everything it looked at, giving each token a say in proportion to how well it matched. To do this, we turn the match scores into percentages that add up to 100%.
+Biasanya, lebih dari satu token memiliki informasi yang relevan. Attention bisa menggabungkan informasi dari beberapa token sekaligus, dengan bobot yang lebih besar untuk token yang lebih cocok. Caranya adalah dengan mengubah skor kecocokan menjadi persentase yang jumlahnya 100%.
 
-Most AI models do this with a function called **softmax**. Softmax always makes the percentages add up to 100%, and gives a bigger share to bigger scores.
+Kebanyakan model melakukan ini dengan fungsi **softmax**. Softmax memberi persentase yang lebih besar kepada skor yang lebih tinggi, lalu menormalkan semuanya hingga totalnya 100%.
 
 <SoftmaxExplorerWidget>
-Try "Score of 1": A scores 1 and the rest score 0, yet A only gets about 47% and each zero still keeps around 18%. Now try "Score of 9": same shape, but A takes almost everything. Small scores stay flat; big scores make the winner dominate.
+Coba pengaturan dengan skor A sebesar 1. Token lainnya mendapat skor 0, tetapi A hanya memperoleh sekitar 47% bobot dan setiap token lain masih mendapat sekitar 18%. Naikkan skor A menjadi 9 dan hampir seluruh bobot jatuh pada A. Makin besar selisih skornya, makin besar pula bagian yang diterima token teratas.
 </SoftmaxExplorerWidget>
 
-The scores we gave in the previous section range from 0 to 1, but that range doesn't work well with softmax. For softmax to treat one match as clearly better than the rest, the scores need to be much bigger, like 9 instead of 1. So from here on we'll use larger match scores. A real model gets them by giving its key and query vectors larger magnitudes, which stretches out their dot products.
+Rentang skor 0 sampai 1 pada contoh sebelumnya belum menghasilkan pembagian bobot yang tajam. Agar softmax memberi bobot yang jauh lebih besar pada satu kecocokan, kita bisa memperlebar selisih skornya. Dalam model nyata, besaran vektor query dan key yang lebih tinggi bisa memperbesar rentang hasil kali titik.
 
+## Bagaimana Jika Tak Ada yang Cocok? {/* id: what-if-nothing-matches */}
 
-## What if nothing matches?
-
-We need one more trick to make softmax work nicely. Softmax requires its percentages to add up to 100%, but what do we do if nothing matches and we don't want to pay attention to any previous tokens? The fix is a **sink**: an extra token with a small fixed score. When the real tokens all score low, the sink out-competes them and quietly absorbs the attention. When something genuinely matches, it easily beats the sink.
+Softmax tetap membagikan 100% bobot meskipun tidak ada token sebelumnya yang relevan. Salah satu cara mengatasinya adalah memakai *attention sink*, yaitu token tambahan yang diberi skor kecil dan tetap dalam contoh ini. Kalau semua token lain mendapat skor rendah, sink menerima sebagian besar bobot. Kalau ada token dengan kecocokan yang baik, skornya mudah melampaui sink.
 
 <AttentionSinkWidget>
-Drag the sliders, or hit a preset. "Nothing matches": every real token scores low, so the sink (fixed at 3) wins most of the attention. "Something matches": token A scores 8, far above the sink, so it wins and the sink barely registers.
+Geser pengatur atau pilih salah satu pengaturan awal. Jika semua token mendapat skor rendah, sink dengan skor tetap 3 menerima sebagian besar bobot. Jika token A mendapat skor 8, hampir seluruh bobot beralih ke A.
 </AttentionSinkWidget>
 
-Real models don't always add a dedicated sink token. Often they just learn to dump spare attention on a comma, the first token, or the token itself.
+Model sungguhan sering kali tidak memakai token khusus untuk fungsi ini. Model bisa belajar mengarahkan bobot yang tersisa ke tanda koma, token pertama, atau token itu sendiri.
 
-## What Did You Find?
+## Informasi Apa yang Diperoleh? {/* id: what-did-you-find */}
 
-The reason we pay attention to another token is to extract information from it. That information is the token's **value**, which is yet another vector.
+Attention mengambil informasi dari token lain. Informasi yang diambil tersimpan dalam **value** token tersebut, yang juga berbentuk vektor.
 
-Attention combines the values of all the tokens, weighting each by its softmax percentage.
+Attention menjumlahkan vektor value dari token-token yang dilihatnya, dengan bobot sesuai persentase dari softmax.
 
-It's kind of crazy that this works. Why should you be able to blend these value vectors together and get something that makes any sense? It works because of something we saw in <Ch slug="embeddings" />: the vectors AI models use are built so that if you average two of them, the result combines their meanings. 
-
+Mengapa penjumlahan vektor bisa menghasilkan sesuatu yang bermakna? Di <Ch slug="embeddings" />, kita melihat bahwa representasi vektor yang dipelajari model memungkinkan dua makna dicampur, misalnya dengan mengambil rata-rata kedua vektornya.
 
 <AttentionValuesWidget>
-Try "A clear value": "it" pays almost all its attention to "glass", so it gathers "the glass". Try "An even split": "it" could be the cat or the dog, so it gathers "either the cat or the dog". Try "A leaning blend": "pounced" is looking for the animal that pounced, and since cats are known for pouncing it fits the cat better than the dog, so it gathers "probably the cat, maybe the dog".
+Pada contoh pertama, "it" memberi hampir seluruh bobot pada "glass", sehingga informasi yang diambil merujuk ke "the glass". Pada contoh kedua, "it" bisa merujuk pada kucing atau anjing, sehingga kedua kemungkinan punya bobot yang seimbang. Pada contoh ketiga, "pounced" mencari hewan yang menerkam. Kucing lebih cocok dengan konteks itu, sehingga mendapat bobot lebih tinggi daripada anjing.
 </AttentionValuesWidget>
 
-## Where the Vectors Come From
+## Dari Mana Vektornya Berasal? {/* id: where-the-vectors-come-from */}
 
-Where do a token's query, key, and value actually come from? You don't need to write them by hand. The model uses a neural network to compute them from the token's embedding, and we use optimization to train the neural network to produce the queries, keys, and values that do the best job at predicting the next token in the training data.
+Model menghitung query, key, dan value dari embedding token dengan jaringan saraf. Lewat optimasi, jaringan itu belajar menghasilkan query, key, dan value yang membantu model memprediksi token berikutnya dalam data pelatihan.
 
-## Multi-Headed Attention
+## Multi-Head Attention {/* id: multi-headed-attention */}
 
-In the examples we've given so far, each token only has a single query. But in practice, there are often lots of different kinds of information we might want in order to understand the meaning of a token. Where is this happening? Who did this action? Which of several meanings of this word might be relevant?
+Dalam contoh sejauh ini, setiap token hanya punya satu query. Padahal, kita sering memerlukan berbagai jenis informasi sekaligus untuk memahami sebuah token. Di mana peristiwa ini terjadi? Siapa pelakunya? Arti kata mana yang sesuai dengan konteks?
 
-So in practice we usually do **multi-headed attention**. We have multiple **attention heads**, each of which computes a different query, key, and value for each token. We also usually have multiple layers of attention, where each layer adds more information on top of what was gathered by the previous layers.
+Karena itu, model biasanya memakai **multi-head attention**. Ada beberapa **attention head** yang masing-masing menghitung query, key, dan value yang berbeda untuk setiap token. Model juga biasanya memiliki beberapa lapisan attention. Informasi yang dikumpulkan satu lapisan menjadi dasar bagi lapisan berikutnya.
 
-You'll see this in more depth when we discuss Transformers in <Ch slug="transformers" />.
+Kita akan melihatnya lebih jauh saat membahas transformer di <Ch slug="transformers" />.
 
+## Merangkum Cara Kerja Attention {/* id: what-weve-built */}
 
-## What We've Built
+1. **Query, key, dan value.** Query menentukan apa yang dicari, key memberi petunjuk tentang informasi yang tersedia, dan value membawa informasi itu.
+2. **Skor kecocokan.** Hasil kali titik query dan key menunjukkan seberapa cocok dua token.
+3. **Softmax.** Skor diubah menjadi bobot yang totalnya 100%.
+4. **Attention sink.** Bobot bisa diarahkan ke sini saat tidak ada kecocokan yang berarti.
+5. **Gabungan value.** Model menjumlahkan vektor value dengan bobot yang sudah dihitung.
+6. **Beberapa attention head.** Tiap head dapat mencari jenis informasi yang berbeda.
 
-Attention is:
-
-1. **Query, key, value.** Each token looks for something (query), advertises what it has (key), and offers an answer (value), like a search.
-2. **Match scores.** The dot product of a query and a key scores how well two tokens fit.
-3. **Softmax.** Turn those scores into percentages that add up to 100%.
-4. **The sink.** A safe place for attention to go when nothing in the sentence fits.
-5. **Blended values.** Combine the chosen values using those percentages.
-6. **Many heads.** Several heads run side by side, each looking for something different.
-
-One thing is still missing: attention has no idea *where* the tokens are, only *what* they are. "The dog chased the cat" and "the cat chased the dog" give exactly the same scores. The next chapter fixes that with a trick involving rotation.
+Masih ada satu hal yang belum diketahui attention, yaitu *posisi* token. Tanpa cara mengetahui urutan token, "The dog chased the cat" dan "the cat chased the dog" menghasilkan skor kecocokan yang sama. Di bab berikutnya, kita akan melihat bagaimana rotasi membantu mengatasi masalah ini.
 
 <TryItInPyTorch notebook="attention">
-Compute dot-product attention from scratch, build query/key/value projections, visualize attention heatmaps on real sentences, implement multi-head attention, and see how scrambled token order doesn't change attention scores, a problem we'll solve in the next chapter.
+Hitung dot-product attention dari awal, buat proyeksi query, key, dan value, tampilkan peta bobot attention pada kalimat, lalu terapkan multi-head attention. Coba juga mengacak urutan token untuk melihat mengapa skornya tidak berubah. Bab berikutnya membahas cara mengatasi masalah tersebut.
 </TryItInPyTorch>

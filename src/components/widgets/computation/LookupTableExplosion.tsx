@@ -29,7 +29,7 @@ interface InputConfig {
 
 const INPUT_CONFIGS: Record<InputType, InputConfig> = {
   image: {
-    label: "Image",
+    label: "Gambar",
     sizeLabel: "Image size",
     depthLabel: "Color depth",
     sizes: [
@@ -37,15 +37,15 @@ const INPUT_CONFIGS: Record<InputType, InputConfig> = {
       { label: "3\u00d73", count: 9 },
       { label: "4\u00d74", count: 16 },
       { label: "8\u00d78", count: 64 },
-      { label: "28\u00d728 (MNIST)", count: 784 },
+      { label: "28\\u00d728 (MNIST)", count: 784 },
       { label: "256\u00d7256", count: 65536 },
       { label: "512\u00d7512", count: 262144 },
-      { label: "1080p photo", count: 2073600 },
+      { label: "1080p foto", count: 2073600 },
     ],
     depths: [
-      { label: "Black & white", values: 2 },
-      { label: "Grayscale (256 shades)", values: 256 },
-      { label: "Full color (RGB)", values: 16777216 },
+      { label: "Hitam & putih", values: 2 },
+      { label: "Skala abu-abu (256 nuansa)", values: 256 },
+      { label: "Warna penuh (RGB)", values: 16777216 },
     ],
     defaultSize: 0,
     defaultDepth: 0,
@@ -53,22 +53,22 @@ const INPUT_CONFIGS: Record<InputType, InputConfig> = {
       `${size.count.toLocaleString()} pixels, each with ${depth.values.toLocaleString()} possible values`,
   },
   text: {
-    label: "Text",
+    label: "Teks",
     sizeLabel: "Text length",
     depthLabel: "Character set",
     sizes: [
-      { label: "1 character", count: 1 },
-      { label: "5 characters", count: 5 },
-      { label: "10 characters", count: 10 },
-      { label: "A tweet (280 chars)", count: 280 },
-      { label: "A paragraph (500 chars)", count: 500 },
-      { label: "A page (2,000 chars)", count: 2000 },
+      { label: "1 karakter", count: 1 },
+      { label: "5 karakter", count: 5 },
+      { label: "10 karakter", count: 10 },
+      { label: "Sebuah tweet (280 karakter)", count: 280 },
+      { label: "Sebuah paragraf (500 karakter)", count: 500 },
+      { label: "Sebuah halaman (2.000 karakter)", count: 2000 },
     ],
     depths: [
-      { label: "Digits only (0\u20139)", values: 10 },
-      { label: "Lowercase letters (a\u2013z)", values: 26 },
-      { label: "Keyboard characters", values: 95 },
-      { label: "Unicode (all languages)", values: 65536 },
+      { label: "Hanya digit (0\\u20139)", values: 10 },
+      { label: "Huruf kecil (a\\u2013z)", values: 26 },
+      { label: "Karakter papan tik", values: 95 },
+      { label: "Unicode (semua bahasa)", values: 65536 },
     ],
     defaultSize: 0,
     defaultDepth: 0,
@@ -76,19 +76,19 @@ const INPUT_CONFIGS: Record<InputType, InputConfig> = {
       `${size.count.toLocaleString()} characters, each with ${depth.values.toLocaleString()} possibilities`,
   },
   sound: {
-    label: "Sound",
+    label: "Suara",
     sizeLabel: "Duration",
     depthLabel: "Quality",
     sizes: [
-      { label: "0.1 seconds", count: 4410 },
-      { label: "1 second", count: 44100 },
-      { label: "5 seconds", count: 220500 },
-      { label: "30 seconds", count: 1323000 },
-      { label: "3 minutes (a song)", count: 7938000 },
+      { label: "0,1 detik", count: 4410 },
+      { label: "1 detik", count: 44100 },
+      { label: "5 detik", count: 220500 },
+      { label: "30 detik", count: 1323000 },
+      { label: "3 menit (sebuah lagu)", count: 7938000 },
     ],
     depths: [
-      { label: "Low (256 levels)", values: 256 },
-      { label: "CD quality (65,536 levels)", values: 65536 },
+      { label: "Rendah (256 tingkat)", values: 256 },
+      { label: "Kualitas CD (65,536 tingkat)", values: 65536 },
     ],
     defaultSize: 0,
     defaultDepth: 0,
@@ -98,12 +98,12 @@ const INPUT_CONFIGS: Record<InputType, InputConfig> = {
 };
 
 const COMPARISONS = [
-  { label: "Grains of sand on Earth", exponent: 19 },
-  { label: "Stars in observable universe", exponent: 24 },
-  { label: "Atoms in a human body", exponent: 28 },
-  { label: "Atoms in Earth", exponent: 50 },
-  { label: "Atoms in observable universe", exponent: 80 },
-  { label: "Possible chess games", exponent: 120 },
+  { label: "Biji - bijian pasir di Bumi", exponent: 19 },
+  { label: "Bintang di alam semesta diamati", exponent: 24 },
+  { label: "Atom dalam tubuh manusia", exponent: 28 },
+  { label: "Atom di Bumi", exponent: 50 },
+  { label: "Atom di alam semesta diamati", exponent: 80 },
+  { label: "Kemungkinan permainan catur", exponent: 120 },
 ];
 
 function formatBigNumber(count: number, values: number): { mantissa: string; exponent: number } {
@@ -114,9 +114,9 @@ function formatBigNumber(count: number, values: number): { mantissa: string; exp
 }
 
 const INPUT_TYPE_TABS: { id: InputType; label: string }[] = [
-  { id: "image", label: "Image" },
-  { id: "text", label: "Text" },
-  { id: "sound", label: "Sound" },
+  { id: "image", label: "Gambar" },
+  { id: "text", label: "Teks" },
+  { id: "sound", label: "Suara" },
 ];
 
 export function LookupTableExplosion() {
@@ -147,8 +147,8 @@ export function LookupTableExplosion() {
 
   return (
     <WidgetContainer
-      title="Lookup Table Explosion"
-      description="How many entries would a lookup table need?"
+      title="Seberapa Besar Tabel Pencarian?"
+      description="Berapa banyak catatan yang dibutuhkan tabel pencarian?"
       onReset={resetState}
     >
       {/* Type selector */}
@@ -206,7 +206,7 @@ export function LookupTableExplosion() {
       {/* Big number */}
       <div className="text-center">
         <p className="mb-1 text-xs text-muted">
-          {depth.values.toLocaleString()}<sup className="max-sm:text-[10px]">{size.count.toLocaleString()}</sup> possible inputs =
+          {depth.values.toLocaleString()}<sup className="max-sm:text-[10px]">{size.count.toLocaleString()}</sup> kemungkinan masukan =
         </p>
         <p
           className="font-mono text-3xl font-bold transition-colors duration-300"
@@ -218,11 +218,11 @@ export function LookupTableExplosion() {
             <>{Math.pow(depth.values, size.count).toLocaleString()}</>
           ) : (
             <>
-              {mantissa} &times; 10<sup>{exponent.toLocaleString()}</sup>
+              {mantissa} × 10<sup>{exponent.toLocaleString()}</sup>
             </>
           )}
         </p>
-        <p className="mt-1 text-xs text-muted">table entries needed</p>
+        <p className="mt-1 text-xs text-muted">masukan tabel dibutuhkan</p>
       </div>
 
       {/* Comparisons */}
@@ -250,7 +250,7 @@ export function LookupTableExplosion() {
 
       {exponent > 80 && (
         <p className="mt-3 text-center text-xs font-medium text-error">
-          More entries than atoms in the observable universe!
+          Lebih banyak masukan daripada atom di alam semesta yang dapat diamati!
         </p>
       )}
     </WidgetContainer>

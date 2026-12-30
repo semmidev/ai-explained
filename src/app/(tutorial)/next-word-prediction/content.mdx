@@ -1,101 +1,95 @@
-How do you teach an AI the sum of all human knowledge? It turns out that one of the most effective ways is to train it to be really good at predicting the next word of an arbitrary piece of human-written text. This chapter explains why.
+Bagaimana model AI belajar dari begitu banyak tulisan manusia? Salah satu cara yang efektif adalah melatihnya untuk memperkirakan kata berikutnya dalam berbagai potongan teks. Bab ini menjelaskan mengapa latihan sesederhana itu bisa mengajari model banyak hal.
 
-## The Game
+## Permainan Menebak Kata {/* id: the-game */}
 
-Start with a game. I'll show you the beginning of a sentence, and you try to guess the next word. Ready?
+Kita mulai dengan permainan. Kamu akan melihat bagian awal sebuah kalimat. Coba tebak kata berikutnya.
 
 <NextWordGameWidget>
-Play through all the sentences. Some are easy, some are tricky. Pay attention to *what you needed to know* to guess correctly. Grammar? Facts about the world? Common sense? Emotions?
+Mainkan semua contoh. Ada yang mudah dan ada yang sulit. Perhatikan apa yang perlu kamu ketahui untuk menebak, misalnya tata bahasa, fakta, nalar sehari-hari, atau emosi manusia.
 </NextWordGameWidget>
 
-Look at what just happened. To predict the next word of "The capital of France is ___," you needed to *know* that the capital of France is Paris. To predict what someone did after opening a letter, you needed to understand *human emotions*. To predict "two plus two equals ___," you needed *arithmetic*.
+Untuk melanjutkan "The capital of France is ___", kamu perlu tahu bahwa ibu kota Prancis adalah Paris. Untuk menebak apa yang dilakukan seseorang setelah membuka surat, kamu mungkin perlu memahami *reaksi manusia*. Untuk melanjutkan "two plus two equals ___", kamu perlu tahu cara berhitung.
 
 <KeyInsight>
-Predicting the next word requires grammar, facts, common sense, even emotional understanding. The better you predict, the more you must understand. **Prediction REQUIRES understanding.**
+Prediksi yang tepat sering membutuhkan banyak jenis informasi. Saat model belajar memprediksi teks, ia mendapat alasan untuk mempelajari tata bahasa, pola percakapan, dan fakta yang tersirat dalam data.
 </KeyInsight>
 
-This is what we're going to teach a computer to do. And it turns out this single task, predict the next word, is the key to building AI systems that can write, reason, and hold conversations.
+Tugas sederhana inilah yang menjadi salah satu dasar pelatihan model yang kemudian bisa menulis, bercakap-cakap, dan bernalar.
 
-## The Simplest Approach: Count What Comes Next
+## Pendekatan Sederhana: Menghitung Kemunculan Kata {/* id: the-simplest-approach-count-what-comes-next */}
 
-How would *you* build a next-word predictor? The most obvious strategy: read a huge pile of English text, and for every word, count what word usually follows it.
+Satu cara membangun prediktor adalah membaca banyak teks. Untuk setiap kata, hitung kata mana yang paling sering muncul setelahnya.
 
-The word "of" is most often followed by "the." The word "he" is often followed by "was." The word "she" by "was." You get the idea.
+Dalam korpus tertentu, "of" paling sering diikuti "the". Kata "he" sering diikuti "was", begitu pula "she".
 
-This is called a **bigram model**. It predicts the next word based on just the *one* previous word. It's a giant lookup table: for each word, store a list of what typically follows it, ranked by frequency.
+Ini disebut **model bigram**. Model hanya menggunakan *satu* kata sebelumnya. Tabel pencarian menyimpan daftar kata yang biasa muncul setelah setiap kata, diurutkan menurut frekuensinya.
 
 <BigramExplorerWidget>
-**Explore mode**: Pick a starting word like "he" or "she," then tap the predictions to build a sentence one word at a time. You're doing exactly what the bigram model does, picking the next word based only on the current one. "of" → "the" is a very strong prediction (33%!), while other words have more spread-out options. After a few clicks, read your sentence back. Each pair of words sounds fine, but the whole thing is nonsense!
+**Mode eksplorasi.** Mulai dari "he" atau "she", lalu tekan salah satu tebakan untuk memperpanjang kalimat. Model bigram memilih kata lanjutan hanya dari kata saat ini. Setelah "of", probabilitas "the" sekitar 33% dalam contoh ini. Setelah beberapa langkah, baca hasilnya. Setiap pasangan bisa terdengar wajar, meski kalimat utuhnya tidak masuk akal.
 
-**Generate mode**: Pick a starting word and hit Generate to watch the model build sentences automatically. Try the temperature slider: low temperature always picks the top prediction (safe but repetitive), high temperature picks more randomly (wilder). Watch 30 words appear. Same result as doing it by hand, just faster.
+**Mode generasi.** Pilih kata awal, lalu jalankan model untuk menghasilkan 30 kata. Pengaturan temperature yang rendah membuat model lebih sering mengambil pilihan teratas. Temperature tinggi memberi peluang lebih besar kepada pilihan lain.
 </BigramExplorerWidget>
 
-Each individual prediction is reasonable. "of the," "he was," "it is" all sound right. But string them together and you get a random walk through common word pairs. The model has no memory beyond one word. "The cat sat on" means nothing to it. All it sees is "on."
+Pasangan seperti "of the", "he was", dan "it is" terdengar wajar. Setelah disambung berkali-kali, model hanya mengikuti rangkaian pasangan yang umum. Di akhir "The cat sat on", misalnya, yang dipakai untuk menebak kata berikutnya hanya "on".
 
-How does the model choose between its options? It uses the frequencies as *probabilities*. If "the" follows "of" 33% of the time, the model has a 33% chance of picking it. This randomness is controlled by **temperature**: at low temperature, the model almost always picks the single most likely word. At high temperature, it picks more evenly from all options. We'll see temperature again when we get to real language models.
+Frekuensi bisa digunakan sebagai *probabilitas*. Jika "the" menyusul "of" sebanyak 33% dari seluruh kemunculan, model bisa memakai peluang dasar 33% untuk memilihnya. **Temperature** mengatur seberapa tajam distribusi itu. Pada temperature rendah, pilihan yang paling mungkin makin dominan. Pada temperature tinggi, peluangnya lebih merata.
 
-## The N-gram Wall
+## Batas Pendekatan N-gram {/* id: the-n-gram-wall */}
 
-You can probably see where this is going. What about *trigrams* (3 words of context)? 4-grams? 10-grams? More context should help, right?
-
-It does, but we hit a wall. The same wall we saw back in <Ch slug="computation" /> with the lookup table explosion.
+Bagaimana jika model memakai *trigram*, 4-gram, atau 10-gram? Konteks yang lebih panjang bisa memperbaiki prediksi. Namun, jumlah kombinasi tumbuh cepat, seperti tabel pencarian di <Ch slug="computation" />.
 
 <NgramExplosionWidget>
-Start with bigrams (context size 2) and a small vocabulary. Increase the context size and watch the combinations explode. By the time you reach 5-grams with a realistic vocabulary, you need more entries than there are words on the entire internet. At 10-grams, you've blown past the atoms in the universe.
+Mulai dari bigram dan kosakata kecil. Tambah panjang urutannya dan perhatikan jumlah kombinasinya. Dengan kosakata yang realistis, jumlah kombinasi 5-gram sudah melampaui jumlah kata di internet. Pada 10-gram, jumlah kemungkinan dapat melampaui jumlah atom di alam semesta.
 </NgramExplosionWidget>
 
-The problem: a 10-gram model needs to have seen every possible sequence of 10 words to make good predictions. But with a vocabulary of 50,000 words, there are 50,000^10 possible 10-word sequences. That's a number with 47 digits. There aren't enough books, websites, or documents in the world to cover even a tiny fraction of those combinations.
+Kosakata 50.000 kata memungkinkan 50.000^10 urutan dengan panjang 10 kata. Angka itu memiliki 47 digit. Data yang tersedia hanya memuat sebagian kecil dari semua kombinasi tersebut.
 
-Most 10-word sequences the model encounters will be ones it has *never seen before*. It can't predict what comes after "The curious elephant carefully examined the ancient" if it's never seen that exact sequence in its training data.
+Banyak urutan yang dijumpai model akan berupa urutan baru. Model penghitung sederhana akan kesulitan melanjutkan "The curious elephant carefully examined the ancient" jika urutan yang diperlukannya belum pernah muncul dalam data.
 
-We need a model that can **generalize**, that can make reasonable predictions for word combinations it's never encountered. Sound familiar? This is exactly the problem we solved with neural networks and embeddings.
+Kita memerlukan model yang bisa **menggeneralisasi**, yaitu menerapkan pola pada susunan kata yang belum pernah dilihat. Jaringan saraf dan embedding membantu melakukan hal itu.
 
-## Neural Networks to the Rescue
+## Prediksi dengan Jaringan Saraf {/* id: neural-networks-to-the-rescue */}
 
-The idea: instead of a lookup table, use a neural network. Feed it the *embeddings* of the previous few words, pass them through a neural network, and have it output a prediction for the next word.
+Masukkan *embedding* beberapa kata sebelumnya ke jaringan saraf. Jaringan mengolah vektor itu dan menghasilkan prediksi untuk kata berikutnya.
 
-Why would this work? Because embeddings capture *meaning*. "Cat" and "dog" have similar embeddings because they appear in similar contexts. So a neural network that learns "the cat ___" → "was" will automatically generalize to "the dog ___" → "was", because the inputs look almost the same!
+Embedding "cat" dan "dog" bisa mirip karena keduanya muncul dalam konteks yang serupa. Saat jaringan belajar bahwa "the cat ___" mungkin dilanjutkan dengan "was", kemiripan embedding membantunya memberi prediksi serupa untuk "the dog ___".
 
-The network doesn't need to have seen every possible word. It just needs to learn patterns over the *continuous space* of embeddings. Below is a real neural network we trained on 50,000 children's stories. It looks at the last 3 tokens and predicts what comes next.
+Jaringan tidak harus pernah melihat setiap kata. Cukup baginya untuk mempelajari pola dalam *ruang kontinu* embedding. Contoh di bawah menggunakan jaringan saraf yang dilatih dengan 50.000 cerita anak. Model melihat 3 token terakhir, lalu memprediksi token berikutnya.
 
 <SimpleNNPredictorWidget>
-**Explore tab**: Type text and see live predictions. Tap any prediction to extend the sentence; try building a story! "once upon a" confidently predicts "time." Try different story beginnings like "the little" or "she was very." Compare similar words: type "the cat" vs "the dog" and they get similar predictions, because the model generalizes through embeddings.
+**Tab eksplorasi.** Ketik teks dan lihat prediksi yang diperbarui langsung. Pilih salah satu prediksi untuk memperpanjang kalimat. Coba "once upon a" dan lihat apakah model memilih "time". Bandingkan juga "the cat" dengan "the dog".
 
-**Generate tab**: Enter a prompt and hit Generate to watch the model write word by word. Try the temperature slider: low temperature always picks the safest prediction (repetitive but grammatical), high temperature picks more randomly (creative but chaotic). Try generating from the same prompt twice at high temperature. You'll get different stories each time!
+**Tab generasi.** Masukkan prompt dan jalankan model untuk menghasilkan teks. Coba temperature rendah dan tinggi. Pada temperature tinggi, dua percobaan dengan prompt yang sama bisa menghasilkan cerita berbeda.
 </SimpleNNPredictorWidget>
 
 <KeyInsight>
-Neural networks + embeddings solve the lookup table problem. Instead of memorizing every possible word sequence, the network learns patterns over *meanings*. Similar words produce similar predictions automatically, because they have similar embeddings.
+Jaringan saraf dan embedding membantu model menerapkan pola ke kata-kata yang belum pernah muncul bersama. Kata yang punya representasi serupa cenderung menghasilkan prediksi yang serupa.
 </KeyInsight>
 
-## More Context, Same Problem
+## Lebih Banyak Konteks, Masalah yang Sama {/* id: more-context-same-problem */}
 
-Our neural network uses 3 tokens of context, a big improvement over bigrams. We could try 5, 10, or even 20 tokens. More context = better predictions.
+Contoh tadi melihat tiga token sebelumnya. Kita bisa memperluasnya menjadi lima, sepuluh, atau dua puluh token, tetapi pendekatan itu punya dua batas.
 
-But this approach has serious limitations:
+**Jendela tetap.** Kita harus menetapkan jumlah token yang dilihat. Dalam novel, penjelasan bahwa John adalah seorang dokter bedah bisa muncul ribuan kata sebelum kalimat "John picked up the scalpel." Model dengan jendela pendek akan kehilangan detail yang membuat kalimat itu bermakna.
 
-**Fixed window size.** We have to decide in advance how many previous words to look at, but the meaning of a sentence often depends on text from far earlier. A novel might spend a chapter establishing that **John** is a disgraced surgeon trying to redeem himself. Thousands of words later, the text simply says "John picked up the scalpel." To predict what comes next, the model needs everything it learned about John, far beyond any fixed window. Or a thriller might spend pages laying out **the plan**, a careful heist with five precise steps. Later, "they began the plan" carries all that meaning, but only if the model can still see where the plan was described.
+**Jumlah parameter bertambah cepat.** Jendela konteks yang lebih panjang menambah jumlah dimensi masukan dan parameter, sehingga pelatihan makin sulit. Jendela berisi 10 kata dengan embedding 300 dimensi sudah menghasilkan 3.000 fitur masukan. Jumlah itu masih bisa ditangani, tetapi konteks yang kita perlukan bisa mencapai ribuan kata.
 
-**Size explosion.** Longer windows mean more input dimensions, which means more parameters, which means harder training. A window of 10 words with 300-dimensional embeddings gives 3,000 input features. That's manageable, but we'd really like to look at thousands of words for context.
+Kita perlu model yang dapat *memilih* kata sebelumnya yang relevan dengan prediksi yang sedang dibuat.
 
-We need something different. Not a fixed window. Not a lookup table. Something that can *dynamically choose* which earlier words matter, based on what it's trying to predict.
+## “Apa Model Hanya Memprediksi Kata Berikutnya?” {/* id: it-just-predicts-the-next-word */}
 
-## "It Just Predicts the Next Word"
+Model bahasa besar sering dijelaskan sebagai prediktor kata berikutnya. Sekilas tugasnya sederhana. Namun, untuk melanjutkan teks dengan baik, model perlu mempelajari tata bahasa, pola hubungan antarfakta, dan konteks tentang bagaimana orang bertindak.
 
-You'll sometimes hear people dismiss large language models by saying they "just predict the next word", as if that means they can't really be intelligent. By now, you should be suspicious of this argument. As we've seen, predicting the next word well requires grammar, facts, common sense, and even emotional understanding. It's a task that *demands* broad knowledge of the world.
+Prediksi adalah salah satu cara melatih kemampuan itu. Tahap pelatihan lain mengarahkan model agar dapat memakai kemampuan tersebut untuk menjawab pertanyaan, mengikuti instruksi, atau melakukan tugas. Ibarat pemain sepak bola, latihan mengontrol bola membangun keterampilan yang kemudian bisa digunakan dalam pertandingan.
 
-But there's a deeper problem with the dismissal: modern LLMs don't *just predict the next word*. Next word prediction is a powerful way that AI models learn to extract knowledge from the vast amount of text that humans have written. However once they have that knowledge, we use many other techniques (covered in future chapters) to teach them how to apply that knowledge productively. 
+Ahli saraf Karl Friston mengusulkan, lewat *free energy principle*, bahwa otak juga membangun model tentang dunia dan memperbaruinya ketika pengalaman tidak sesuai dengan prediksi. Gagasan itu menempatkan prediksi sebagai salah satu cara untuk memikirkan bagaimana kecerdasan belajar dari pengalaman.
 
-Next word prediction is an important part of *how an AI model learns*, but it's not what it *does*. It's like how a soccer player learns ball control by doing simple drills, and then applies that in a real game.
+## Selanjutnya {/* id: whats-next */}
 
-There's also a deeper irony in dismissing prediction as unintelligent. The neuroscientist Karl Friston's *free energy principle* proposes that the brain itself is a prediction machine. It builds an internal model of the world and constantly predicts what it will experience next, updating that model when predictions fail. If Friston is right, then learning by prediction isn't a cheap shortcut to intelligence. It may be *how all intelligence works*.
+Bagaimana jika model bisa melihat kata-kata sebelumnya dan memilih sendiri mana yang relevan? Untuk beberapa prediksi, petunjuknya ada satu kata sebelumnya. Untuk prediksi lain, informasi pentingnya bisa berada beberapa kalimat lebih jauh.
 
-## What's Next
-
-What if the network could *choose* which earlier words to pay attention to? Instead of only looking at the last 5 words, what if it could look at every word that came before and decide: "For predicting *this* word, I need to focus on *that* word three sentences ago, and *that* word right before me, and ignore everything else"?
-
-That's the idea behind **attention**, and it changed everything. In <Ch slug="attention" />, we'll see how it works, built from pieces you already know: embeddings, dot products, and neural networks.
+Itulah gagasan di balik **attention**. Di <Ch slug="attention" />, kita akan membangunnya dari embedding, hasil kali titik, dan jaringan saraf.
 
 <TryItInPyTorch notebook="next-word-prediction">
-Build a bigram model from word counts, see the n-gram explosion, train a neural network next-word predictor, visualize how similar words cluster in embedding space, and experiment with temperature sampling.
+Buat model bigram dari hitungan kata, lihat pertumbuhan kombinasi n-gram, latih jaringan untuk memprediksi kata berikutnya, periksa pengelompokan kata dalam ruang embedding, dan coba sampling dengan temperature yang berbeda.
 </TryItInPyTorch>

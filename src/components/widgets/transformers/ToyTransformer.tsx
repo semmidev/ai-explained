@@ -201,7 +201,7 @@ function StepInput({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-2 text-xs font-medium text-muted">
-        The transformer receives 4 colored symbols as input:
+        transformer menerima 4 simbol berwarna sebagai masukan:
       </div>
       <div className="flex items-center justify-center gap-4">
         {example.input.map((token, i) => (
@@ -212,7 +212,7 @@ function StepInput({ example }: { example: Example }) {
         ))}
       </div>
       <div className="mt-3 text-center text-xs text-muted">
-        Task: predict the next symbol&apos;s color (the most frequent color wins)
+        Tugas: memprediksi warna simbol berikutnya (warna yang paling sering menang)
       </div>
     </div>
   );
@@ -222,7 +222,7 @@ function StepEmbeddings({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-3 text-xs font-medium text-muted">
-        Each symbol is converted to a 4-dimensional embedding vector:
+        Setiap simbol dikonversi ke sebuah vektor embedding 4 dimensi:
       </div>
       <div className="flex flex-wrap items-start justify-center gap-4">
         {example.input.map((token, i) => (
@@ -236,7 +236,7 @@ function StepEmbeddings({ example }: { example: Example }) {
         ))}
       </div>
       <div className="mt-3 text-center text-xs text-muted">
-        The embedding captures both the shape and color as numbers
+        embedding menangkap baik bentuk dan warna sebagai angka
       </div>
     </div>
   );
@@ -248,7 +248,7 @@ function StepAttention({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-3 text-xs font-medium text-muted">
-        The last position attends to all positions to gather context:
+        Posisi terakhir hadir ke semua posisi untuk mengumpulkan konteks:
       </div>
       <div className="flex flex-col items-center">
         {/* Shapes row */}
@@ -290,7 +290,7 @@ function StepAttention({ example }: { example: Example }) {
         {/* Context vector */}
         <div className="mt-2 flex flex-col items-center">
           <div className="mb-1 text-[10px] font-medium text-muted">
-            Context vector (weighted mix):
+            Vektor Konteks (campuran berat):
           </div>
           <div className="rounded border border-border bg-surface px-3 py-1.5">
             <span className="font-mono text-[11px] text-foreground">
@@ -307,29 +307,29 @@ function StepFeedForward({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-3 text-xs font-medium text-muted">
-        A small neural network processes what attention gathered:
+        Sebuah proses jaringan saraf kecil apa attention dikumpulkan:
       </div>
       <div className="flex flex-col items-center gap-3">
         <div className="flex items-center gap-3">
           <div className="rounded border border-border bg-surface px-3 py-2">
-            <div className="mb-1 text-[9px] font-medium text-muted">Input</div>
+            <div className="mb-1 text-[9px] font-medium text-muted">Masukan</div>
             <EmbeddingBars values={example.afterAttention} color="var(--color-accent)" />
           </div>
           <FlowArrow direction="right" />
           <div className="flex flex-col items-center rounded-lg border-2 border-dashed border-accent/40 bg-accent/5 px-4 py-3">
             <div className="text-[10px] font-bold uppercase tracking-wider text-accent">
-              Feed-Forward
+              Feed-forward
             </div>
-            <div className="mt-1 text-[9px] text-accent/60">Neural network</div>
+            <div className="mt-1 text-[9px] text-accent/60">Jaringan saraf</div>
           </div>
           <FlowArrow direction="right" />
           <div className="rounded border border-border bg-surface px-3 py-2">
-            <div className="mb-1 text-[9px] font-medium text-muted">Output</div>
+            <div className="mb-1 text-[9px] font-medium text-muted">Keluaran</div>
             <EmbeddingBars values={example.afterFF} color="var(--color-accent)" />
           </div>
         </div>
         <div className="text-center text-xs text-muted">
-          The feed-forward network transforms the context into a richer representation
+          Jaringan feed-forward mengubah konteks menjadi representasi yang lebih kaya
         </div>
       </div>
     </div>
@@ -340,7 +340,7 @@ function StepOutput({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-3 text-xs font-medium text-muted">
-        Output scores determine the predicted color:
+        Nilai keluaran menentukan warna yang diprediksi:
       </div>
       <div className="flex flex-col items-center gap-4">
         {/* Bar chart */}
@@ -373,7 +373,7 @@ function StepOutput({ example }: { example: Example }) {
                 </span>
                 {isPredicted && (
                   <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent">
-                    predicted
+                    diprediksi
                   </span>
                 )}
               </div>
@@ -382,7 +382,7 @@ function StepOutput({ example }: { example: Example }) {
         </div>
         {/* Prediction */}
         <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2">
-          <span className="text-xs text-muted">Next symbol:</span>
+          <span className="text-xs text-muted">Simbol berikutnya:</span>
           <ShapeIcon
             shape="circle"
             color={COLORS[example.prediction].hex}
@@ -394,7 +394,7 @@ function StepOutput({ example }: { example: Example }) {
           >
             {COLORS[example.prediction].name}
           </span>
-          <span className="text-xs text-muted">(most common in input)</span>
+          <span className="text-xs text-muted">(paling umum dalam masukan)</span>
         </div>
       </div>
     </div>
@@ -431,8 +431,8 @@ export function ToyTransformer() {
 
   return (
     <WidgetContainer
-      title="Toy Transformer"
-      description="Step through a tiny 1-layer transformer processing colored symbols"
+      title="Mainan Transformer"
+      description="Langkah melalui kecil 1-layer transformer proses simbol berwarna"
       onReset={handleReset}
     >
       {/* Example selector */}
@@ -498,17 +498,17 @@ export function ToyTransformer() {
           disabled={step === 0}
           className="rounded-md bg-surface px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-foreground/5 disabled:cursor-not-allowed disabled:opacity-30"
         >
-          Previous Step
+          Langkah Sebelumnya
         </button>
         <span className="text-xs text-muted">
-          Step {step + 1} of {STEP_LABELS.length}
+          Langkah {step + 1} dari {STEP_LABELS.length}
         </span>
         <button
           onClick={() => setStep((s) => Math.min(STEP_LABELS.length - 1, s + 1))}
           disabled={step === STEP_LABELS.length - 1}
           className="rounded-md bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-30"
         >
-          Next Step
+          Langkah Berikutnya
         </button>
       </div>
     </WidgetContainer>

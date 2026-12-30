@@ -1,95 +1,95 @@
 <Quiz slug="embeddings">
 
 <Question>
-An *embedding* is:
+*embedding* adalah:
 
-<Choice>A label assigned by a human to each word</Choice>
-<Choice>A list of all possible words in the language</Choice>
-<Choice correct>A vector representation of something like a word</Choice>
-<Choice>A rule for spelling unusual words</Choice>
+<Choice>Label yang diberikan oleh manusia untuk setiap kata</Choice>
+<Choice>Daftar semua kata yang mungkin dalam bahasa</Choice>
+<Choice correct>Sebuah representasi vektor dari sesuatu seperti kata</Choice>
+<Choice>Aturan mengeja kata-kata yang tidak biasa</Choice>
 
 <Feedback>
-An embedding is a learned vector — a list of numbers — that represents something (often a word, but the same idea works for images, audio, even molecules). Similar things end up near each other in the space; the dimensions aren't labeled with specific properties like in last chapter's animal vectors.
+Sebuah embedding adalah vektor yang dipelajari dan merupakan daftar angka-angka yang mewakili sesuatu (sering kata, tapi ide yang sama bekerja untuk gambar, audio, bahkan molekul). Hal serupa berakhir di dekat satu sama lain di ruang angkasa; dimensi tidak diberi label dengan sifat khusus seperti dalam vektor hewan bab terakhir.
 </Feedback>
 </Question>
 
 <Question>
-What is *one-hot encoding*?
+Apa itu *one-hot encoding*?
 
-<Choice correct>A vector with one 1 and rest zeros</Choice>
-<Choice>A compressed format for storing common words</Choice>
-<Choice>A way to turn an embedding into text</Choice>
-<Choice>A method for combining two embeddings together</Choice>
+<Choice correct>Sebuah vektor dengan satu 1 dan sisa nol</Choice>
+<Choice>Format terkompresi untuk menyimpan kata-kata umum</Choice>
+<Choice>Cara untuk mengubah embedding menjadi teks</Choice>
+<Choice>Sebuah metode untuk menggabungkan dua embedding bersama</Choice>
 
 <Feedback>
-Each token has its own position in the one-hot vector. To represent a token, you set that one position to 1 and everything else to 0 — like raising your hand in a crowd when your name is called. This becomes the input to a network's first layer; the weights from that layer are the embedding.
+Masing-masing token memiliki posisi sendiri di one-hot vector. Untuk mewakili token, kamu mengatur bahwa satu posisi ke 1 dan segala sesuatu yang lain menjadi 0 seperti mengangkat tangan kamu dalam kerumunan ketika nama kamu dipanggil. Ini menjadi masukan untuk lapisan pertama jaringan; berat dari lapisan yang adalah embedding.
 </Feedback>
 </Question>
 
 <Question>
-Animal vectors used hand-picked dimensions (size, scariness, etc.). Why don't embeddings work the same way for words?
+Vektor hewan menggunakan dimensi yang dipilih tangan (ukuran, kelangkaan, dll.). Mengapa embedding bekerja dengan cara yang sama untuk kata-kata?
 
-<Choice>There aren't enough words to label</Choice>
-<Choice>Computers can't handle labeled dimensions</Choice>
-<Choice>Labels make the math too slow</Choice>
-<Choice correct>No properties work for all words</Choice>
+<Choice>Tidak ada cukup kata untuk label</Choice>
+<Choice>Komputer tidak dapat menangani dimensi berlabel</Choice>
+<Choice>Label membuat matematika terlalu lambat</Choice>
+<Choice correct>Tidak ada properti bekerja untuk semua kata</Choice>
 
 <Feedback>
-Animal vectors worked because all animals could be rated on the same properties: size, speed, danger. But words include everything — colors, abstract ideas, actions. "How big is the color blue?" isn't a meaningful question. Embeddings sidestep this by letting the dimensions emerge from training rather than being labeled by hand.
+Vektor hewan bekerja karena semua hewan dapat dinilai pada sifat yang sama: ukuran, kecepatan, bahaya. tapi kata-kata mencakup segala sesuatu warna, ide abstrak, tindakan. "How big is the color blue?" bukan pertanyaan yang berarti. Embedding samping ini dengan membiarkan dimensi muncul dari pelatihan daripada diberi label dengan tangan.
 </Feedback>
 </Question>
 
 <Question>
-In a well-trained embedding, you compute *elephant − mouse + rabbit*. What does the result land near?
+Dalam embedding terlatih, kau menghitung *gajah ▪ Tikus + kelinci*.
 
-<Choice>A point with no clear meaning</Choice>
-<Choice>Near the general word 'mammal'</Choice>
-<Choice correct>Near a large animal like 'lion'</Choice>
-<Choice>A point midway between elephant and rabbit</Choice>
+<Choice>Sebuah titik tanpa makna yang jelas</Choice>
+<Choice>Dekat dengan kata umum 'mal'</Choice>
+<Choice correct>Dekat hewan besar seperti 'Lion'</Choice>
+<Choice>Titik antara gajah dan kelinci</Choice>
 
 <Feedback>
-Subtracting *mouse* from *elephant* extracts a "bigger animal" vector. Adding it to *rabbit* applies that transformation, landing near larger animals like lion, giraffe, or rhino. This is the famous embedding-arithmetic phenomenon: directions encode relationships, and you can move along them by adding vectors.
+Subtracting *tetikus* dari *gajah* ekstrak a "bigger animal" vector. Menambahkannya ke *kelinci* Lakukan transformasi itu, mendarat dekat dengan binatang yang lebih besar seperti singa, jerapah, atau badak. Ini adalah fenomena embedding-aritmetik terkenal: arah hubungan enkode, dan kamu dapat bergerak bersama mereka dengan menambahkan vektor.
 </Feedback>
 </Question>
 
 <Question>
-Why do real language models break text into subword *tokens* (like "tree", "-ish", "-ness") instead of using full words?
+Mengapa model bahasa asli memecah teks ke dalam kata *token* (seperti "tree", "-ish", "-ness") daripada menggunakan kata-kata lengkap?
 
-<Choice>To speed up the math</Choice>
-<Choice correct>To handle rare or unseen words</Choice>
-<Choice>To save memory in the dictionary</Choice>
-<Choice>To match how humans pronounce words</Choice>
+<Choice>Untuk mempercepat matematika</Choice>
+<Choice correct>Untuk menangani langka atau kata-kata tak terlihat</Choice>
+<Choice>Untuk menyimpan memori dalam kamus</Choice>
+<Choice>Untuk mencocokkan bagaimana manusia mengucapkan kata-kata</Choice>
 
 <Feedback>
-If you had one token per English word, you'd run out — people invent new words, use misspellings, and combine roots constantly. Breaking words into subword tokens lets the model handle any new combination by composing pieces it already knows. A model that's never seen "treeishness" can still understand it from "tree", "-ish", and "-ness".
+Jika kamu memiliki satu token Setiap kata bahasa Inggris, kamu akan kehabisan orang-orang menciptakan kata-kata baru, menggunakan salah eja, dan menggabungkan akar terus-menerus token biarkan model menangani setiap kombinasi baru dengan bagian-bagian yang telah disusun itu sudah tahu. sebuah model yang belum pernah terlihat "treeishness" masih bisa memahaminya dari "tree", "-ish", dan "-ness".
 </Feedback>
 </Question>
 
 <Question>
-A reader argues: "For an embedding to work, engineers must hand-design each word's vector position so similar words end up nearby." What's wrong with this view?
+Seorang pembaca berpendapat: "For an embedding to work, engineers must hand-design each word's vector position so similar words end up nearby." Apa yang salah dengan tampilan ini?
 
-<Choice>Yes — that's why building embeddings is so hard</Choice>
-<Choice>Programmers design only the most common words</Choice>
-<Choice>Each language requires its own design team</Choice>
-<Choice correct>Positions are found by training, not engineers</Choice>
+<Choice>Ya, itu sebabnya membuat embedding sangat sulit</Choice>
+<Choice>Programer hanya merancang kata yang paling umum</Choice>
+<Choice>Setiap bahasa membutuhkan tim desain sendiri</Choice>
+<Choice correct>Posisi ditemukan oleh pelatihan, bukan insinyur</Choice>
 
 <Feedback>
-Embeddings are just the weights of the network's first layer. They start out random and are shaped by gradient descent during training — the network naturally moves similar words near each other because doing so helps it predict better. Nobody tells it where "dog" or "happy" should go; the geometry is discovered, not designed.
+Embedding hanya berat dari lapisan pertama jaringan mereka mulai secara acak dan dibentuk oleh gradient descent Selama pelatihan, jaringan bergerak secara alami kata-kata yang sama di dekat satu sama lain karena melakukannya membantu memprediksi lebih baik "dog" atau "happy" harus pergi; geometri ditemukan, tidak dirancang.
 </Feedback>
 </Question>
 
 <Question>
-A direction in an embedding might encode "bigger" near animal words (it takes you from "mouse" to "elephant"). If you take this same direction and add it to a color word like "red", what happens?
+Sebuah arah dalam embedding mungkin menyandi "bigger" Dekat kata-kata binatang (itu membawa kamu dari "mouse" ke "elephant"). Jika kamu mengambil arah yang sama dan menambahkannya ke kata warna seperti "red", apa yang terjadi?
 
-<Choice>It always gives a darker shade of red</Choice>
-<Choice correct>It depends on what training learned for colors</Choice>
-<Choice>It always produces a different color</Choice>
-<Choice>It returns the average of all colors</Choice>
+<Choice>Ini selalu memberikan warna gelap merah</Choice>
+<Choice correct>Hal ini tergantung pada apa pelatihan belajar untuk warna</Choice>
+<Choice>Ini selalu menghasilkan warna yang berbeda</Choice>
+<Choice>Ini mengembalikan rata-rata semua warna</Choice>
 
 <Feedback>
-The magic of embeddings is that they don't require dimensions to mean specific things. They only require that similar things end up near each other; directions take on whatever meanings the model could learn from its training data.
+Keajaiban embedding adalah bahwa mereka tidak membutuhkan dimensi untuk berarti hal-hal spesifik. mereka hanya memerlukan hal-hal yang sama berakhir dekat satu sama lain; arah mengambil pada arti model bisa belajar dari data pelatihan.
 
-Sometimes the analogy does carry over: humans say "a big idea" or "a big deal" all the time, so the "bigger" direction can naturally extend to abstract ideas. Colors might not work the same way. If training never linked colors to size in any consistent way, the "bigger" vector applied to "red" lands somewhere without a clean meaning — the same direction simply has no learned story in that region of the space.
+Kadang-kadang analogi tidak membawa lebih: manusia mengatakan "a big idea" atau "a big deal" sepanjang waktu, sehingga "bigger" arah secara alami dapat meluas ke ide abstrak. Warna mungkin tidak bekerja dengan cara yang sama. Jika pelatihan tidak pernah menghubungkan warna dengan ukuran apapun secara konsisten, "bigger" vector diaplikasikan ke "red" Tanah di suatu tempat tanpa arti yang bersih ° arah yang sama hanya tidak memiliki cerita belajar di daerah ruang itu.
 </Feedback>
 </Question>
 

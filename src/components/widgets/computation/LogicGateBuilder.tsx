@@ -208,8 +208,8 @@ export function LogicGateBuilder() {
 
   return (
     <WidgetContainer
-      title="Logic Gate Builder"
-      description="Wire together gates from NAND. Challenge: build AND, OR, XOR using only NAND gates."
+      title="Pembangun Gerbang Logika"
+      description="Menyambungkan gerbang dari NAND."
       onReset={handleReset}
     >
       <div className="grid gap-6 lg:grid-cols-3">
@@ -240,7 +240,7 @@ export function LogicGateBuilder() {
 
           <div>
             <p className="mb-1.5 text-xs font-medium text-muted">
-              Add gate:
+              Tambah gerbang:
             </p>
             <div className="flex flex-wrap gap-1.5">
               {(["NAND", "AND", "OR", "NOT", "XOR"] as GateType[]).map(
@@ -259,7 +259,7 @@ export function LogicGateBuilder() {
 
           <div className="rounded-lg bg-surface p-3">
             <p className="font-mono text-sm">
-              Final output:{" "}
+              Keluaran akhir:{" "}
               <span className="font-bold">
                 {gates.length > 0 ? finalOutput : "—"}
               </span>
@@ -276,7 +276,7 @@ export function LogicGateBuilder() {
                 <tr className="border-b border-border">
                   <th className="px-2 py-1 font-semibold text-muted">A</th>
                   <th className="px-2 py-1 font-semibold text-muted">B</th>
-                  <th className="px-2 py-1 font-semibold text-muted">Out</th>
+                  <th className="px-2 py-1 font-semibold text-muted">Keluar</th>
                 </tr>
               </thead>
               <tbody>
@@ -302,12 +302,12 @@ export function LogicGateBuilder() {
         {/* Gate canvas */}
         <div className="space-y-2">
           <p className="text-xs font-medium text-muted">
-            Circuit ({gates.length} gate{gates.length !== 1 && "s"}):
+            Sirkuit ({gates.length} gerbang{gates.length !== 1 && "s"}):
           </p>
           {gates.length === 0 ? (
             <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-border">
               <p className="text-xs text-muted">
-                Add gates using the buttons on the left
+                Tambahkan gerbang menggunakan tombol di sebelah kiri
               </p>
             </div>
           ) : (
@@ -333,7 +333,7 @@ export function LogicGateBuilder() {
         {/* Challenges */}
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Challenges (NAND only)
+            Tantangan (hanya NAND)
           </p>
           {CHALLENGES.map((ch) => {
             const solved =
@@ -351,7 +351,7 @@ export function LogicGateBuilder() {
               >
                 <div className="flex items-center gap-2 text-xs">
                   <span className={solved ? "text-success" : "text-muted"}>
-                    {solved ? "\u2713" : "\u25CB"}
+                    {solved ? "\u2713" : "\\u25CB"}
                   </span>
                   <span className="font-medium">{ch.name}</span>
                 </div>
@@ -369,12 +369,8 @@ export function LogicGateBuilder() {
 
           <div className="mt-4 rounded-lg bg-accent/5 p-3">
             <p className="text-xs leading-relaxed text-foreground/70">
-              <strong>Why NAND matters:</strong> Any boolean function can be
-              built from NAND gates alone. This means one simple component —
-              repeated and wired differently — can compute{" "}
-              <em>anything</em>. Sound familiar? That&apos;s exactly what a
-              neural network does: many copies of one simple unit (the neuron),
-              wired together.
+              <strong>Mengapa NAND penting:</strong> Fungsi boolean dapat dibangun dari gerbang NAND saja. Ini berarti satu komponen sederhana diulang dan kabel berbeda dapat menghitung{" "}
+              <em>apapun</em>Itulah yang dilakukan jaringan saraf: banyak salinan dari satu unit sederhana (neuron), kabel bersama.
             </p>
           </div>
         </div>

@@ -46,8 +46,8 @@ export function NeuronDiagram() {
   const outCx = compact ? 360 : 510;
 
   return (
-    <WidgetContainer title="The Artificial Neuron" description="Every neuron in every neural network follows this pattern">
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full" aria-label="Diagram of an artificial neuron">
+    <WidgetContainer title="Neuron Buatan" description="Setiap neuron dalam setiap jaringan saraf mengikuti pola ini">
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full" aria-label="Diagram neuron buatan">
         <defs>
           <marker id="nd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
@@ -89,8 +89,8 @@ export function NeuronDiagram() {
 
         {/* Sum node */}
         <circle cx={sumCx} cy={sumCy} r={sumR} fill="#fef9ee" stroke="#f59e0b" strokeWidth="1.5" />
-        <text x={sumCx} y={sumCy - 4} textAnchor="middle" fontSize={fontSize(10)} className="fill-foreground font-semibold">weighted</text>
-        <text x={sumCx} y={sumCy + 8} textAnchor="middle" fontSize={fontSize(10)} className="fill-foreground font-semibold">sum</text>
+        <text x={sumCx} y={sumCy - 4} textAnchor="middle" fontSize={fontSize(10)} className="fill-foreground font-semibold">berat</text>
+        <text x={sumCx} y={sumCy + 8} textAnchor="middle" fontSize={fontSize(10)} className="fill-foreground font-semibold">jumlah</text>
 
         {/* Bias */}
         <line x1={sumCx} y1={sumCy + sumR + 14} x2={sumCx} y2={sumCy + sumR + 2} stroke="#9ca3af" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#nd-arrow)" />
@@ -101,7 +101,7 @@ export function NeuronDiagram() {
 
         {/* Activation function box with sigmoid curve inside */}
         <rect x={actCx - 48} y={actCy - 32} width={96} height={64} rx={8} fill="#f0fdf4" stroke="#10b981" strokeWidth="1.5" />
-        <text x={actCx} y={actCy - 38} textAnchor="middle" fontSize={fontSize(8)} className="fill-success font-semibold uppercase tracking-wider">Activation</text>
+        <text x={actCx} y={actCy - 38} textAnchor="middle" fontSize={fontSize(8)} className="fill-success font-semibold uppercase tracking-wider">Aktivasi</text>
         {/* Sigmoid curve inside the box */}
         <path d={sigmoidPts(actCx, actCy, 72, 44)} fill="none" stroke="#10b981" strokeWidth="2" />
         {/* Axis lines inside box */}
@@ -115,10 +115,10 @@ export function NeuronDiagram() {
         <text x={outCx} y={actCy + 4} textAnchor="middle" fontSize={fontSize(11)} className="fill-foreground font-semibold">out</text>
 
         {/* Label below */}
-        <text x={40} y={H - 6} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">Inputs</text>
-        <text x={sumCx} y={H - 6} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">Sum</text>
-        <text x={actCx} y={H - 6} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">Activation</text>
-        <text x={outCx} y={H - 6} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">Output</text>
+        <text x={40} y={H - 6} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">Masukan</text>
+        <text x={sumCx} y={H - 6} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">Jumlah</text>
+        <text x={actCx} y={H - 6} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">Aktivasi</text>
+        <text x={outCx} y={H - 6} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">Keluaran</text>
       </svg>
     </WidgetContainer>
   );

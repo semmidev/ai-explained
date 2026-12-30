@@ -1,109 +1,105 @@
-Modern AI does things that would have seemed impossible for a computer a few years ago. It can translate between hundreds of languages, generate a photorealistic image from a description, write complex computer programs from scratch, or perform expert tasks better than most experts. Underneath all of it is math, and less math than you would expect. This chapter is about what kind of math, and why a foundation this simple can do so much.
+AI modern bisa melakukan hal-hal yang beberapa tahun lalu tampak mustahil bagi komputer. AI bisa menerjemahkan ratusan bahasa, membuat gambar yang tampak seperti foto berdasarkan deskripsi, menulis program yang rumit dari awal, atau melakukan tugas tertentu lebih baik daripada kebanyakan ahli. Di balik semua itu ada matematika, dan ternyata matematika yang dibutuhkan lebih sederhana dari dugaan. Bab ini membahas matematika seperti apa yang dipakai dan bagaimana dasar yang sederhana ini bisa menghasilkan begitu banyak hal.
 
-## Everything Is Numbers
+## Semuanya Bisa Dinyatakan dengan Angka {/* id: everything-is-numbers */}
 
-You probably think of a text message as letters, a photo as colors, a song as sound. Inside a computer, all of them are lists of numbers.
+Bagimu, pesan teks berupa huruf, foto berupa warna, dan lagu berupa suara. Di komputer, semuanya tersimpan sebagai deretan angka.
 
-Throughout this tutorial, the boxes that look like the one below are interactive *playgrounds*. Tap the tabs, type things in, drag the sliders. The point is to mess around with them.
+Di sepanjang tutorial ini, kotak seperti yang ada di bawah merupakan *contoh interaktif*. Buka tabnya, ketik sesuatu, lalu geser pengaturnya. Coba ubah beberapa hal dan lihat apa yang terjadi.
 
 <NumbersEverywhereWidget>
-Type your name in the Text tab and watch each letter become a number. Mix a color using three sliders in the Color tab. Paint something in the Image tab. The computer only ever sees the numbers. In the Sound tab, tap a preset like "aaah" or "eeee" and press Play. You'll hear a synthesized vowel, and see the raw numbers that produce it.
+Ketik namamu di tab Teks dan lihat bagaimana tiap huruf diubah menjadi angka. Campur warna dengan tiga pengatur di tab Warna. Buat gambar di tab Gambar. Yang diproses komputer di setiap tab adalah angka. Di tab Suara, pilih contoh seperti "aaah" atau "eeee", lalu tekan tombol putar. Kamu akan mendengar bunyi vokal sintetis dan melihat angka-angka yang menghasilkannya.
 </NumbersEverywhereWidget>
 
-Here's what's going on in each tab:
+Ini yang terjadi di setiap tab.
 
-- **Text** is numbers. Every character has a number assigned to it. The letter "H" is one number, "e" is another, the space between words is yet another. Your text message is a sequence of numbers.
-- **Colors** are numbers. Every color you've ever seen can be described by three numbers: how much red, green, and blue light to mix. (Or how much cyan, magenta, and yellow ink, if you're painting.) Change those three numbers and you get a different color.
-- **Images** are numbers. Every pixel is a color, and every color is three numbers. A photo is a giant grid of number-triplets.
-- **Sound** is numbers. A microphone samples the air pressure thousands of times per second. Each sample is one number. A three-minute song is about 8 million numbers.
+- **Teks** tersusun dari angka. Setiap karakter diberi nomor. Huruf "H" punya nomor sendiri, begitu pula huruf "e" dan spasi antara kata. Pesan teksmu adalah deretan angka.
+- **Warna** bisa dinyatakan dengan angka. Setiap warna yang pernah kamu lihat bisa dijelaskan dengan tiga angka yang menunjukkan banyaknya cahaya merah, hijau, dan biru yang dicampur. Kalau memakai tinta, kamu bisa memakai sian, magenta, dan kuning. Ubah angkanya untuk mendapatkan warna lain.
+- **Gambar** juga bisa dinyatakan dengan angka. Setiap piksel punya satu warna, dan setiap warna diwakili tiga angka. Foto adalah kisi besar yang tersusun dari kelompok tiga angka ini.
+- **Suara** bisa disimpan sebagai angka. Mikrofon mengambil sampel tekanan udara ribuan kali per detik. Setiap sampel menghasilkan satu angka. Lagu berdurasi tiga menit bisa tersusun dari sekitar delapan juta angka.
 
 <KeyInsight>
-**Every input a computer ever sees is a list of numbers. Every output it produces is also a list of numbers.** So every kind of computer thinking is the act of turning one list of numbers into another.
+**Setiap masukan dan keluaran komputer berbentuk daftar angka.** Saat komputer melakukan sesuatu yang tampak seperti berpikir, yang dikerjakannya adalah mengubah satu daftar angka menjadi daftar angka lain.
 </KeyInsight>
 
-## Thinking Is a Function
+## Berpikir sebagai Fungsi {/* id: thinking-is-a-function */}
 
-Once you accept that everything is numbers, something useful follows. Every kind of intelligent behavior is a *function*: something that takes numbers in and produces numbers out.
+Dari sini kita bisa melihat bahwa tugas yang memerlukan kecerdasan dapat dipandang sebagai sebuah *fungsi*. Fungsi menerima angka dan menghasilkan angka.
 
-- **"Is this a cat?"** takes pixel values and returns a number representing how confident it is.
-- **"Translate to French"** takes English character codes and returns French character codes.
-- **"Write a poem about rain"** takes prompt characters and returns poem characters.
-- **"Generate an image of a sunset"** takes text and returns pixel values.
+- **"Is this a cat?"** menerima nilai piksel dan menghasilkan angka yang menunjukkan seberapa yakin model bahwa gambar itu berisi kucing.
+- **"Translate to French"** menerima kode karakter bahasa Inggris dan menghasilkan kode karakter untuk terjemahannya dalam bahasa Prancis.
+- **"Write a poem about rain"** menerima karakter dari prompt dan menghasilkan karakter yang menyusun puisi.
+- **"Generate an image of a sunset"** menerima teks dan menghasilkan nilai piksel.
 
-The shape is the same in every case: numbers in, numbers out.
+Polanya sama di setiap contoh. Angka masuk dan angka keluar.
 
 <FunctionMachineWidget>
-Tap through the different tasks. Despite doing wildly different things (recognizing images, translating text, generating art), they all have the same shape. A list of numbers goes in, a list of numbers comes out. The only thing that changes is what the function does in the middle.
+Coba buka beberapa tugas. Mengenali gambar, menerjemahkan teks, dan membuat karya visual tampak sangat berbeda. Semuanya menerima daftar angka dan menghasilkan daftar angka. Yang berbeda adalah bagaimana fungsi mengolah angka di antaranya.
 </FunctionMachineWidget>
 
-So all of AI reduces to one problem: build the right function.
+Jadi, persoalan mendasar dalam AI adalah membangun fungsi yang tepat.
 
-If you could build the function that maps photo pixels to the word "cat", that's image recognition. If you could build the function that maps English to French, that's translation. If you could build the function that maps prompts to good answers, that's a chatbot.
+Fungsi yang mengubah piksel foto menjadi label "cat" bisa mengenali gambar. Fungsi yang memetakan kalimat bahasa Inggris ke bahasa Prancis bisa menerjemahkan. Fungsi yang mengubah prompt menjadi jawaban yang sesuai bisa menjalankan chatbot.
 
-But how do you build a function?
+Lalu, bagaimana cara membangun fungsi itu?
 
-## Functions with Knobs
+## Fungsi dengan Pengatur {/* id: functions-with-knobs */}
 
-The trick is to start with a *model*: a general purpose function whose behavior you can change using adjustable knobs called *parameters*. Change the knob settings and you get a function that does something different. 
+Kita mulai dari sebuah *model*, yaitu fungsi serbaguna yang perilakunya bisa diubah melalui pengaturan yang disebut *parameter*. Saat nilai parameternya diubah, fungsi itu bekerja dengan cara yang berbeda.
 
-Here's a concrete example. The model below has four parameters (a, b, c, d) and computes:
+Lihat contoh ini. Model di bawah punya empat parameter (a, b, c, d) dan menghitung:
 
 **y = a + b·x + c·x² + d·x³**
 
-There's a target curve (the blue one) we want the model to match. Your job is to adjust the four knobs so the red curve sits on top of the blue one. The error shows how different the curves currently are.
+Kurva biru adalah target yang ingin kita tiru. Atur keempat parameter hingga kurva merah menutupi kurva biru. Nilai galat menunjukkan seberapa besar perbedaan kedua kurva saat ini.
 
 <ParameterPlaygroundWidget>
-Try to match the target curve by adjusting the sliders. Pay attention to how each parameter changes the shape. Then hit "Reveal best fit" to see the answer. Even with four parameters, hand-tuning is harder than you might expect.
+Geser pengatur agar kurva model mendekati kurva target. Perhatikan bagaimana setiap parameter mengubah bentuknya. Setelah itu, tekan tombol untuk melihat pengaturan terbaik. Menentukan nilainya satu per satu bisa lebih sulit dari dugaan, meski parameternya hanya empat.
 </ParameterPlaygroundWidget>
 
 <KeyInsight>
-**A model is a function with adjustable knobs.** Different settings compute different functions, and building the function you want becomes a matter of finding the right knob settings. With four knobs, hand-tuning is already frustrating. Real AI models have *billions*. We'll need a way to set them automatically.
+**Model adalah fungsi dengan parameter yang bisa diatur.** Nilai parameter yang berbeda menghasilkan fungsi yang berbeda. Untuk mendapatkan fungsi yang kita inginkan, kita perlu mencari nilai parameter yang sesuai. Mengatur empat parameter secara manual saja sudah merepotkan. Model AI sungguhan bisa punya *miliaran* parameter, sehingga kita perlu cara untuk mengaturnya secara otomatis.
 </KeyInsight>
 
-## Can One Model Compute Everything?
+## Bisakah Satu Model Menghitung Segalanya? {/* id: can-one-model-compute-everything */}
 
-Before going further, a question worth asking: is it possible to create a model that can build any function we might possibly want?
+Sebelum melanjutkan, ada pertanyaan yang perlu dipikirkan. Mungkinkah kita membuat model yang bisa membentuk fungsi apa pun yang kita inginkan?
 
-In 1936, two mathematicians, Alan Turing and Alonzo Church, independently came up with two models, the *Turing machine* and the *lambda calculus*, that they claimed could compute any function that can be computed at all. Not just math. Anything. This claim is called the *Church-Turing thesis*. It can't be formally proven, but no one has ever found anything computable that these models cannot.
+Pada 1936, Alan Turing dan Alonzo Church secara terpisah memperkenalkan dua model, yaitu *mesin Turing* dan *kalkulus lambda*. Klaim mereka adalah bahwa model-model ini bisa menjalankan komputasi apa pun yang dapat dilakukan dengan suatu prosedur komputasi. Gagasan ini disebut *tesis Church–Turing*. Tesis itu menghubungkan gagasan informal tentang komputasi dengan model formalnya. Sampai sekarang, belum ada contoh prosedur komputasi yang berada di luar kemampuan model-model tersebut.
 
-The simple cubic model we gave above is very limited in what it can compute. But the models used in AI are *universal approximators*: make one big enough and find the right parameters, and it can match any function whose inputs and outputs are of finite size.
+Kemampuan model polinomial pangkat tiga di atas terbatas. Beberapa jenis model AI, sebaliknya, merupakan *aproksimator universal*. Jika modelnya cukup besar dan parameternya sesuai, model itu bisa mendekati fungsi yang kita perlukan pada ruang masukan dan keluaran yang terbatas.
 
-So if "thinking" is computation (turning numbers into numbers), then a computer can in principle do anything a human mind can do. The question isn't whether the right function exists. The question is whether we can find the right parameters.
+Jika “berpikir” bisa dilakukan lewat komputasi, secara prinsip komputer juga bisa mengerjakannya. Tantangannya adalah menemukan nilai parameter untuk fungsi yang kita inginkan.
 
-## The Lazy Solution: A Giant Lookup Table
+## Jalan Pintas: Tabel Pencarian Raksasa {/* id: the-lazy-solution-a-giant-lookup-table */}
 
-Here's a thought experiment. Forget about clever math. What if we just made a giant table? For every possible input, store the correct output.
+Bayangkan kita membuat sebuah tabel raksasa. Untuk setiap masukan yang mungkin, kita catat keluaran yang benar.
 
-Want image recognition? Build a table with one row for every possible image, and write down what's in it. Want translation? A row for every possible English sentence, paired with its French translation.
+Untuk mengenali gambar, buat satu baris untuk setiap gambar yang mungkin dan catat isinya. Untuk menerjemahkan, buat satu baris untuk setiap kalimat bahasa Inggris dan pasangkan dengan terjemahannya dalam bahasa Prancis.
 
-This sounds crazy, but it's worth taking seriously. The number of possible inputs is always finite. A 512×512 image has a fixed number of pixels, and each pixel has a fixed number of possible colors, so there's a definite, countable number of possible 512×512 images. A text message has a maximum length, and each character comes from a finite set, so the number of possible messages is also finite. In principle, you could list every one and write the correct answer next to it.
+Ide ini terdengar aneh, tetapi bisa dipikirkan secara serius. Jumlah masukan yang mungkin selalu berhingga selama ukurannya dibatasi. Gambar 512×512 punya jumlah piksel yang tetap, dan setiap piksel hanya punya sejumlah kemungkinan warna. Jadi, jumlah semua gambar 512×512 bisa dihitung. Begitu pula dengan pesan teks yang panjang maksimumnya ditetapkan dan menggunakan himpunan karakter yang berhingga. Secara teori, kita bisa mencatat semuanya beserta jawaban yang benar.
 
-Problem solved, right?
-
-Not quite. Look at how big that table needs to be:
+Berapa besar tabel yang kita butuhkan?
 
 <LookupTableExplosionWidget>
-Start with a tiny 2&times;2 black-and-white image. Only 16 entries: completely manageable. Step up to a 4&times;4 image. Switch to grayscale. Try a 28&times;28 image (the size used in a classic AI benchmark). The number of entries blows past the atoms in the universe. Try the Text and Sound tabs too. A single tweet in Unicode already requires an incomprehensibly large table.
+Mulai dari gambar hitam putih berukuran 2&times;2. Tabelnya hanya berisi 16 entri. Naikkan ukuran menjadi 4&times;4, lalu ganti ke skala abu-abu. Coba gambar 28&times;28, ukuran yang dipakai dalam salah satu tolok ukur klasik AI. Jumlah entri sudah melampaui jumlah atom di alam semesta. Coba juga tab Teks dan Suara. Satu cuitan Unicode saja sudah membutuhkan tabel yang ukurannya sulit dibayangkan.
 </LookupTableExplosionWidget>
 
-The lookup table approach fails completely. Even for a tiny 8×8 grayscale image (smaller than the smallest image used in real AI), the number of possible inputs is 256⁶⁴: a number with over 150 digits. That already dwarfs the number of atoms in the observable universe. A real photo has millions of pixels. You could never build a table that big. You could never even count that high.
+Untuk gambar skala abu-abu sekecil 8×8 piksel saja, ada 256⁶⁴ kemungkinan masukan. Angka itu memiliki lebih dari 150 digit dan jauh melampaui jumlah atom di alam semesta teramati. Foto sungguhan memiliki jutaan piksel. Tabel sebesar itu mustahil dibuat.
 
-## The Real Challenge
+## Tantangan Sebenarnya {/* id: the-real-challenge */}
 
-So here's where this leaves us:
+1. **Data bisa dinyatakan dengan angka.** Ini berlaku untuk teks, gambar, dan suara.
+2. **Berpikir bisa dipandang sebagai fungsi.** Tugas yang tampak cerdas dapat diuraikan sebagai proses mengubah angka menjadi angka lain.
+3. **Model adalah fungsi dengan parameter.** Ubah nilai parameternya, dan fungsi yang dihasilkan ikut berubah.
+4. **Beberapa jenis model merupakan “aproksimator universal”.** Dengan ukuran dan parameter yang sesuai, model bisa mendekati fungsi yang kita perlukan.
+5. **Pencarian dengan mencatat semua kemungkinan mustahil dilakukan.** Tabelnya akan lebih besar daripada alam semesta.
 
-1. **Everything is numbers.** Text, images, sound, all of it.
-2. **Thinking is a function.** Every intelligent task is numbers in, numbers out.
-3. **Models are functions with knobs.** Different settings compute different functions.
-4. **Some models can compute anything.** We call such models "universal approximators".
-5. **Brute force is impossible.** A lookup table would be bigger than the universe.
+Kita perlu model yang bisa *memadatkan informasi* dengan menangkap pola menggunakan jauh lebih sedikit parameter daripada jumlah entri tabel pencarian. Kita juga perlu cara untuk menentukan nilai parameter secara otomatis.
 
-What's needed are models that *compress*: capture the right pattern with far fewer parameters than a lookup table would need entries. And a way to find the right parameter values automatically rather than by hand.
+Proses mencari pengaturan parameter secara otomatis disebut *pembelajaran*. Bab-bab berikutnya menjelaskan bagaimana proses ini berjalan.
 
-That process of automatically finding the right knob settings is called *learning*, and the rest of this tutorial is about how it works.
-
-In <Ch slug="optimization" /> we'll see the surprising answer: you don't need to work out the knob settings by hand. You only need a way to make reliable tiny improvements, and then to make a lot of them, very fast. The same algorithm behind biological evolution, A/B testing, and the scientific method can find the right parameter values automatically. It's called *incremental optimization*, and it's the engine behind all of modern AI.
+Di <Ch slug="optimization" /> kita akan melihat cara mencari nilai parameter lewat banyak perbaikan kecil yang bisa diuji dan dilakukan dengan cepat. Gagasan serupa muncul dalam evolusi biologis, uji A/B, dan metode ilmiah. Pendekatan ini disebut *optimasi bertahap* dan mendasari banyak cara AI modern dilatih.
 
 <TryItInPyTorch notebook="computation">
-Encode text, images, and sound as PyTorch tensors, visualize a parameterized function with different knob settings, and calculate why lookup tables are impossibly large.
+Ubah teks, gambar, dan suara menjadi tensor PyTorch, amati bagaimana fungsi berubah saat parameternya diganti, lalu hitung mengapa tabel pencarian bisa berukuran begitu besar.
 </TryItInPyTorch>

@@ -1,18 +1,19 @@
 ---
 term: embedding
 aliases: [embeddings]
+short: "Representasi suatu objek, seperti token atau gambar, sebagai vektor angka yang dapat diolah model."
 firstAppearance: embeddings
 ---
 
-An **embedding** is a vector of numbers that represents the meaning of an item (e.g. a word), where similar items have similar vectors.
+Sebuah **embedding** adalah vektor angka yang mewakili makna dari suatu item (misalnya sebuah kata), di mana objek serupa memiliki vektor serupa.
 
-Embeddings are how AI models turn things — words, tokens, images, sounds — into the kind of numerical data they can do math on. 
+Embedding adalah bagaimana model AI mengubah hal-hal kata, token, gambar, suara å ke dalam jenis data numerik mereka dapat melakukan matematika.
 
-Some examples:
+Beberapa contoh:
 
-- **A hand-picked animal vector** — properties chosen by humans: big, scary, hairy, etc. The same shape as an embedding, but with axes humans decided rather than learned.
-- **A 300-dimensional GloVe word embedding** — learned from huge amounts of text so that "king" and "queen" end up close, and "king − man + woman ≈ queen" works as vector arithmetic.
-- **A 768-dimensional GPT-2 token embedding** — each token gets a vector that captures both its meaning and how it's being used.
-- **A 12 288-dimensional GPT-3 token embedding** — much more room to encode subtle distinctions.
+- **Sebuah vektor hewan yang dipilih sendiri** properti yang dipilih oleh manusia: besar, menakutkan, berbulu, dll. bentuk yang sama dengan embedding, tetapi dengan kapak manusia memutuskan daripada belajar.
+- **A 300-dimensi GloVe kata embedding** mempelajari dari sejumlah besar teks sehingga "king" dan "queen" berakhir dekat, dan "king − man + woman ≈ queen" bekerja sebagai vektor aritmatika.
+- **A 768-dimensi GPT-2 token embedding** setiap token mendapat vektor yang menangkap kedua makna dan bagaimana itu digunakan.
+- **GPT 3 128 dimensi token embedding** lebih banyak ruang untuk mengkodekan perbedaan halus.
 
-Once items live in the same vector space, the dot product between two embeddings measures how related they are — and sometimes arithmetic on embeddings ("king − man + woman") corresponds to meaningful operations on the underlying meanings.
+Setelah item hidup di ruang vektor yang sama, hasil kali titik antara dua embedding mengukur seberapa terkait mereka dan kadang-kadang aritmatika pada embedding ("king − man + woman") sesuai dengan operasi yang bermakna pada makna dasar.

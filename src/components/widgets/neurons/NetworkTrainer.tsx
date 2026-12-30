@@ -566,8 +566,8 @@ export function NetworkTrainer() {
 
   return (
     <WidgetContainer
-      title="Network Trainer"
-      description="Can you find the smallest network that solves each pattern? Click to place green dots, shift-click or right-click for red."
+      title="Trainer Jaringan"
+      description="Kamu dapat menemukan jaringan terkecil yang memecahkan setiap pola? Klik untuk menempatkan titik hijau, klik-geser atau klik kanan untuk merah."
       onReset={handleReset}
     >
       {/* Preset buttons + Clear */}
@@ -589,14 +589,14 @@ export function NetworkTrainer() {
           onClick={handleClearDots}
           className="px-2.5 py-1 text-[11px] font-medium rounded bg-foreground/5 text-foreground hover:bg-foreground/10 transition-colors"
         >
-          Clear Dots
+          Bersihkan Titik
         </button>
       </div>
 
       {/* Architecture controls */}
       <div className="flex flex-wrap gap-3 mb-4 items-end">
         <div>
-          <div className="text-[10px] font-medium text-muted mb-1">Layers: {numLayers}</div>
+          <div className="text-[10px] font-medium text-muted mb-1">Lapisan: {numLayers}</div>
           <input
             type="range"
             min={1}
@@ -608,7 +608,7 @@ export function NetworkTrainer() {
           />
         </div>
         <div>
-          <div className="text-[10px] font-medium text-muted mb-1">Neurons/layer: {neuronsPerLayer}</div>
+          <div className="text-[10px] font-medium text-muted mb-1">Neuron/layer: {neuronsPerLayer}</div>
           <input
             type="range"
             min={2}
@@ -631,20 +631,20 @@ export function NetworkTrainer() {
                 : "bg-accent text-white hover:bg-accent/80"
             }`}
           >
-            {isTraining ? "Stop" : "Train"}
+            {isTraining ? "Berhenti" : "Kereta"}
           </button>
           <button
             onClick={resetNetwork}
             className="px-3 py-1.5 text-xs font-medium rounded-md bg-foreground/5 text-foreground hover:bg-foreground/10 transition-colors"
           >
-            Reset Network
+            Reset Jaringan
           </button>
           {hasAnswer && (
             <button
               onClick={handleShowAnswer}
               className="px-3 py-1.5 text-xs font-medium rounded-md bg-success/10 text-success hover:bg-success/20 transition-colors"
             >
-              Show Optimal
+              Perlihatkan Optimal
             </button>
           )}
         </div>
@@ -655,7 +655,7 @@ export function NetworkTrainer() {
         {/* Classification canvas */}
         <div className="flex-1 min-w-0">
           <div className="text-[10px] font-medium text-muted mb-1">
-            Classification Region {epoch > 0 && `(epoch ${epoch})`}
+            Daerah Klasifikasi {epoch > 0 && `(epoch ${epoch})`}
             {dotCount > 0 && ` · ${dotCount} dots`}
           </div>
           <div className="relative aspect-square w-full max-w-[400px] rounded-lg overflow-hidden border border-border">
@@ -669,27 +669,27 @@ export function NetworkTrainer() {
             />
           </div>
           <div className="text-[9px] text-muted mt-1">
-            Click = green dot · Shift-click or right-click = red dot
+            Klik = titik hijau · Shift-klik atau klik kanan = titik merah
           </div>
         </div>
 
         {/* Right column: network diagram, loss curve, architecture */}
         <div className="md:w-56 flex-shrink-0">
           {/* Network diagram */}
-          <div className="text-[10px] font-medium text-muted mb-1">Network</div>
+          <div className="text-[10px] font-medium text-muted mb-1">Jaringan</div>
           <div className="border border-border rounded-lg bg-surface p-2 mb-3">
             <NetworkDiagram layers={numLayers} neurons={neuronsPerLayer} />
           </div>
 
           {/* Loss curve */}
-          <div className="text-[10px] font-medium text-muted mb-1">Training Loss</div>
+          <div className="text-[10px] font-medium text-muted mb-1">Pelatihan Loss</div>
           <svg viewBox="0 0 200 55" className="w-full border border-border rounded-lg bg-surface">
             {lossCurvePath && (
               <path d={lossCurvePath} fill="none" stroke="#10b981" strokeWidth={1.5} />
             )}
             {lossHistory.length === 0 && (
               <text x={100} y={30} textAnchor="middle" className="fill-muted text-[8px]">
-                Press Train to start
+                Tekan Train untuk memulai
               </text>
             )}
           </svg>
@@ -702,7 +702,7 @@ export function NetworkTrainer() {
           {/* Architecture summary */}
           <div className="mt-3 text-[10px] text-muted">
             <div>
-              {numLayers} hidden layer{numLayers > 1 ? "s" : ""} &times; {neuronsPerLayer} neurons
+              {numLayers} lapis tersembunyi{numLayers > 1 ? "s" : ""} × {neuronsPerLayer} neuron
               {" · "}
               {(() => {
                 let p = 0;

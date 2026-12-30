@@ -50,7 +50,7 @@ const SMOOTH_EXAMPLES: Example[] = [
 const NON_SMOOTH_EXAMPLES: Example[] = [
   {
     id: "lock",
-    label: "Combination lock",
+    label: "Kunci kombinasi",
     smooth: false,
     tweak: "You try a code that's one digit off from the right answer",
     result: "The lock stays locked — exactly as stuck as a code that's completely wrong",
@@ -58,7 +58,7 @@ const NON_SMOOTH_EXAMPLES: Example[] = [
   },
   {
     id: "game",
-    label: "Buying a game",
+    label: "Membeli permainan",
     smooth: false,
     tweak: "You're interested in a video game but not sure you'll like it",
     result: "You can't half-buy it and gradually find out — you either spend the money or you don't",
@@ -66,7 +66,7 @@ const NON_SMOOTH_EXAMPLES: Example[] = [
   },
   {
     id: "nofeedback",
-    label: "Game with no feedback",
+    label: "Permainan tanpa umpan balik",
     smooth: false,
     tweak: "You change your strategy slightly in a game that only tells you \"you won\" or \"you lost\"",
     result: "You get the same win or loss — no idea if your new strategy was almost right or completely wrong",
@@ -88,8 +88,8 @@ export function SmoothRealWorld() {
 
   return (
     <WidgetContainer
-      title="Smooth vs. Non-Smooth in Real Life"
-      description="Optimization only works when small changes give useful feedback"
+      title="Smooth vs. Non-Smooth dalam Kehidupan Nyata"
+      description="Optimisasi hanya bekerja ketika perubahan kecil memberikan umpan balik yang berguna"
       onReset={reset}
     >
       {/* Two rows of buttons */}
@@ -135,14 +135,14 @@ export function SmoothRealWorld() {
         <div className="flex gap-2">
           <span className="mt-0.5 shrink-0 font-bold" style={{ color }}>→</span>
           <div>
-            <span className="font-semibold text-foreground">Small tweak: </span>
+            <span className="font-semibold text-foreground">Sweak kecil: </span>
             <span className="text-muted">{selected.tweak}</span>
           </div>
         </div>
         <div className="flex gap-2">
           <span className="mt-0.5 shrink-0 font-bold" style={{ color }}>→</span>
           <div>
-            <span className="font-semibold text-foreground">Result: </span>
+            <span className="font-semibold text-foreground">Hasil: </span>
             <span className="text-muted">{selected.result}</span>
           </div>
         </div>

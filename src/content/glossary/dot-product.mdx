@@ -1,18 +1,19 @@
 ---
 term: dot product
-aliases: [dot products]
+aliases: [dot products, hasil kali titik]
+short: "Jumlah hasil perkalian komponen yang bersesuaian dari dua vektor. Skornya dipengaruhi oleh arah dan besar kedua vektor."
 firstAppearance: vectors
 ---
 
-A **dot product** is a single number that measures how strongly two vectors point in the same direction. 
+**hasil kali titik** adalah angka tunggal yang mengukur seberapa kuat dua vektor menunjuk ke arah yang sama.
 
-You calculate the dot product by multiplying matching pairs of numbers from the two vectors and adding up the results. For two 2D vectors: `(a, b) · (c, d) = a×c + b×d`. For longer vectors, the pattern is the same — multiply matching numbers, then sum.
+Kamu menghitung hasil kali titik dengan mengalikan pasangan angka yang cocok dari dua vektor dan menambahkan hasilnya. Untuk dua vektor 2D: `(a, b) · (c, d) = a×c + b×d`. Untuk vektor yang lebih panjang, pola adalah sama dengan nomor pencocokan, kemudian jumlah.
 
-A few illustrative cases:
+Beberapa kasus illusif:
 
-- **For two 1-dimensional vectors** (just numbers) — the dot product is plain multiplication: `5 · 3 = 15`.
-- **For two unit vectors** (each scaled to size 1) — the dot product says how much the two vectors point in the same direction, or, equivalently, describe the same thing. The result lands between 1 (identical), 0 (unrelated), and −1 (opposite). This clean version is sometimes called *cosine similarity*.
-- **For non-unit vectors** — the dot product still rewards agreement on which dimensions matter, but it also grows with the magnitudes of the two vectors. A vector that scores high on *every* property would give a huge dot product with anything, even unrelated things; that's why we usually scale to unit length first when we want a fair similarity comparison.
-- **Inside a neuron** — the weighted sum is a dot product between the input vector and the weight vector. The weight vector's *direction* (its unit vector) says what the neuron is looking for; its *magnitude* says how sensitive the neuron is.
+- **Untuk dua vektor 1 dimensi** (hanya angka) hasil kali titik adalah perkalian sederhana: `5 · 3 = 15`.
+- **Untuk dua unit vektor** ( masing-masing skala 1) ı hasil kali titik mengatakan berapa banyak dua vektor menunjuk ke arah yang sama, atau, setara, menggambarkan hal yang sama. hasilnya mendarat di antara 1 (identific), 0 (tidak terkait), dan ○1 (versi bersih ini kadang-kadang disebut *kemiripan kosinus*.
+- **Untuk vektor non-unit** Itu.. hasil kali titik masih memberikan hadiah perjanjian tentang dimensi mana yang penting, tetapi juga tumbuh dengan besarnya dua vektor. sebuah vektor yang skor tinggi pada *setiap* properti akan memberikan besar hasil kali titik dengan apa pun, bahkan hal-hal yang tidak terkait; itulah mengapa kita biasanya skala satuan panjang pertama ketika kita ingin perbandingan kesamaan yang adil.
+- **Di dalam neuron** Jumlah yang ditimbang adalah hasil kali titik antara vektor masukan dan vektor berat. vektor berat badan *arah* (Vektor satuannya) mengatakan apa yang sedang dicari oleh neuronnya; yang *besar* mengatakan betapa sensitifnya neuron itu.
 
-The dot product turns up everywhere in modern AI — it's how neurons recognise patterns, how attention decides which words to focus on, and how embeddings compare meanings.
+hasil kali titik muncul di mana-mana dalam AI modern itu adalah bagaimana neuron mengenali pola, bagaimana attention memutuskan kata-kata untuk fokus pada, dan bagaimana embedding membandingkan makna.

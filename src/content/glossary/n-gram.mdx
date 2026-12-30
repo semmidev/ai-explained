@@ -1,18 +1,19 @@
 ---
 term: n-gram
 aliases: [n-grams, bigram, bigrams, bigram model, trigram, trigrams]
+short: "Urutan yang terdiri dari n kata atau token yang bersebelahan."
 firstAppearance: next-word-prediction
 ---
 
-An **n-gram** is a sequence of *n* consecutive words (or tokens), used by simple next-word predictors that look up "what usually follows" for each such sequence.
+An **n-gram** adalah urutan *n* (atau kata-kata yang berurutan token), digunakan oleh prediktor kata selanjutnya sederhana yang mencari "what usually follows" untuk setiap urutan tersebut.
 
-Early language models worked by counting n-grams in a giant pile of text and building a giant lookup table: given the last n−1 words, what's the most common next word? Simple and fast — but limited, because the number of possible n-grams explodes with n. A vocabulary of 50 000 words has more 10-grams than there are atoms in the observable universe.
+Model bahasa awal bekerja dengan menghitung n-gram dalam tumpukan raksasa teks dan membangun raksasa tabel pencarian: mengingat kata-kata terakhir nmatos1, apa kata berikutnya yang paling umum? sederhana dan cepat tapi terbatas, karena jumlah kemungkinan n-gram meledak dengan n. Sebuah kosakata 50 000 kata memiliki lebih 10-gram daripada ada atom di alam semesta diamati.
 
-Some examples:
+Beberapa contoh:
 
-- **bigram (n = 2)** — predict from one previous word: "of" → "the" 33% of the time, "he" → "was" frequently. Each pair sounds fine, but stringing them together produces nonsense.
-- **trigram (n = 3)** — predict from two previous words. More context, much bigger table.
-- **5-gram** — already needs more entries than the entire internet contains.
-- **10-gram** — the number of possibilities exceeds the atoms in the universe.
+- **bigram (n = 2)** Prediksi dari satu kata sebelumnya: "of" → "the" 33% dari waktu, "he" → "was" Setiap pasangan terdengar baik-baik saja, tetapi merangkai mereka bersama-sama menghasilkan omong kosong.
+- **trigram (n = 3)** memprediksi dari dua kata sebelumnya.
+- **5-gram** sudah membutuhkan lebih banyak masukan dari seluruh internet yang ada.
+- **10-gram** jumlah kemungkinan melebihi atom di alam semesta.
 
-The fundamental problem with n-grams is that they can't generalise — they only predict for sequences they've literally seen before. Neural-network language models replaced them by working with continuous embeddings instead, so similar sentences automatically produce similar predictions.
+Masalah mendasar dengan n-gram Adalah bahwa mereka tidak dapat melakukan generalise ı mereka hanya memprediksi untuk urutan-urutan yang telah mereka lihat sebelumnya model bahasa saraf-network menggantikan mereka dengan bekerja dengan kontinu embedding Sebaliknya, kalimat yang sama secara otomatis menghasilkan prediksi serupa.

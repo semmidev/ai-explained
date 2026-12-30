@@ -1,17 +1,18 @@
 ---
 term: bias
 aliases: [biases]
+short: "Nilai yang ditambahkan pada jumlah berbobot sebelum fungsi aktivasi. Dalam konteks sosial, bias juga berarti kecenderungan sistematis yang bisa membuat hasil menjadi timpang."
 firstAppearance: neurons
 ---
 
-A **bias** is a constant a neuron adds to its weighted sum to control how easily it fires.
+**bias** adalah sebuah konstanta sebuah neuron menambahkan ke jumlah beratnya untuk mengontrol seberapa mudah itu kebakaran.
 
-A large positive bias makes the neuron easy to activate — it fires even with weak input. A negative bias makes it stubborn — it stays quiet unless the inputs strongly argue for firing.
+Sebuah bias positif yang besar membuat neuron mudah untuk mengaktifkannya itu kebakaran bahkan dengan masukan lemah. sebuah bias negatif membuatnya keras kepala ▪ ia tetap diam kecuali input sangat membantah untuk menembak.
 
-Some examples:
+Beberapa contoh:
 
-- **bias = 0** — the neuron flips around the zero crossing of its weighted sum; no built-in preference for firing or staying quiet.
-- **bias = +5** — the neuron leans toward firing; it activates unless the inputs strongly argue against it.
-- **bias = −5** — the neuron leans against firing; it stays quiet unless the inputs strongly support firing.
+- **bias = 0** ¤ neuron membalik sekitar persimpangan nol dari jumlah berat; tidak ada preferensi bawaan untuk menembak atau tetap tenang.
+- **bias = +5** ▪ neuron bersandar ke arah menembak; ia mengaktifkan kecuali masukan sangat membantahnya.
+- **bias = ○5** ltu neuron bersandar terhadap menembak; ia tetap tenang kecuali masukan sangat mendukung menembak.
 
-Every neuron in a network has one bias of its own — millions across a typical mid-size model, hundreds of millions in large language models. Together with weights, biases are the parameters of a neural network; training adjusts all of them.
+Setiap neuron dalam jaringan memiliki satu bias dari jutaan nya sendiri di model ukuran pertengahan biasa, ratusan juta dalam model bahasa besar. bersama dengan berat, prasangka adalah parameter jaringan saraf; pelatihan menyesuaikan semua dari mereka.

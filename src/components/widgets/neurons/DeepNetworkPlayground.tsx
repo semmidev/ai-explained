@@ -198,15 +198,15 @@ export function DeepNetworkPlayground() {
 
   return (
     <WidgetContainer
-      title="Deep Network Playground"
-      description="Build a network, click neurons to explore their weights, and try to make it do something useful."
+      title="Latar Putar Jaringan Dalam"
+      description="Bangun jaringan, klik neuron untuk menjelajahi berat badan mereka, dan coba membuatnya melakukan sesuatu yang berguna."
       onReset={reset}
     >
       {/* Architecture controls */}
       <div className="flex flex-wrap gap-4 mb-4 justify-center">
         {[
           { label: "Inputs", value: numInputs, set: (v: number) => rebuildNetwork(v, numLayers, neuronsPerLayer, numOutputs), min: 1, max: 8 },
-          { label: "Hidden layers", value: numLayers, set: (v: number) => rebuildNetwork(numInputs, v, neuronsPerLayer, numOutputs), min: 1, max: 6 },
+          { label: "Lapisan tersembunyi", value: numLayers, set: (v: number) => rebuildNetwork(numInputs, v, neuronsPerLayer, numOutputs), min: 1, max: 6 },
           { label: "Neurons/layer", value: neuronsPerLayer, set: (v: number) => rebuildNetwork(numInputs, numLayers, v, numOutputs), min: 1, max: 8 },
           { label: "Outputs", value: numOutputs, set: (v: number) => rebuildNetwork(numInputs, numLayers, neuronsPerLayer, v), min: 1, max: 4 },
         ].map((c) => (
@@ -229,7 +229,7 @@ export function DeepNetworkPlayground() {
       </div>
 
       <div className="text-center text-[11px] text-muted mb-3">
-        {totalParams} total parameters (weights + biases)
+        {totalParams} parameter total (berat + bias)
       </div>
 
       {/* Network diagram */}
@@ -385,7 +385,7 @@ export function DeepNetworkPlayground() {
                 textAnchor="middle"
                 className="fill-muted text-[10px] pointer-events-none select-none"
               >
-                +{size - MAX_VISIBLE_NEURONS} more
+                +{size - MAX_VISIBLE_NEURONS} lebih
               </text>
             );
           }
@@ -401,9 +401,9 @@ export function DeepNetworkPlayground() {
               className="fill-muted text-[9px] font-medium pointer-events-none select-none"
             >
               {lIdx === 0
-                ? "Input"
+                ? "Masukan"
                 : lIdx === layerSizes.length - 1
-                ? "Output"
+                ? "Keluaran"
                 : `Layer ${lIdx}`}
             </text>
           );
@@ -480,11 +480,11 @@ export function DeepNetworkPlayground() {
       {selectedInput !== null && (
         <div className="mt-3 p-3 rounded-lg bg-foreground/[0.03] border border-border">
           <div className="text-xs font-semibold text-foreground mb-2">
-            Input {selectedInput + 1}
+            Masukan {selectedInput + 1}
           </div>
           <div className="flex items-center gap-2">
             <span className="text-[10px] text-muted w-16 shrink-0">
-              value
+              nilai
             </span>
             <input
               type="range"
@@ -506,7 +506,7 @@ export function DeepNetworkPlayground() {
 
       {!selected && selectedInput === null && (
         <div className="mt-3 text-center text-[11px] text-muted">
-          Click any neuron or input to see and adjust its values
+          Klik neuron atau masukan apapun untuk melihat dan menyesuaikan nilainya
         </div>
       )}
     </WidgetContainer>

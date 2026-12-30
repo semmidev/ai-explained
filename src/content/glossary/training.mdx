@@ -1,15 +1,16 @@
 ---
 term: training
-aliases: [train, trains, trained]
+aliases: [train, trains, trained, pelatihan]
+short: "Proses menyesuaikan parameter model berdasarkan data dan tujuan pelatihan."
 firstAppearance: optimization
 ---
 
-**Training** is the process of adjusting a model's parameters so it makes the smallest error on the data we give it.
+**Pelatihan** adalah proses menyesuaikan parameter model sehingga membuat kesalahan terkecil pada data yang kita berikan.
 
-Some examples, the same recipe at different scales:
+Beberapa contoh, resep yang sama pada skala yang berbeda:
 
-- **Finding the best stride for a runner** — try a stride length, time the race. A shorter time means a better stride. Adjust the stride toward whatever made the time go down. Repeat until you find the stride that gives the best time.
-- **Fitting `curveY(x) = a + b·x + c·x² + d·x³` to a set of points** — pick values for `a, b, c, d`, measure how far the curve is from each point. A smaller total distance means a better fit. Adjust the parameters toward whatever shrinks the distance. Repeat until the curve is as close as possible.
-- **Training a next-word predictor** — show it real sentences. For each one, see how unlikely the model thought the actual next word was. A model is good if it gives the right words high probability. Nudge the parameters until the right words become less surprising. Repeat over billions of sentences.
+- **Mencari langkah terbaik untuk pelari** mencoba panjang langkah, waktu yang lebih pendek berarti langkah yang lebih baik.
+- **Cocok `curveY(x) = a + b·x + c·x² + d·x³` ke satu set poin** memilih nilai untuk `a, b, c, d`, mengukur seberapa jauh kurva dari setiap titik. Jarak total yang lebih kecil berarti lebih cocok. Atur parameter ke arah apapun menyusut jarak. Ulangi sampai kurva sedekat mungkin.
+- **Melatih prediktor kata berikutnya** menunjukkan kalimat yang nyata. untuk masing-masing, lihat betapa tidak mungkin model berpikir kata yang sebenarnya berikutnya adalah sebuah model yang baik jika memberikan kemungkinan tinggi kata yang tepat.
 
-In practice, training uses gradient descent: instead of guessing which parameter to nudge, it calculates which direction shrinks the error fastest, then takes a small step that way. This works only because the model is built to be **smooth** — small parameter changes give small, predictable changes in the error. Training is optimization applied to a model's parameters.
+Dalam praktek, pelatihan menggunakan gradient descent: daripada menebak parameter mana yang akan ditekan, ia menghitung arah mana yang menyusut lebih cepat, kemudian mengambil langkah kecil seperti itu. Ini hanya bekerja karena model dibuat untuk menjadi **mulus** Pelatihan dioptimasi diterapkan pada parameter model.

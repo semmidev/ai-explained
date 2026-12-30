@@ -104,8 +104,8 @@ export function NeuronResponseCurve() {
 
   return (
     <WidgetContainer
-      title="Bias Shifts, Magnitude Sharpens"
-      description="How the two knobs reshape a neuron's response to its input"
+      title="Bias Bergeser, Asah Besar Menajam"
+      description="Bagaimana kedua kenop membentuk kembali respon neuron terhadap masukan"
       onReset={handleReset}
     >
 
@@ -113,7 +113,7 @@ export function NeuronResponseCurve() {
         ref={svgRef}
         viewBox={`0 0 ${W} ${svgH}`}
         className="mb-3 w-full select-none"
-        aria-label="Neuron output plotted against how bear-like the input is"
+        aria-label="Keluaran neuron diplot terhadap bagaimana beruang-seperti masukan"
       >
         {/* axes */}
         <line x1={PLOT_L} y1={PLOT_T} x2={PLOT_L} y2={PLOT_B} stroke="#9ca3af" strokeWidth="1" />
@@ -144,7 +144,7 @@ export function NeuronResponseCurve() {
           style={{ fontSize: fontSize(10) }}
           transform={`rotate(-90 ${yLabelX} ${(PLOT_T + PLOT_B) / 2})`}
         >
-          neuron output
+          keluaran neuron
         </text>
 
         {/* x ticks */}
@@ -157,7 +157,7 @@ export function NeuronResponseCurve() {
           </g>
         ))}
         <text x={(PLOT_L + PLOT_R) / 2} y={svgH - 4} textAnchor="middle" className="fill-muted font-semibold" style={{ fontSize: fontSize(10) }}>
-          how bear-like the input is →
+          bagaimana beruang-seperti masukan →
         </text>
 
         {/* threshold: where output crosses 0.5 */}
@@ -174,7 +174,7 @@ export function NeuronResponseCurve() {
               opacity={0.8}
             />
             <text x={xPix(threshold)} y={PLOT_T + 10} textAnchor="middle" className="fill-warning font-semibold" style={{ fontSize: fontSize(9) }}>
-              decision boundary ({threshold.toFixed(2)})
+              batas keputusan ({threshold.toFixed(2)})
             </text>
           </g>
         ) : (
@@ -214,7 +214,7 @@ export function NeuronResponseCurve() {
 
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         <span className="mr-1 text-[10px] font-bold uppercase tracking-widest text-muted">
-          Sharpness
+          Ketajaman
         </span>
         {PRESETS.map((preset) => {
           const active =
@@ -236,12 +236,12 @@ export function NeuronResponseCurve() {
             </button>
           );
         })}
-        <span className="text-[10px] text-muted">(same threshold, different shapes)</span>
+        <span className="text-[10px] text-muted">(Sama ambang batas, bentuk yang berbeda)</span>
       </div>
 
       <div className="mb-3 space-y-2">
         <SliderControl
-          label="weight magnitude"
+          label="berat"
           value={magnitude}
           min={0}
           max={20}

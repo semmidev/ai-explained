@@ -1,17 +1,18 @@
 ---
 term: training data
-aliases: [training set, training sets]
+aliases: [training set, training sets, data pelatihan]
+short: "Kumpulan contoh yang dipakai untuk melatih model."
 firstAppearance: optimization
 ---
 
-**Training data** is the set of examples a model is shown during training.
+**Data pelatihan** adalah kumpulan contoh yang ditampilkan selama pelatihan.
 
-Each example is one input paired with its correct answer. The model makes a guess for the input, an error is computed against the correct answer, and the parameters are nudged to shrink the loss — the average error across the whole training set.
+Setiap contoh adalah salah satu masukan yang dipasangkan dengan jawaban yang benar. Model menebak untuk masukan, kesalahan dihitung terhadap jawaban yang benar, dan parameternya didorong untuk mengecilkan loss.
 
-Some examples:
+Beberapa contoh:
 
-- **A handful of test questions and their answer keys** — enough to fit a curve, not enough to train anything large.
-- **Hundreds of thousands of labelled photos** (like ImageNet) — used to train classifiers that recognise cats, dogs, planes, and so on.
-- **Billions of sentences from books and the web** — used to train next-word predictors like GPT-3, where each sentence offers a next-word prediction at every position.
+- **Beberapa pertanyaan tes dan kunci jawaban mereka** cukup untuk menyesuaikan kurva, tidak cukup untuk melatih sesuatu yang besar.
+- **Ratusan ribu foto berlabel** (seperti GambarNet) digunakan untuk melatih klasifikasi yang mengenali kucing, anjing, pesawat, dan sebagainya.
+- **Miliaran kalimat dari buku dan web** digunakan untuk melatih prediktor kata berikutnya seperti GPT-3, di mana setiap kalimat menawarkan prediksi kata berikutnya pada setiap posisi.
 
-Some examples are deliberately held back from the training data as **test data**, so we can check the model on inputs it has never seen. The loss on this held-out set is the **test loss** — a model that has memorised its training data will have low training loss but high test loss, which is how we catch the problem.
+Beberapa contoh sengaja menahan diri dari data pelatihan sebagai **coba data**, jadi kita dapat memeriksa model pada masukan yang belum pernah terlihat loss pada set diadakan-out adalah **uji loss** Sebuah model yang telah menghafal data pelatihannya akan memiliki pelatihan rendah loss tapi tes tinggi loss, yang adalah bagaimana kita menangkap masalah.

@@ -29,6 +29,7 @@ const withMDX = createMDX({
     remarkPlugins: [
       ["remark-frontmatter", ["yaml"]],
       [resolve(__dirname, "scripts/remark-glossary.cjs"), {}],
+      [resolve(__dirname, "scripts/remark-heading-ids.cjs"), {}],
     ],
     rehypePlugins: [["rehype-slug", {}]],
   },

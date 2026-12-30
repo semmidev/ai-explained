@@ -35,7 +35,7 @@ const INVENTION_LABELS = {
 const STORIES: Story[] = [
   {
     id: "eye",
-    label: "The eye",
+    label: "Mata",
     ...INVENTION_LABELS,
     stages: [
       {
@@ -84,7 +84,7 @@ const STORIES: Story[] = [
   },
   {
     id: "airplane",
-    label: "The airplane",
+    label: "Pesawat",
     ...INVENTION_LABELS,
     stages: [
       {
@@ -140,7 +140,7 @@ const STORIES: Story[] = [
   },
   {
     id: "phone",
-    label: "The phone",
+    label: "Telepon",
     ...INVENTION_LABELS,
     stages: [
       {
@@ -322,8 +322,8 @@ export function BuiltStepByStep() {
 
   return (
     <WidgetContainer
-      title="Built One Small Step at a Time"
-      description="Step through how some complex things came to exist"
+      title="Membangun Satu Langkah Kecil pada Suatu Waktu"
+      description="Langkah melalui bagaimana beberapa hal kompleks menjadi ada"
       onReset={reset}
     >
       <WidgetTabs tabs={STORY_TABS} activeTab={storyId} onTabChange={changeStory} />
@@ -391,17 +391,17 @@ export function BuiltStepByStep() {
           disabled={isFirst}
           className="rounded-md bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground disabled:opacity-40 disabled:hover:text-muted"
         >
-          ← Back
+          ❑ Kembali
         </button>
         <span className="text-xs text-muted">
-          Step {stageIndex + 1} of {story.stages.length}
+          Langkah {stageIndex + 1} dari {story.stages.length}
         </span>
         <button
           onClick={() => setStageIndex((i) => i + 1)}
           disabled={isLast}
           className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-40"
         >
-          Next small change →
+          Perubahan kecil berikutnya →
         </button>
       </div>
     </WidgetContainer>

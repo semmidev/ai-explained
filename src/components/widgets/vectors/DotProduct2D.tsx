@@ -139,8 +139,8 @@ export function DotProduct2D() {
 
   return (
     <WidgetContainer
-      title="The Dot Product"
-      description="Drag the two vectors and watch the dot product change"
+      title="Hasil kali titik"
+      description="Tarik dua vektor dan menonton perubahan hasil kali titik"
       onReset={handleReset}
     >
       <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
@@ -221,7 +221,7 @@ export function DotProduct2D() {
 
           {/* Step-by-step math */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-2">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply matching parts</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply pencocokan bagian</div>
             <div className="space-y-1">
               <div className="font-mono text-sm">
                 <span className="text-muted">x:</span>{" "}
@@ -241,7 +241,7 @@ export function DotProduct2D() {
               </div>
             </div>
             <div className="border-t border-foreground/10 pt-2">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Add them up</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Tambahkan lagi</div>
               <div className="font-mono text-sm">
                 {xProduct.toFixed(2)} + {yProduct.toFixed(2)} ={" "}
                 <span className="font-bold" style={{ color: dotColor }}>{dotProduct.toFixed(2)}</span>
@@ -252,14 +252,14 @@ export function DotProduct2D() {
           {/* Word descriptions */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
             <div className="text-sm">
-              <span className="font-semibold text-blue-500">a</span> is {magnitudeWord(magA)},{" "}
-              <span className="font-semibold text-amber-500">b</span> is {magnitudeWord(magB)}
+              <span className="font-semibold text-blue-500">a</span> adalah {magnitudeWord(magA)},{" "}
+              <span className="font-semibold text-amber-500">b</span> adalah {magnitudeWord(magB)}
             </div>
             <div className="text-sm" style={{ color: simColor }}>
               {simText}
             </div>
             <div className="text-center pt-1">
-              <span className="text-sm text-muted">dot product is </span>
+              <span className="text-sm text-muted">hasil kali titik adalah </span>
               <span className="text-2xl font-bold font-mono" style={{ color: dotColor }}>
                 {dotProduct.toFixed(2)}
               </span>

@@ -81,7 +81,7 @@ export const ANIMAL_DOMAIN: VectorDomain = {
 
 export const RPG_DOMAIN: VectorDomain = {
   id: "rpg",
-  label: "RPG Characters",
+  label: "Karakter RPG",
   properties: ["strength", "magic", "wisdom", "defense", "speed", "stealth"],
   items: RPG_CHARACTERS,
 };

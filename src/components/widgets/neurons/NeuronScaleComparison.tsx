@@ -20,15 +20,15 @@ interface Entry {
 // Exact parameter counts for GPT-5, Gemini, and Claude are not disclosed,
 // so we show estimated ranges based on public reporting.
 const DATA: Entry[] = [
-  { label: "C. elegans (worm)", count: 7_600, type: "bio" },
-  { label: "Fruit fly", count: 50_000_000, type: "bio" },
+  { label: "C. elegan (cacing)", count: 7_600, type: "bio" },
+  { label: "Lalat buah", count: 50_000_000, type: "bio" },
   { label: "Honeybee", count: 1_000_000_000, type: "bio" },
-  { label: "Mouse", count: 1_000_000_000_000, type: "bio" },
+  { label: "Tetikus", count: 1_000_000_000_000, type: "bio" },
   { label: "GPT-3 (2020)", count: 175_000_000_000, type: "ai" },
   { label: "GPT-5 (2025, est.)", count: 2_000_000_000_000, type: "ai" },
-  { label: "Human brain", count: 100_000_000_000_000, type: "bio" },
+  { label: "Otak manusia", count: 100_000_000_000_000, type: "bio" },
   { label: "Elephant", count: 300_000_000_000_000, type: "bio" },
-  { label: "Sperm whale", count: 500_000_000_000_000, type: "bio" },
+  { label: "Ikan paus sperma", count: 500_000_000_000_000, type: "bio" },
 ];
 
 function formatCount(n: number): string {
@@ -63,8 +63,8 @@ export function NeuronScaleComparison() {
 
   return (
     <WidgetContainer
-      title="How Big Are Neural Networks?"
-      description="Comparing brains and AI models by number of connections"
+      title="Seberapa Besar Jaringan Neural?"
+      description="Membandingkan model otak dan AI dengan jumlah koneksi"
     >
       <svg ref={svgRef} viewBox={`0 0 ${svgW} ${totalH}`} className="w-full max-w-[600px]">
         {DATA.map((entry, i) => {
@@ -122,13 +122,13 @@ export function NeuronScaleComparison() {
         {/* Legend */}
         <g transform={`translate(${LABEL_W}, ${totalH - 16 - (squeezed ? legendRowH : 0)})`}>
           <rect x={0} y={0} width={10} height={10} rx={2} fill="#3b82f6" opacity={0.8} />
-          <text x={14} y={9} fontSize={legendPx * scale} className="fill-muted">Biological synapses</text>
+          <text x={14} y={9} fontSize={legendPx * scale} className="fill-muted">Sinapsis biologis</text>
           <rect x={squeezed ? 0 : 140} y={squeezed ? legendRowH : 0} width={10} height={10} rx={2} fill="#f59e0b" opacity={0.8} />
-          <text x={squeezed ? 14 : 154} y={squeezed ? legendRowH + 9 : 9} fontSize={legendPx * scale} className="fill-muted">AI parameters (weights)</text>
+          <text x={squeezed ? 14 : 154} y={squeezed ? legendRowH + 9 : 9} fontSize={legendPx * scale} className="fill-muted">Parameter AI (berat)</text>
         </g>
       </svg>
       <div className="mt-2 text-[10px] text-muted leading-relaxed">
-        Connections: synapses for brains, parameters for AI. Scale is logarithmic — each step is 10× larger.
+        Skala adalah logaritma ▪ 10× lebih besar.
       </div>
     </WidgetContainer>
   );

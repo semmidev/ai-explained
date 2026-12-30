@@ -1,18 +1,19 @@
 ---
 term: label
 aliases: [labels, labelled, labeled, labelling, labeling]
+short: "Jawaban, kategori, atau nilai target yang menyertai contoh dalam data pelatihan."
 firstAppearance: vectors
 ---
 
-A **label** is the correct answer attached to a training example, telling the model what the right output should be.
+Sebuah **label** adalah jawaban yang benar yang ditempelkan pada contoh pelatihan, memberitahu model apa keluaran yang tepat.
 
-Every training example comes with a label — the "right answer" the model is supposed to produce. Training compares the model's prediction to the label, measures the error, and adjusts parameters to bring the two closer together. Without labels there's nothing to compare predictions against.
+Setiap contoh pelatihan datang dengan label "right answer" model seharusnya menghasilkan. Pelatihan membandingkan prediksi model dengan label, mengukur kesalahan, dan menyesuaikan parameter untuk membawa dua lebih dekat bersama-sama. tanpa label tidak ada yang bisa dibandingkan prediksi terhadap.
 
-Some examples:
+Beberapa contoh:
 
-- **An image's class label** — "cat" attached to a photo of a cat. The model is trained to output "cat" when shown that photo.
-- **A next-word example** — given "the cat sat on the", the label is the actual word that came next in the training text ("mat", say).
-- **A sentiment label** — given a movie review, the label is "positive" or "negative".
-- **A bounding-box label** — for object detection, the label is a rectangle around each object plus what kind of object it is.
+- **Label kelas gambar** ▪ "cat" yang ditempelkan pada foto kucing. Model ini dilatih untuk mengeluarkan "cat" ketika ditunjukkan foto itu.
+- **Contoh kata selanjutnya** diberikan "the cat sat on the", label adalah kata sebenarnya yang muncul selanjutnya dalam teks pelatihan ("mat", katakanlah).
+- **Label sentimen** diberikan review film, label adalah "positive" atau "negative".
+- **Label kotak-ikatan** untuk deteksi objek, label adalah persegi panjang di sekitar setiap obyek ditambah jenis objek apa itu.
 
-Collecting labelled data — usually by paying humans to label examples one at a time — is often the most expensive and slowest part of training a new model.
+Mengumpulkan data berlabel biasanya dengan membayar manusia untuk melabeli contoh satu per satu sering kali adalah bagian yang paling mahal dan memperlambat pelatihan model baru.

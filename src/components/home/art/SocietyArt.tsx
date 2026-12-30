@@ -52,7 +52,7 @@ export function SocietyArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="so"
       css={buildCss(accent)}
-      label="One AI model at the centre reaching out to people using it for homework, news, work, advice, art and code"
+      label="Satu model AI di pusat menjangkau orang-orang menggunakannya untuk pekerjaan rumah, berita, kerja, saran, seni dan kode"
     >
       <g>
         {PEOPLE.map((p) => (

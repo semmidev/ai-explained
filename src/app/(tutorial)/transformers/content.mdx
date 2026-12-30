@@ -1,85 +1,80 @@
-The transformer is the architecture behind every major AI you have heard of, ChatGPT, Claude, Gemini and Llama included. It is the wiring that connects embeddings, attention and positional encoding into something that can read a passage of text and say what comes next. This chapter puts the pieces together and follows a sentence through the whole machine.
+Transformer adalah arsitektur yang mendasari banyak model AI modern, termasuk model di balik ChatGPT, Claude, Gemini, dan Llama. Arsitektur ini menggabungkan embedding, attention, dan positional encoding untuk membaca teks dan memprediksi kelanjutannya. Bab ini merangkai ketiga konsep itu dan mengikuti perjalanan sebuah kalimat di dalam model.
 
-## A Transformer At a Glance
+## Sekilas tentang Transformer {/* id: a-transformer-at-a-glance */}
 
-The core idea behind the transformer is simple. We pass a passage of text through a sequence of layers. Each layer creates a better representation of each token by combining what is already known about the token with information from other tokens. The transformer uses attention to identify which other tokens have relevant information.
+Teks melewati serangkaian lapisan. Di tiap lapisan, representasi setiap token diperbarui dengan menggabungkan informasi yang sudah ada pada token tersebut dan informasi dari token lain. Attention membantu menentukan token mana yang punya informasi relevan.
 
-The original paper that introduced transformers was called *"Attention Is All You Need"*, and indeed attention is where a lot of the work is happening, identifying which other tokens have information relevant to the current token.
+Makalah yang memperkenalkan transformer berjudul *"Attention Is All You Need"*. Attention memang berperan penting karena menentukan informasi mana yang diteruskan dari satu token ke token lain.
 
-The picture below shows a very simple transformer doing its work on a tiny sentence. The final layer's embedding of the last token tells us enough to predict the next word.
+Gambar di bawah menyederhanakan cara transformer memproses satu kalimat pendek. Representasi token terakhir pada lapisan akhir digunakan untuk memprediksi token berikutnya.
 
 <TransformerOverviewWidget>
-Tap any word-cell to see which earlier words fed into it. Tap a layer's name on the left to see what that layer is doing.
+Tekan sel kata mana saja untuk melihat kata sebelumnya yang menyumbang informasi. Tekan nama lapisan di kiri untuk membaca fungsi lapisan itu.
 </TransformerOverviewWidget>
 
-The representation of each token gets more sophisticated at each layer, by bringing in information from the tokens it paid attention to.
+Pada tiap lapisan, model bisa memperkaya representasi token dengan informasi dari token yang mendapat bobot attention besar.
 
-This looks a lot like a regular neural network: boxes in layers, connected by links whose weights control how strongly the signal flows. The big difference: in a normal neural network the wiring is fixed, learned once during training. Here, attention tells us which information should flow where. And, as you'll see later, each node actually has its own little neural network combining the information flowing in with what it already knows.
+Diagramnya mirip jaringan saraf biasa, dengan kotak dalam lapisan dan koneksi yang mengalirkan informasi. Pada bagian attention, kekuatan hubungan antartoken dihitung kembali untuk setiap masukan. Lapisan juga memakai jaringan feed-forward yang mengolah representasi setiap token setelah informasi dari attention masuk.
 
-## A Transformer In More Detail
+## Menelusuri Cara Kerja Transformer {/* id: a-transformer-in-more-detail */}
 
-The playground below shows a more detailed example with a longer sentence and more layers. Go through the layers one at a time and see how the representation of each token becomes more sophisticated as we bring in information from other tokens.
+Contoh berikut memakai kalimat yang lebih panjang dan lebih banyak lapisan. Buka lapisannya satu per satu untuk melihat bagaimana representasi token diperkaya oleh konteks dari token lain.
 
 <TransformerInActionWidget>
-Tap **Next layer** to step through, or jump to any layer in the strip above the passage. **Previous-token** gives every word a copy of its predecessor. **Place in the scene** ties words to scene-locations. **Resolve pronouns** wires *her* to the astronaut. **Previous-token** (again) lets *blue* re-pull *her* with all the new context. **Find what verb acts on this** binds objects to their verbs. Tap **Predict** to see the top guesses for the next word.
+Tekan **Lapisan berikutnya** atau pilih lapisan di atas teks. Pada **Previous-token**, setiap kata mengambil informasi dari kata sebelumnya. Pada tahap pencarian lokasi, kata dihubungkan dengan tempat kejadian. Tahap pencarian acuan menghubungkan *her* dengan astronaut. Lapisan **Previous-token** berikutnya memungkinkan *blue* mengambil kembali informasi dari *her* yang sudah diperkaya. Tahap berikutnya menghubungkan objek dengan kata kerjanya. Tekan **Prediksi** untuk melihat tebakan teratas.
 </TransformerInActionWidget>
 
-The model never sees *Earth* spelled out. But by the last layer, *blue*'s representation says *a blue thing belonging to the astronaut on Mars, seen in the Martian sky*, and the embedding for *Earth* (a blue planet, home to humans, visible from other planets in our solar system) lines up almost exactly. That's where the prediction comes from.
+Dalam contoh yang disederhanakan ini, kata *Earth* tidak muncul di bagian masukan. Namun, representasi akhir *blue* sudah membawa konteks tentang benda biru yang dilihat astronaut di langit Mars. Informasi seperti itu bisa menaikkan kemungkinan kata yang sesuai dengan konteks, seperti *planet*. Tugas yang diperagakan adalah memprediksi token berikutnya dari representasi itu.
 
-## Large Language Models are Very Large
+## Mengapa Model Bahasa Besar Disebut Besar? {/* id: large-language-models-are-very-large */}
 
-The example we have in the playground above has 5 layers, with one attention head on each layer. Real transformers are much, much, much bigger. Most frontier models don't disclose their exact dimensions, but GPT-3 had 96 layers with 96 heads per layer, and the latest models are believed to be significantly larger.
+Simulasi di atas menggunakan lima lapisan attention dengan satu attention head di tiap lapisan. Transformer nyata bisa jauh lebih besar. GPT-3, misalnya, memiliki 96 lapisan dan 96 attention head per lapisan. Banyak model mutakhir tidak memublikasikan detail ukurannya.
 
-Modern LLMs also use embeddings with thousands of dimensions (12,288 for GPT-3). This provides enough space to encode complex things like "A blue thing that belongs to a human astronaut, seen by that astronaut in the sky of Mars, which is a planet in Earth's solar system".
+Model bahasa besar juga memakai embedding dengan ribuan dimensi. Dimensi model GPT-3 terbesar adalah 12.288. Representasi sebesar ini memberi ruang untuk menggabungkan berbagai ciri kontekstual, seperti jenis benda, siapa yang melihatnya, dan tempat benda itu terlihat.
 
-## Interpretability
+## Interpretabilitas {/* id: interpretability */}
 
-The examples given above have their representations written by hand rather than being generated by a real transformer. One of the weird things about real transformers is that we usually don't actually know what the intermediate representations of tokens mean, or even what a particular attention head or particular layer is trying to do. When we train a transformer, it isn't trying to produce layers, heads, or representations that make sense to humans. It is just trying to come up with representations that best help it complete its task, such as predicting the next word.
+Representasi pada simulasi tadi ditulis untuk menjelaskan konsep. Pada transformer nyata, arti representasi antara suatu token sering sulit dibaca. Fungsi suatu attention head atau lapisan juga belum tentu dapat dijelaskan dengan satu kalimat.
 
-Trying to understand the inner thought processes of transformers is an area of active research.
+Sasaran pelatihan adalah mempelajari representasi yang membantu model menyelesaikan tugas, misalnya memprediksi token berikutnya. Memahami bagaimana representasi tersebut mencapai hasil itu merupakan bagian dari penelitian interpretabilitas.
 
-## Inside One Transformer Layer
+## Di Dalam Satu Lapisan Transformer {/* id: inside-one-transformer-layer */}
 
-We said at the beginning that each layer of a transformer creates a new representation for each token by using attention to find relevant tokens, and combining information from those tokens with what we already know about that token.
+Setiap lapisan memperbarui representasi token. Attention membantu mengambil informasi dari token yang relevan. Lapisan lalu mengolah hasilnya bersama representasi token yang sudah ada.
 
-The playground below gives more detail on how exactly a single layer of a transformer does that. Tap each box to see a description of what it does and how it does it.
+Tekan tiap kotak di diagram berikut untuk melihat apa yang dikerjakan bagian itu dan bagaimana keluarannya diteruskan.
 
-(One transformer layer is sometimes also called a *transformer block*. The two names mean the same thing. We'll stick with "layer" because that's how people describe model size: "GPT-3 has 96 layers".)
+Satu lapisan juga sering disebut *transformer block*. Di sini, kita memakai istilah lapisan supaya konsisten dengan cara ukuran model biasanya dijelaskan.
 
 <TransformerBlockDiagramWidget>
-Tap any box, or hit Next Block to step through. The grey box is one transformer layer. A real model stacks many of these (GPT-3 stacks 96).
+Pilih kotak atau maju ke blok berikutnya. Area abu-abu menunjukkan satu lapisan transformer. Model sungguhan menumpuk banyak lapisan seperti ini. GPT-3 terbesar memakai 96 lapisan.
 </TransformerBlockDiagramWidget>
 
+## Gambaran Besar {/* id: the-big-picture */}
 
-## The Big Picture
+1. **Data dapat dinyatakan dengan angka** (<Ch slug="computation" />). Teks, gambar, dan suara bisa disimpan sebagai rangkaian angka.
+2. **Perbaikan bertahap membentuk hasil akhir** (<Ch slug="optimization" />). Gradient descent mencari nilai parameter melalui langkah-langkah kecil.
+3. **Jaringan saraf mempelajari pola** (<Ch slug="neurons" />). Susunan neuron dapat mewakili berbagai hubungan antara masukan dan keluaran.
+4. **Vektor membantu menggambarkan makna** (<Ch slug="vectors" />). Hal-hal serupa bisa punya representasi numerik yang serupa.
+5. **Embedding menempatkan kata di ruang vektor** (<Ch slug="embeddings" />). Jarak dan arah di ruang itu bisa menyatakan hubungan makna.
+6. **Prediksi mendorong model mempelajari konteks** (<Ch slug="next-word-prediction" />). Tata bahasa dan informasi tentang dunia membantu menentukan kelanjutan teks.
+7. **Attention menghubungkan token yang relevan** (<Ch slug="attention" />). Setiap token bisa mengambil informasi dari token lain.
+8. **Positional encoding memberi informasi urutan** (<Ch slug="positions" />). Informasi itu membantu model membedakan "dog bit man" dan "man bit dog".
+9. **Transformer menggabungkan semua bagian ini** untuk menghasilkan representasi yang bisa dipakai memprediksi kelanjutan teks.
 
-We've come a long way:
+Arsitektur yang sama dalam skala lebih besar mendasari banyak asisten AI modern.
 
-1. **Everything is numbers** (<Ch slug="computation" />): text, images, sound, all just lists of numbers.
-2. **Small improvements add up** (<Ch slug="optimization" />): gradient descent finds good solutions step by step.
-3. **Neural networks learn patterns** (<Ch slug="neurons" />): layers of neurons can learn anything.
-4. **Vectors capture meaning** (<Ch slug="vectors" />): similar things end up with similar numbers.
-5. **Embeddings give words geometry** (<Ch slug="embeddings" />): words live in a space where closeness equals similarity.
-6. **Prediction requires understanding** (<Ch slug="next-word-prediction" />): to guess the next word, you have to *get* the sentence.
-7. **Attention lets words talk** (<Ch slug="attention" />): each word chooses which others to listen to.
-8. **Position encoding adds order** (<Ch slug="positions" />): so "dog bit man" isn't the same as "man bit dog".
-9. **The transformer wires it all together** (this chapter): and meaning emerges from prediction.
+## Dari Transformer ke Chatbot {/* id: but-it-isnt-a-chatbot-yet */}
 
-This same architecture, scaled up enormously, is the engine inside ChatGPT, Claude, and Gemini.
+Jika transformer hanya dilatih untuk melanjutkan teks, pertanyaan pengguna bisa saja diteruskan dengan daftar pertanyaan lain, seperti halaman indeks forum. Agar jawaban yang membantu lebih sering muncul, model perlu dilatih dan ditempatkan dalam sistem yang mengatur percakapan.
 
-## But It Isn't a Chatbot Yet
+1. **Post-training** (<Ch slug="post-training" />) mengarahkan model agar jawaban yang berguna lebih mungkin dipilih.
+2. **Percakapan** (<Ch slug="conversations" />) mengubah pertukaran pesan menjadi satu rangkaian teks yang dapat dilanjutkan model.
+3. **Penalaran** (<Ch slug="reasoning" />) memberi ruang untuk menghasilkan langkah antara sebelum menjawab.
+4. **Agen** (<Ch slug="agents" />) menghubungkan model dengan program yang menjalankan tool.
 
-Train a transformer on the whole internet, type in a question, and you might not get an answer. You might get a list of other people's questions, as if yours were one line in a forum's index page. A transformer has only ever learned to continue text. Nobody has told it that it's supposed to be helping you.
-
-Getting from here to the assistant you actually talk to is the next part of this tutorial:
-
-1. **Post-training** (<Ch slug="post-training" />): a second, much smaller round of training that makes the helpful completion the likely one.
-2. **Conversations** (<Ch slug="conversations" />): how a back-and-forth chat becomes one long document the model can continue.
-3. **Reasoning** (<Ch slug="reasoning" />): why a model that writes out its working before it answers gets dramatically better.
-4. **Agents** (<Ch slug="agents" />): how a model wrapped in a program can run tools and get things done.
-
-All four are built on the transformer you now understand.
+Keempatnya memakai transformer yang telah kita pelajari.
 
 <TryItInPyTorch notebook="transformers">
-Build a complete transformer from scratch in PyTorch. Train one on simple patterns, visualize what the attention heads learn, then train a bigger one on real stories and experiment with temperature and generation.
+Bangun transformer dari awal di PyTorch. Latih model pada pola sederhana dan visualisasikan apa yang dipelajari attention head. Setelah itu, latih model yang lebih besar pada kumpulan cerita dan coba pengaturan temperature saat menghasilkan teks.
 </TryItInPyTorch>

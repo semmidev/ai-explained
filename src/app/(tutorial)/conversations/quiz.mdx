@@ -1,67 +1,67 @@
 <Quiz slug="conversations">
 
 <Question>
-The system prompt is:
+system prompt adalah:
 
-<Choice>A separate model that supervises the main one</Choice>
-<Choice>A set of hard constraints enforced from outside</Choice>
-<Choice correct>A hidden message added to the conversation</Choice>
-<Choice>A list of weights loaded before the conversation starts</Choice>
+<Choice>Sebuah model terpisah yang mengawasi utama</Choice>
+<Choice>Satu set batasan keras yang dipaksakan dari luar</Choice>
+<Choice correct>Sebuah pesan tersembunyi ditambahkan ke percakapan</Choice>
+<Choice>Daftar beban dimuat sebelum percakapan dimulai</Choice>
 
 <Feedback>
-Underneath a chat interface there is one document with role markers in it. The system prompt is text at the top of that document. That is why it works, since the model is completing the document and everything in it shapes what comes next, and also why it is not a hard guarantee.
+Di bawah antarmuka percakapan ada satu dokumen dengan penanda peran di dalamnya. system prompt adalah teks di bagian atas dokumen itu. Itulah mengapa ini bekerja, karena model melengkapi dokumen dan segala sesuatu di dalamnya membentuk apa yang akan terjadi selanjutnya, dan juga mengapa itu bukan jaminan yang sulit.
 </Feedback>
 </Question>
 
 <Question>
-What does a model see when you send it a message in a chat?
+Apa model melihat ketika kamu mengirimkannya pesan dalam percakapan?
 
-<Choice>Your message on its own, with the earlier ones summarised</Choice>
-<Choice>A list of messages, each kept separate from the others</Choice>
-<Choice correct>One piece of text, with markers saying who said what</Choice>
-<Choice>Your message, plus a memory of the conversation so far</Choice>
+<Choice>Pesan kamu sendiri, dengan yang sebelumnya dirangkum</Choice>
+<Choice>Daftar pesan, masing-masing tetap terpisah dari yang lain</Choice>
+<Choice correct>Sepotong teks, dengan penanda mengatakan siapa yang mengatakan apa</Choice>
+<Choice>Pesan kamu, ditambah memori percakapan sejauh ini</Choice>
 
 <Feedback>
-There are no turns inside the model. The whole conversation is written out as one stream of tokens, with markers like an opening and closing tag around each message, and the model completes it. Those markers are real tokens in its vocabulary, not punctuation it has to interpret.
+Tidak ada perubahan dalam model. Seluruh percakapan ditulis sebagai salah satu aliran token, dengan penanda seperti sebuah tag pembukaan dan penutup di sekitar setiap pesan, dan model melengkapinya. Penanda tersebut adalah nyata token dalam kosakatanya, bukan tanda baca yang harus ditafsirkan.
 </Feedback>
 </Question>
 
 <Question>
-Why does the whole conversation get sent again on every turn?
+Mengapa seluruh percakapan bisa dikirim lagi pada setiap gilirannya?
 
-<Choice>To let the model check that nothing has been edited</Choice>
-<Choice correct>The model keeps nothing, so it has to be told again</Choice>
-<Choice>Because each turn is handled by a different copy of the model</Choice>
-<Choice>To give the model more time to think about the reply</Choice>
+<Choice>Untuk membiarkan pemeriksaan model bahwa tidak ada yang telah disunting</Choice>
+<Choice correct>Model tidak menyimpan apa-apa, sehingga harus diberitahu lagi</Choice>
+<Choice>Karena setiap belokan ditangani oleh salinan model yang berbeda</Choice>
+<Choice>Untuk memberikan model lebih banyak waktu untuk berpikir tentang balasan</Choice>
 
 <Feedback>
-The model is run fresh every time. It has no memory of the previous turn, and its only knowledge of its past self is the messages we hand back to it. That is why the prompt gets longer as a conversation goes on, and why a question like "how big is it?" only works when the earlier messages explaining what "it" is are still in there.
+Model berjalan segar setiap kali. tidak memiliki memori dari putaran sebelumnya, dan hanya pengetahuan masa lalu diri adalah pesan yang kita berikan kembali kepadanya. itulah sebabnya prompt mendapatkan lebih lama sebagai percakapan berlangsung, dan mengapa pertanyaan seperti "how big is it?" Hanya bekerja ketika pesan-pesan sebelumnya menjelaskan apa "it" Masih ada di dalam sana.
 </Feedback>
 </Question>
 
 <Question>
-Re-reading the whole conversation before every reply sounds wasteful. Why is it not?
+Membaca ulang seluruh percakapan sebelum setiap jawaban terdengar boros.
 
-<Choice>The conversation is summarised down before it is sent</Choice>
-<Choice>Only the most recent few messages are actually read</Choice>
-<Choice>The model skims the earlier text rather than reading it</Choice>
-<Choice correct>The work done on text it has already seen can be cached</Choice>
+<Choice>Percakapan dirangkum sebelum dikirim</Choice>
+<Choice>Hanya beberapa pesan terbaru yang benar-benar dibaca</Choice>
+<Choice>Modelnya lebih baik daripada membaca teks sebelumnya</Choice>
+<Choice correct>Pekerjaan yang dilakukan pada teks itu telah terlihat dapat dicache</Choice>
 
 <Feedback>
-Nothing is skipped or shortened: the model really does read the whole thing. What saves the work is that the attention vectors for the earlier part of the conversation are the same as they were last turn, so they can be kept and reused rather than recomputed.
+Tidak ada yang dilewati atau dipendekkan: model benar-benar membaca keseluruhannya. Apa yang menyelamatkan pekerjaan adalah bahwa vektor attention untuk bagian sebelumnya dari percakapan adalah sama seperti saat terakhir mereka, sehingga mereka dapat disimpan dan digunakan kembali daripada dikembalikan.
 </Feedback>
 </Question>
 
 <Question>
-What does the harness do?
+Apa yang harness lakukan?
 
-<Choice correct>Wraps your message into a prompt and shows the reply</Choice>
-<Choice>Decides which word the model should write next</Choice>
-<Choice>Trains the model on each conversation it handles</Choice>
-<Choice>Checks the model's answers for mistakes before you see them</Choice>
+<Choice correct>Bungkus pesan kamu ke dalam prompt dan tampilkan jawabannya</Choice>
+<Choice>Tentukan kata apa yang harus ditulis model berikutnya</Choice>
+<Choice>Melatih model pada setiap percakapan menangani</Choice>
+<Choice>Memeriksa jawaban model untuk kesalahan sebelum kamu melihat mereka</Choice>
 
 <Feedback>
-The harness is the program the model runs inside. It writes the prompt, which is your message wrapped in markers saying who is speaking, asks the model for a completion, and turns that completion into the chat message you see. It does none of the predicting. That part is entirely the model, and the harness never looks inside it.
+The harness adalah program model berjalan di dalam. Ini menulis prompt, yang pesan kamu dibungkus dalam penanda mengatakan siapa yang berbicara, meminta model untuk completion, dan ternyata completion ke dalam pesan percakapan yang kamu lihat. tidak ada dari prediksi. bagian itu sepenuhnya model, dan harness tidak pernah melihat ke dalamnya.
 </Feedback>
 </Question>
 

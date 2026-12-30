@@ -1,18 +1,19 @@
 ---
 term: layer
-aliases: [layers]
+aliases: [layers, lapisan]
+short: "Satu tahap pengolahan data dalam jaringan saraf."
 firstAppearance: neurons
 ---
 
-A **layer** is a group of neurons that all process the same inputs at the same time, whose outputs become the inputs of the next layer.
+Sebuah **lapis** adalah sekelompok neuron yang semua proses input yang sama pada waktu yang sama, yang keluaran menjadi masukan dari lapis berikutnya.
 
-Each layer combines the previous layer's outputs into something more complex. Early layers detect simple patterns (edges, colours); deeper layers combine those into parts (eyes, ears); the deepest layers combine those into whole concepts (cat, dog). Depth is what lets neural networks learn complex things.
+Setiap lapisan menggabungkan keluaran lapisan sebelumnya menjadi sesuatu yang lebih kompleks. lapisan awal mendeteksi pola sederhana (tepi, warna); lapisan yang lebih dalam menggabungkannya ke bagian-bagian (mata, telinga); lapisan terdalam menggabungkannya menjadi seluruh konsep (kucing, anjing).
 
-Some examples:
+Beberapa contoh:
 
-- **One layer** — inputs → one row of neurons → output. Limited to simple problems; famously, a single layer can't solve XOR.
-- **Two layers** — the minimum needed to solve XOR. The first layer computes intermediate facts; the second combines them into the answer.
-- **Modern image classifiers** — typically 50 to 150 layers, each detecting progressively higher-level features.
-- **GPT-3** — 96 layers; frontier language models have even more.
+- **Satu lapis** adalah masukan → satu baris neuron → keluaran. Terbatas pada masalah sederhana; yang terkenal, lapisan tunggal tidak dapat memecahkan XOR.
+- **Dua lapis** 0) minimum yang dibutuhkan untuk memecahkan XOR. Lapisan pertama menghitung fakta menengah; yang kedua menggabungkannya ke dalam jawabannya.
+- **Pemgolong gambar modern** biasanya 50 sampai 150 lapisan, masing-masing mendeteksi fitur tingkat tinggi secara progresif.
+- **GPT-3** 96 lapis; model bahasa perbatasan memiliki lebih banyak lagi.
 
-[Backpropagation](/glossary#backpropagation) is what makes training every layer practical — it flows the error signal backward through every layer so every weight gets a gradient.
+[Backpropagation](/glossary#backpropagation) adalah apa yang membuat pelatihan setiap lapisan praktis mengalir sinyal kesalahan mundur melalui setiap lapisan sehingga setiap berat mendapatkan gradien.

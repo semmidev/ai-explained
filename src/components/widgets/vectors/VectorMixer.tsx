@@ -34,7 +34,7 @@ const RECIPES: Recipe[] = [
     modifiers: [/* big */ 0.4, /* scary */ 0.4, /* hairy */ 0.1, /* cuddly */ -0.3, /* fast */ 0.1, /* fat */ 0],
   },
   {
-    label: "Tiny Eagle",
+    label: "Elang Mungil",
     baseIdx: 4, // Eagle
     modifiers: [/* big */ -0.3, /* scary */ -0.3, /* hairy */ 0.2, /* cuddly */ 0.3, /* fast */ 0, /* fat */ 0],
   },
@@ -62,7 +62,7 @@ function SimilarityRanking({ unitVec }: { unitVec: number[] }) {
   return (
     <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] overflow-hidden">
       <div className="py-2 px-3 text-[10px] font-bold uppercase tracking-widest text-muted border-b border-foreground/10 bg-foreground/[0.02]">
-        Closest match
+        Cocok closest
       </div>
       {ranked.slice(0, 5).map(({ animal, similarity }, i) => {
         const { color } = itemSimilarityLabel(similarity);
@@ -137,10 +137,10 @@ function BlendTab() {
   return (
     <div>
       <p className="text-sm text-muted mb-3">
-        Pick two animals and blend their vectors. The result is normalized back to a unit vector. Check the similarity ranking to see which animal the blend is closest to.
+        Pilih dua hewan dan gabungkan vektor mereka. Hasilnya dinormalkan kembali ke satuan vektor. Periksa peringkat kesamaan untuk melihat hewan mana yang paling dekat dengan campurannya.
       </p>
       <div className="space-y-2 mb-3">
-        <AnimalSelector label="Animal A" selectedIdx={idxA} onSelect={setIdxA} color="#3b82f6" />
+        <AnimalSelector label="Hewan A" selectedIdx={idxA} onSelect={setIdxA} color="#3b82f6" />
         <AnimalSelector label="Animal B" selectedIdx={idxB} onSelect={setIdxB} color="#f59e0b" />
       </div>
       <SliderControl
@@ -149,7 +149,7 @@ function BlendTab() {
             <span style={{ color: "#3b82f6" }}>{animalA.emoji}</span>
             {" / "}
             <span style={{ color: "#f59e0b" }}>{animalB.emoji}</span>
-            {" blend"}
+            {" campuran"}
           </span>
         }
         value={blend}
@@ -188,7 +188,7 @@ function BlendTab() {
           properties={PROPS}
           values={blendedUnit}
           barColor="#8b5cf6"
-          label="result"
+          label="hasil"
           labelColor="#8b5cf6"
           footer={`magnitude before normalizing: ${mag.toFixed(2)}`}
         />
@@ -228,13 +228,13 @@ function RecipeTab() {
   return (
     <div>
       <p className="text-sm text-muted mb-3">
-        Pick a base animal, then use the sliders to add or subtract properties. The result is clamped to positive values and normalized. Try a preset recipe, or invent your own creature.
+        Pilih hewan dasar, lalu gunakan penggeser untuk menambah atau mengurangi properti. Hasilnya dijepit ke nilai positif dan dinormalkan. Coba resep preset, atau ciptakan makhluk kamu sendiri.
       </p>
       <div className="mb-3">
-        <AnimalSelector label="Base animal" selectedIdx={baseIdx} onSelect={(i) => { setBaseIdx(i); setRecipeName(""); }} color="#3b82f6" />
+        <AnimalSelector label="Dasar binatang" selectedIdx={baseIdx} onSelect={(i) => { setBaseIdx(i); setRecipeName(""); }} color="#3b82f6" />
       </div>
       <div className="flex flex-wrap gap-1 mb-3">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted self-center mr-1">Presets:</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-muted self-center mr-1">Preset:</span>
         {RECIPES.map((recipe) => (
           <button
             key={recipe.label}
@@ -252,10 +252,10 @@ function RecipeTab() {
           onClick={handleReset}
           className="rounded-md px-2 py-0.5 text-[11px] font-medium bg-foreground/5 text-muted hover:bg-foreground/10 transition-colors"
         >
-          Clear
+          Hapus
         </button>
       </div>
-      <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-2">Modifications to add</div>
+      <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-2">Modifikasi untuk ditambahkan</div>
       <div className="space-y-1 mb-3">
         {PROPS.map((prop, i) => (
           <SliderControl
@@ -286,7 +286,7 @@ function RecipeTab() {
           properties={PROPS}
           values={base.values}
           barColor="#3b82f6"
-          label="base"
+          label="dasar"
           labelColor="#3b82f6"
         />
         <VectorCard
@@ -297,7 +297,7 @@ function RecipeTab() {
           values={modifiers}
           signed
           signedMax={0.5}
-          label="add"
+          label="tambah"
           labelColor="#f59e0b"
         />
         <VectorCard
@@ -307,7 +307,7 @@ function RecipeTab() {
           properties={PROPS}
           values={allZero ? PROPS.map(() => 0) : result}
           barColor="#8b5cf6"
-          label="result"
+          label="hasil"
           labelColor="#8b5cf6"
         />
       </div>
@@ -338,8 +338,8 @@ export function VectorMixer() {
 
   return (
     <WidgetContainer
-      title="Combining Vectors"
-      description="Add vectors together to create new ones"
+      title="Penggabungan Vektor"
+      description="Tambahkan vektor bersama untuk membuat yang baru"
       onReset={handleReset}
     >
       <WidgetTabs tabs={TABS} activeTab={tab} onTabChange={setTab} />

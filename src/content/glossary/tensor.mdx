@@ -1,23 +1,24 @@
 ---
 term: tensor
 aliases: [tensors]
+short: "Susunan angka dengan sejumlah sumbu. Skalar, vektor, dan matriks adalah contoh tensor."
 firstAppearance: computation
 ---
 
-A **tensor** is a generalisation of vectors and matrices to arbitrarily shaped blocks of numbers.
+**tensor** adalah sebuah generalisasi dari vektor dan matriks ke blok berbentuk sewenang-wenang angka.
 
-An N-dimensional vector has N numbers in it — its **shape** is `(N,)`. An N × M matrix has N × M numbers laid out in a grid of rows and columns — shape `(N, M)`. A tensor generalises both: its shape can have any number of values — `(N, M, K)`, `(N, M, K, J)`, and so on — describing how big the tensor is along each axis.
+Sebuah vektor N-dimensi memiliki nomor N di dalamnya **bentuk** adalah `(N,)`Sebuah N × M matriks memiliki N × M angka ditata dalam grid baris dan kolom bentuk ı `(N, M)`Sebuah generalise tensor baik: bentuknya dapat memiliki nilai-nilai yang banyak `(N, M, K)`, `(N, M, K, J)`, dan seterusnya menggambarkan seberapa besar tensor sepanjang setiap sumbu.
 
-The **shape** notation comes from numpy and PyTorch: a vector might have shape `(768,)`, a transformer's weight matrix might have shape `(768, 768)`, and a batch of images might have shape `(32, 3, 224, 224)`.
+The **bentuk** notasi berasal dari numpy dan PyTorch: sebuah vektor mungkin memiliki bentuk `(768,)`, a transformer's berat matriks mungkin memiliki bentuk `(768, 768)`, dan batch gambar mungkin memiliki bentuk `(32, 3, 224, 224)`.
 
-In popular usage, "tensor" often just means "a matrix stored in GPU memory" — because most tensors inside a neural network actually are matrices, and what distinguishes them from regular matrices in your code is that they live on the GPU.
+Dalam penggunaan populer, "tensor" sering hanya berarti "a matrix stored in GPU memory" Karena kebanyakan tensor di dalam jaringan saraf sebenarnya adalah matriks, dan apa yang membedakan mereka dari matriks biasa dalam kode kamu adalah bahwa mereka hidup di GPU.
 
-Some examples:
+Beberapa contoh:
 
-- **`5`** — shape `()`. A single number; the smallest possible tensor.
-- **`[1, 2, 3]`** — shape `(3,)`. A 3-dimensional vector.
-- **A black-and-white photo** — shape `(height, width)`. A matrix.
-- **A colour photo** — shape `(height, width, 3)`. The extra axis holds the three colour channels.
-- **A batch of 32 colour photos** — shape `(32, height, width, 3)`. 32 photos arranged so the model can process them all at once.
+- **`5`** bentuk `()`. angka tunggal; kemungkinan tensor terkecil.
+- **`[1, 2, 3]`** bentuk `(3,)`. , vektor 3 dimensi.
+- **Foto hitam-putih** RlXZ `(height, width)`.
+- **Foto warna** bentuk `(height, width, 3)`. Sumbu tambahan memegang tiga saluran warna.
+- **Sejumlah 32 foto warna** bentuk `(32, height, width, 3)`. 32 foto diatur sehingga model dapat memproses mereka semua sekaligus.
 
-"Tensor" sounds fancy but in practice it just means "a block of numbers with a given shape, stored on the GPU".
+"Tensor" terdengar mewah tapi dalam praktek itu hanya berarti "a block of numbers with a given shape, stored on the GPU".

@@ -127,7 +127,7 @@ function Graph({
       <line x1={SVG_WIDTH - 85} y1={26} x2={SVG_WIDTH - 65} y2={26}
         stroke="var(--color-accent)" strokeWidth="2" />
       <text x={SVG_WIDTH - 62} y={29} fontSize="9" fill="currentColor" opacity={0.5}>
-        Yours
+        Milikmu
       </text>
     </svg>
   );
@@ -159,7 +159,7 @@ export function ModelComparison() {
 
   return (
     <WidgetContainer
-      title="Text vs. Sliders: Why Representation Matters"
+      title="Teks vs sliders: Mengapa Mewakili Penting"
       description={`Match the dashed target line: ${formatFn(TARGET_A, TARGET_B)}`}
       onReset={reset}
     >
@@ -167,7 +167,7 @@ export function ModelComparison() {
         {/* ── Text mode ── */}
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-foreground">
-            Edit text (non-smooth)
+            Sunting teks (tanpa-smooth)
           </span>
 
           <input
@@ -183,7 +183,7 @@ export function ModelComparison() {
               <>
                 <span>{formatFn(parsed.a, parsed.b)}</span>
                 <span className="ml-auto">
-                  Error:{" "}
+                  Galat:{" "}
                   <span className="font-mono font-bold text-foreground">
                     {textError!.toFixed(2)}
                   </span>
@@ -191,13 +191,13 @@ export function ModelComparison() {
               </>
             ) : (
               <span className="text-[var(--color-error)]">
-                Can&apos;t parse &mdash; try &ldquo;times 3 minus 1&rdquo;
+                Tidak dapat menguraikan “times 3 minus 1”
               </span>
             )}
           </div>
 
           {textError !== null && textError < 0.05 && (
-            <span className="text-xs font-bold text-success">Matched!</span>
+            <span className="text-xs font-bold text-success">Cocok!</span>
           )}
 
           <Graph
@@ -210,12 +210,12 @@ export function ModelComparison() {
         {/* ── Slider mode ── */}
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-foreground">
-            Drag sliders (smooth)
+            Seret penggeser (smooth)
           </span>
 
           <div className="flex flex-col gap-2 rounded-md border border-border bg-white px-3 py-2.5 dark:bg-gray-900">
             <label className="flex items-center gap-2 text-xs text-muted">
-              <span className="w-14 shrink-0 font-medium">Multiply</span>
+              <span className="w-14 shrink-0 font-medium">Kalikan</span>
               <input
                 type="range"
                 min={-5}
@@ -230,7 +230,7 @@ export function ModelComparison() {
               </span>
             </label>
             <label className="flex items-center gap-2 text-xs text-muted">
-              <span className="w-14 shrink-0 font-medium">Add</span>
+              <span className="w-14 shrink-0 font-medium">Tambah</span>
               <input
                 type="range"
                 min={-5}
@@ -249,7 +249,7 @@ export function ModelComparison() {
           <div className="flex items-center gap-2 text-xs text-muted min-h-[20px]">
             <span>{formatFn(sliderA, sliderB, 1)}</span>
             <span className="ml-auto">
-              Error:{" "}
+              Galat:{" "}
               <span className="font-mono font-bold text-foreground">
                 {sliderError.toFixed(2)}
               </span>
@@ -257,7 +257,7 @@ export function ModelComparison() {
           </div>
 
           {sliderError < 0.05 && (
-            <span className="text-xs font-bold text-success">Matched!</span>
+            <span className="text-xs font-bold text-success">Cocok!</span>
           )}
 
           <Graph currentA={sliderA} currentB={sliderB} valid={true} />

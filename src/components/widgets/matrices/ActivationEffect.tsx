@@ -95,12 +95,12 @@ function interpolatePolygon(
 const PRESETS = [
   { label: "Identity", w: [1, 0, 0, 1] as const, bias: [0, 0] as const },
   {
-    label: "Stretch 3\u00d7",
+    label: "Regretch 3\\u00d7",
     w: [3, 0, 0, 3] as const,
     bias: [0, 0] as const,
   },
   {
-    label: "Spin & grow",
+    label: "Spin & tumbuh",
     w: [0, -3, 3, 0] as const,
     bias: [0, 0] as const,
   },
@@ -111,7 +111,7 @@ const PRESETS = [
     bias: [-1, 0.5] as const,
   },
   {
-    label: "Squish flat",
+    label: "* Squish datar *",
     w: [4, 0, 0, 0.3] as const,
     bias: [0, 0] as const,
   },
@@ -215,7 +215,7 @@ function SigmoidCurve() {
       </text>
       {/* Title */}
       <text x={SIG_W / 2} y={SIG_H - 1} fontSize={10} fill="#6b7280" textAnchor="middle">
-        sigmoid(x)
+        sigmoid Allah)
       </text>
     </svg>
   );
@@ -602,14 +602,14 @@ export function ActivationEffect() {
 
   return (
     <WidgetContainer
-      title="The Effect of Activation Functions"
-      description="Applies sigmoid(matrix * input + bias) to every point. The 0-1 box shows the sigmoid's output range."
+      title="Pengaruh Fungsi Aktivasi"
+      description="Kotak 0-1 menunjukkan jangkauan keluaran sigmoidatrix * masukan + bias)."
       onReset={handleReset}
     >
       {/* Top row: shape selector + sigmoid curve */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-muted">Shape:</span>
+          <span className="text-xs font-medium text-muted">Bentuk:</span>
           {SHAPE_OPTIONS.map((s) => (
             <button
               key={s.id}
@@ -652,7 +652,7 @@ export function ActivationEffect() {
       {/* Sliders */}
       <div className="mx-auto mt-4 grid max-w-md grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <div className="text-xs font-medium text-muted">Weights</div>
+          <div className="text-xs font-medium text-muted">Beban</div>
           <SliderRow label="a" value={a} onChange={setA} color="#ef4444" />
           <SliderRow label="b" value={b} onChange={setB} color="#22c55e" />
           <SliderRow label="c" value={c} onChange={setC} color="#3b82f6" />
@@ -678,7 +678,7 @@ export function ActivationEffect() {
       {/* Presets */}
       <div className="mt-4 flex flex-wrap gap-2">
         <span className="self-center text-xs font-medium text-muted">
-          Try:
+          Coba:
         </span>
         {PRESETS.map((preset) => (
           <button

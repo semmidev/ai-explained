@@ -41,7 +41,7 @@ function WidgetSlot({
     <Suspense
       fallback={
         <div className="my-8 flex items-center justify-center rounded-xl border border-dashed border-border p-12 text-sm text-muted">
-          Loading widget...
+          Memuat widget...
         </div>
       }
     >
@@ -58,7 +58,7 @@ export function TransformerBlockDiagramWidget({
   children?: React.ReactNode;
 }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Jelajahi">
       <TransformerBlockDiagram />
     </WidgetSlot>
   );
@@ -70,7 +70,7 @@ export function TransformerInActionWidget({
   children?: React.ReactNode;
 }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Jelajahi">
       <TransformerInAction />
     </WidgetSlot>
   );
@@ -82,7 +82,7 @@ export function TransformerOverviewWidget({
   children?: React.ReactNode;
 }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Jelajahi">
       <TransformerOverview />
     </WidgetSlot>
   );

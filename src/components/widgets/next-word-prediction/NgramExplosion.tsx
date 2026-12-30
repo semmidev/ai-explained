@@ -6,9 +6,9 @@ import { SliderControl } from "../shared/SliderControl";
 
 const COMPARISONS = [
   { label: "Words in a book", exponent: 5 },
-  { label: "Words on Wikipedia", exponent: 9 },
-  { label: "Words on the internet", exponent: 13 },
-  { label: "Atoms in the observable universe", exponent: 80 },
+  { label: "Kata-kata di Wikipedia", exponent: 9 },
+  { label: "Kata-kata di internet", exponent: 13 },
+  { label: "Atom di alam semesta diamati", exponent: 80 },
 ];
 
 export function NgramExplosion() {
@@ -37,13 +37,13 @@ export function NgramExplosion() {
 
   return (
     <WidgetContainer
-      title="N-gram Context Explosion"
-      description="How many possible contexts exist for a given n-gram size?"
+      title="N-gram Ledakan Konteks"
+      description="Berapa banyak kemungkinan konteks yang ada untuk ukuran n-gram yang diberikan?"
       onReset={resetState}
     >
       <div className="space-y-4">
         <SliderControl
-          label="Context size (n)"
+          label="Ukuran konteks (n)"
           value={contextSize}
           min={1}
           max={10}
@@ -53,7 +53,7 @@ export function NgramExplosion() {
         />
 
         <SliderControl
-          label="Vocabulary size"
+          label="Ukuran vocabulary"
           value={vocabSize}
           min={100}
           max={100000}
@@ -67,7 +67,7 @@ export function NgramExplosion() {
           <div className="mb-1 text-xs text-muted">
             <span className="font-mono">{vocabSize.toLocaleString()}</span>
             <sup className="font-mono text-[10px] sm:text-[9px]">{contextSize}</sup>
-            {" "}= possible contexts
+            {" "}= kemungkinan konteks
           </div>
           <div
             className="font-mono text-3xl font-bold transition-colors duration-300"
@@ -79,11 +79,11 @@ export function NgramExplosion() {
               exactSmall.toLocaleString()
             ) : (
               <>
-                {mantissa} &times; 10<sup>{exponent.toLocaleString()}</sup>
+                {mantissa} × 10<sup>{exponent.toLocaleString()}</sup>
               </>
             )}
           </div>
-          <div className="mt-1 text-xs text-muted">unique {contextSize}-word contexts</div>
+          <div className="mt-1 text-xs text-muted">unik {contextSize}konteks -word</div>
         </div>
 
         {/* Comparison bars */}
@@ -111,8 +111,8 @@ export function NgramExplosion() {
 
         {exceedsText && (
           <div className="rounded-lg bg-error/10 px-4 py-3 text-center text-sm font-medium text-error">
-            There isn&apos;t enough text in the world to have seen every{" "}
-            {contextSize}-word combination. We need a smarter approach.
+            Tidak ada cukup teks di dunia untuk melihat setiap{" "}
+            {contextSize}Kita perlu pendekatan yang lebih cerdas.
           </div>
         )}
       </div>

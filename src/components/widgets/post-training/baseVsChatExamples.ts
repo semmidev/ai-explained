@@ -27,7 +27,7 @@ export interface CompletionExample {
 export const completionExamples: CompletionExample[] = [
   {
     id: "more-questions",
-    label: "It asks more questions",
+    label: "Ia mengajukan lebih banyak pertanyaan",
     prompt: "How do I stop my sourdough starter from going mouldy?",
     sideways: `
 How often should I feed my starter?
@@ -41,7 +41,7 @@ Browse all 47 questions in our Baking forum →`,
   },
   {
     id: "both-sides",
-    label: "It writes your side too",
+    label: "Itu menulis sisi kamu juga",
     prompt: "Can you recommend a book about the Apollo programme?",
     sideways: `
 A Man on the Moon by Andrew Chaikin is the one most people start with.
@@ -59,7 +59,7 @@ Team Moon by Catherine Thimmesh is aimed at that age and is very good on the`,
   },
   {
     id: "no-stopping",
-    label: "It doesn't stop",
+    label: "Ini tidak berhenti",
     prompt: "What is the tallest mountain in the world?",
     sideways: `
 Mount Everest, at 8,849 m, on the border between Nepal and China.
@@ -77,7 +77,7 @@ Posted in Geography, Lists. Older post: The 10 deepest lakes on Earth →`,
   },
   {
     id: "any-voice",
-    label: "It copies whoever wrote the page",
+    label: "Ia menyalin siapa pun yang menulis halaman",
     prompt: "Is it safe to reheat rice?",
     sideways: `
 Yeah, rice is fine, I reheat mine two or three times and I've never had a problem.

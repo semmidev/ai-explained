@@ -1,25 +1,26 @@
 ---
 term: vocabulary
-aliases: [vocabularies]
+aliases: [vocabularies, kosakata]
+short: "Himpunan token yang dapat dikenali atau dihasilkan oleh model."
 firstAppearance: embeddings
 ---
 
-A **vocabulary** is the set of tokens a tokeniser can output.
+**kosa kata** adalah kumpulan dari token sebuah tokeniser dapat keluar.
 
-You might imagine the vocabulary as just *all the words* — but that doesn't work. There are too many words in English alone, and the model also needs to handle misspelled words, made-up names, French, Chinese, Python code, emoji, and ASCII art. Putting every possible word from every possible context into the vocabulary would mean millions of entries, and the model would need to learn an embedding for each one — there isn't enough training data to figure out what every rare word means.
+Kamu mungkin membayangkan kosa kata sebagai hanya *semua kata-kata* Ada terlalu banyak kata dalam bahasa Inggris saja, dan model juga perlu menangani kata-kata yang salah eja, nama buatan, Prancis, kode Python, emoji, dan seni ASCII embedding untuk setiap orang tidak ada cukup pelatihan data untuk mencari tahu apa setiap kata langka berarti.
 
-So tokenisers break text into smaller pieces instead. Common words still get their own token, but rare or unfamiliar words get split into fragments (`-ing`, `super-`, individual characters) that the model already knows. Any word — even one the tokeniser has never seen — can be assembled from pieces.
+Jadi penoton memecah teks menjadi potongan-potongan yang lebih kecil sebagai gantinya. kata-kata umum masih mendapatkan mereka sendiri token, tapi langka atau kata-kata asing bisa terpecah menjadi fragmen (`-ing`, `super-`Setiap kata yang bahkan satu tokeniser belum pernah melihat dapat dikumpulkan dari potongan.
 
-This sets up a tradeoff:
+Hal ini mengatur tradeoff:
 
-- **A bigger vocabulary** — common words and patterns get represented as single tokens, so sequences are shorter and the model processes text faster. But the embedding layer needs more parameters, and rare tokens may not appear in training data often enough for the model to learn good embeddings for them.
-- **A smaller vocabulary** — fewer parameters, and every token gets seen often during training. But common words get split into multiple tokens, so sequences are longer and the model has to do more work.
+- **Sebuah kosakata yang lebih besar** Kata-kata dan pola yang umum diwakili sebagai tunggal token, jadi urutan pendek dan model proses teks lebih cepat. tapi embedding layer needs more parameters, and range token mungkin tidak muncul dalam data pelatihan yang cukup sering untuk model untuk belajar baik embedding untuk mereka.
+- **Sebuah kosakata yang lebih kecil** Lebih sedikit parameter, dan setiap token sering terlihat selama pelatihan. tapi kata-kata biasa dibagi menjadi beberapa token, jadi urutan lebih panjang dan model harus melakukan lebih banyak pekerjaan.
 
-Some examples:
+Beberapa contoh:
 
-- **GPT-2** — 50 257 tokens, optimised for English text.
-- **GPT-3** — 50 257 tokens (same tokeniser as GPT-2).
-- **GPT-4** — about 100 000 tokens, with much better handling of code and non-English languages.
-- **Llama 3** — 128 000 tokens, optimised across many languages.
+- **GPT-2** 50 257 token, dioptimalkan untuk teks Inggris.
+- **GPT-3** 50 257 token (penanda sama seperti GPT-2).
+- **GPT-4** sekitar 100 000 token, dengan penanganan kode yang lebih baik dan bahasa non-Inggris.
+- **Llama 3** 128 000 token, dioptimalkan dalam banyak bahasa.
 
-Every token in the vocabulary has its own row in the embedding layer's weight matrix — that's how the model turns a token into a vector it can do math on.
+Setiap token dalam kamus memiliki baris sendiri di lapisan embedding matriks berat badan, itulah bagaimana model mengubah token menjadi vektor yang dapat melakukan matematika.

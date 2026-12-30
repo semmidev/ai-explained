@@ -97,7 +97,7 @@ function SimilarityReadout({ similarity, variant = "direction" }: { similarity: 
         {text}
       </div>
       <div className="font-mono text-sm text-muted mt-1">
-        similarity = {similarity.toFixed(2)}
+        Persamaan = {similarity.toFixed(2)}
       </div>
     </div>
   );
@@ -304,7 +304,7 @@ function ArrowsTab() {
         <div className="space-y-3" style={{ fontVariantNumeric: "tabular-nums" }}>
           {/* Vectors */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Vectors</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Vektor</div>
             <div className="font-mono text-sm">
               <span className="text-blue-500 font-bold">a</span> = (<span className="text-blue-500">{ax.toFixed(2)}</span>, <span className="text-blue-500">{ay.toFixed(2)}</span>)
             </div>
@@ -315,7 +315,7 @@ function ArrowsTab() {
 
           {/* Multiply & add */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-2">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply matching parts</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply pencocokan bagian</div>
             <div className="space-y-1">
               <div className="font-mono text-sm">
                 <span className="text-muted">x:</span>{" "}
@@ -335,7 +335,7 @@ function ArrowsTab() {
               </div>
             </div>
             <div className="border-t border-foreground/10 pt-2">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Add them up</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Tambahkan lagi</div>
               <div className="font-mono text-sm">
                 {xProduct.toFixed(2)} + {yProduct.toFixed(2)} ={" "}
                 <span className="font-bold" style={{ color: simColor }}>{similarity.toFixed(2)}</span>
@@ -399,7 +399,7 @@ function ProductColumn({ vecA, vecB, similarity }: { vecA: number[]; vecB: numbe
   return (
     <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] overflow-hidden shrink-0" style={{ maxWidth: "10rem" }}>
       <div className="py-2 px-3 text-sm font-medium text-foreground border-b border-foreground/10 bg-foreground/[0.02]">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Kalikan</span>
       </div>
       {PROPERTIES.map((prop, i) => {
         const product = products[i];
@@ -451,7 +451,7 @@ function AnimalsTab() {
       {/* Selectors above their respective cards */}
       <div className="flex gap-2 mb-1.5">
         <div className="flex-1 min-w-0">
-          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-blue-500">Animal A</div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-blue-500">Hewan A</div>
           <div className="flex flex-wrap gap-1">
             {ANIMALS.map((a, i) => (
               <button
@@ -514,8 +514,8 @@ export function DirectionSimilarity() {
 
   return (
     <WidgetContainer
-      title="Direction Similarity"
-      description="How similar are two directions?"
+      title="Kemiripan Arah"
+      description="Seberapa miripkah dua arah?"
       onReset={handleReset}
     >
       <WidgetTabs

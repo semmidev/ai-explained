@@ -33,19 +33,19 @@ function trimmed(value: string | undefined, max: number): string {
 export function composeEmail(body: FeedbackPayload, referer: string): ComposeResult {
   const email = (body.email ?? "").trim();
   if (!email || email.length > 200 || !EMAIL_RE.test(email)) {
-    return { error: "Valid email required." };
+    return { error: "Masukkan alamat email yang valid." };
   }
   const name = trimmed(body.name, 100);
   const message = (body.message ?? "").trim();
   if (message.length > 5000) {
-    return { error: "Message too long (max 5000 chars)." };
+    return { error: "Pesan terlalu panjang (maksimal 5.000 karakter)." };
   }
 
   if (body.type === "educator") {
     const organization = trimmed(body.organization, 200);
     const course = trimmed(body.course, 200);
     if (!organization || !course) {
-      return { error: "School or organization and course are required." };
+      return { error: "Isi nama sekolah atau organisasi serta nama kelas." };
     }
     const students = trimmed(body.students, 50);
     const text =
@@ -61,7 +61,7 @@ export function composeEmail(body: FeedbackPayload, referer: string): ComposeRes
   }
 
   if (!message) {
-    return { error: "Message required (max 5000 chars)." };
+    return { error: "Isi pesan dengan maksimal 5.000 karakter." };
   }
   const oneLine = message.replace(/\s+/g, " ").trim();
   const subject =

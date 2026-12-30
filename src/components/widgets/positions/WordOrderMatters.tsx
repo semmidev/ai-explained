@@ -39,7 +39,7 @@ type SentenceExample = ReorderExample | AttentionExample;
 
 const EXAMPLES: SentenceExample[] = [
   {
-    label: "What does \"it\" mean?",
+    label: "Apa artinya \"it\"?",
     kind: "attention",
     sentenceA: ["The", "truck", "towed", "the", "car", ".", "It", "had", "broken", "down", "."],
     sentenceB: ["The", "car", "towed", "the", "truck", ".", "It", "had", "broken", "down", "."],
@@ -50,7 +50,7 @@ const EXAMPLES: SentenceExample[] = [
     explanationB: "Now \"it\" refers to the truck — swapping \"truck\" and \"car\" changes which one broke down.",
   },
   {
-    label: "Moving one word",
+    label: "Memindahkan satu kata",
     kind: "reorder",
     sentenceA: ["I", "only", "love", "you"],
     sentenceB: ["Only", "I", "love", "you"],
@@ -60,7 +60,7 @@ const EXAMPLES: SentenceExample[] = [
       "Moving \"only\" one position changes the entire meaning. Word order isn't just decoration — it's how language carries meaning.",
   },
   {
-    label: "Who bit whom?",
+    label: "Siapa menggigit siapa?",
     kind: "reorder",
     sentenceA: ["The", "dog", "bit", "the", "man"],
     sentenceB: ["The", "man", "bit", "the", "dog"],
@@ -70,7 +70,7 @@ const EXAMPLES: SentenceExample[] = [
       "Same five words, but who's biting whom is completely different. Position determines who does what to whom.",
   },
   {
-    label: "Question or statement?",
+    label: "Pertanyaan atau pernyataan?",
     kind: "reorder",
     sentenceA: ["You", "are", "happy"],
     sentenceB: ["Are", "you", "happy"],
@@ -280,8 +280,8 @@ export function WordOrderMatters() {
 
   return (
     <WidgetContainer
-      title="Word Order Changes Meaning"
-      description="Pick an example to see how rearranging words changes what a sentence means."
+      title="Urutan Kata Mengubah Makna"
+      description="Pilih contoh untuk melihat bagaimana perubahan urutan kata memengaruhi makna kalimat."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
@@ -308,14 +308,14 @@ export function WordOrderMatters() {
             <>
               <SentenceDisplay
                 words={example.sentenceA}
-                label="Original"
+                label="Asli"
                 meaning={example.explanationA}
                 attention={example.attentionA}
                 arrowIdPrefix={`${exampleIdx}-a`}
               />
               <SentenceDisplay
                 words={example.sentenceB}
-                label="Words swapped"
+                label="Kata ditukar"
                 meaning={example.explanationB}
                 attention={example.attentionB}
                 arrowIdPrefix={`${exampleIdx}-b`}
@@ -325,13 +325,13 @@ export function WordOrderMatters() {
             <>
               <SentenceDisplay
                 words={example.sentenceA}
-                label="Version A"
+                label="Versi A"
                 meaning={example.meaningA}
                 arrowIdPrefix={`${exampleIdx}-a`}
               />
               <SentenceDisplay
                 words={example.sentenceB}
-                label="Version B"
+                label="Versi B"
                 meaning={example.meaningB}
                 arrowIdPrefix={`${exampleIdx}-b`}
               />
@@ -342,7 +342,7 @@ export function WordOrderMatters() {
         {/* Explanation */}
         <div className="rounded-lg border border-accent/30 bg-accent/5 px-4 py-3 text-sm text-foreground">
           {example.kind === "attention"
-            ? "Swapping \"truck\" and \"car\" makes \"it\" refer to a completely different vehicle. A model that ignores word order can't tell these apart."
+            ? "Tukar \"truck\" dan \"car\" membuat \"it\" mengacu ke kendaraan yang sama sekali berbeda. Sebuah model yang mengabaikan perintah kata tidak dapat membedakan ini."
             : example.explanation}
         </div>
       </div>

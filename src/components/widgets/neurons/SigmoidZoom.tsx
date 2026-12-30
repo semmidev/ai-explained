@@ -18,7 +18,7 @@ interface Region {
 
 const REGIONS: Region[] = [
   {
-    label: "Exponential growth",
+    label: "Pertumbuhan eksponensial",
     description: "\"It's taking off!\"",
     color: "#f59e0b",
     xMin: -6,
@@ -32,7 +32,7 @@ const REGIONS: Region[] = [
     xMax: 1.5,
   },
   {
-    label: "Diminishing returns",
+    label: "Kembalinya yang mengerikan",
     description: "\"Hitting a ceiling\"",
     color: "#ef4444",
     xMin: 1,
@@ -102,8 +102,8 @@ export function SigmoidZoom() {
   const fontSize = useSvgFontSize(svgRef, MW);
   return (
     <WidgetContainer
-      title="S-Curves Are Everywhere"
-      description="Zoom into three regions of the sigmoid to see three familiar patterns."
+      title="Kurva Di Mana - Mana"
+      description="Perbesar ke tiga daerah sigmoid untuk melihat tiga pola yang akrab."
     >
       <div className="flex flex-col items-center gap-4">
         {/* Main sigmoid with highlighted regions */}

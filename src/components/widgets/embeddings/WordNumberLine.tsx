@@ -145,8 +145,8 @@ export function WordNumberLine() {
 
   return (
     <WidgetContainer
-      title="Words on a Number Line"
-      description="Each word gets a single number. Toggle axes to see how one dimension captures one property but conflates everything else."
+      title="Kata - Kata pada Nomor Baris"
+      description="Setiap kata mendapat nomor tunggal. menjungkitkan kapak untuk melihat bagaimana satu dimensi menangkap satu properti tapi mengkonfigurasi segala sesuatu yang lain."
       onReset={resetState}
     >
       <div className="mb-4 flex flex-wrap gap-2">
@@ -236,11 +236,11 @@ export function WordNumberLine() {
 
       <div className="mt-2 rounded-lg bg-surface p-3 text-xs text-muted">
         {axisIdx === 0 ? (
-          <>Notice how elephant ends up next to truck and car — they&apos;re all big, but have nothing else in common. One number can&apos;t separate &quot;big animal&quot; from &quot;big machine&quot;.</>
+          <>Perhatikan bagaimana gajah berakhir di samping truk dan mobil mereka semua besar, tetapi tidak memiliki kesamaan lain &quot;big animal&quot; dari &quot;big machine&quot;.</>
         ) : axisIdx === 1 ? (
-          <>Now animals separate from objects. But elephant and mouse are neighbors — even though they&apos;re completely different sizes.</>
+          <>Hewan yang terpisah dari benda, namun gajah dan tikus adalah tetangga walaupun ukurannya sangat berbeda.</>
         ) : (
-          <>Dangerous things cluster together: bear, knife, airplane. But a dangerous animal and a dangerous weapon are very different things.</>
+          <>Hal-hal berbahaya berkelompok: beruang, pisau, pesawat terbang, tapi hewan berbahaya dan senjata yang sangat berbeda.</>
         )}
       </div>
     </WidgetContainer>

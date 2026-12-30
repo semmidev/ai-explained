@@ -72,13 +72,13 @@ export function Vector2DExplorer() {
 
   return (
     <WidgetContainer
-      title="Vectors in 2D"
-      description="Two properties place each animal as a point on a plane"
+      title="Vektor dalam 2D"
+      description="Dua properti tempat setiap hewan sebagai titik pada pesawat"
       onReset={handleReset}
     >
       <div className="mb-4 space-y-3">
-        <PropTabs label="X axis" value={xProp} onChange={(p) => setXProp(p)} />
-        <PropTabs label="Y axis" value={yProp} onChange={(p) => setYProp(p)} />
+        <PropTabs label="Sumbu X" value={xProp} onChange={(p) => setXProp(p)} />
+        <PropTabs label="Sumbu Y" value={yProp} onChange={(p) => setYProp(p)} />
       </div>
 
       <svg viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`} className="mx-auto w-full max-w-[400px]">

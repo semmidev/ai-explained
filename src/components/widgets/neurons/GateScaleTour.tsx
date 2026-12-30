@@ -138,9 +138,9 @@ function OneGate({ fontSize }: { fontSize: FontSize }) {
       <Wire from={outOfNode(pb, k)} to={into(g, 1, k)} on={b} />
       <Wire from={outOfGate(g, k)} to={intoNode(out, k)} on={result} />
       <Gate {...g} label="AND" fontSize={fontSize} />
-      <Node {...pa} label="raining?" value={a} fontSize={fontSize} onToggle={flip("a")} />
-      <Node {...pb} label="going out?" value={b} fontSize={fontSize} onToggle={flip("b")} />
-      <Node {...out} label="need umbrella?" value={result} fontSize={fontSize} output />
+      <Node {...pa} label="hujan?" value={a} fontSize={fontSize} onToggle={flip("a")} />
+      <Node {...pb} label="keluar?" value={b} fontSize={fontSize} onToggle={flip("b")} />
+      <Node {...out} label="perlu payung?" value={result} fontSize={fontSize} output />
     </>
   );
 }
@@ -171,8 +171,8 @@ function HalfAdder({ fontSize }: { fontSize: FontSize }) {
       <Gate {...and} label="AND" fontSize={fontSize} />
       <Node {...pa} label="digit A" value={a} fontSize={fontSize} onToggle={flip("a")} />
       <Node {...pb} label="digit B" value={b} fontSize={fontSize} onToggle={flip("b")} />
-      <Node {...pSum} label="sum digit" value={sum} fontSize={fontSize} output />
-      <Node {...pCarry} label="carry digit" value={carry} fontSize={fontSize} output />
+      <Node {...pSum} label="Jumlah digit" value={sum} fontSize={fontSize} output />
+      <Node {...pCarry} label="membawa digit" value={carry} fontSize={fontSize} output />
     </>
   );
 }
@@ -242,9 +242,9 @@ function TwoDigitAdder({ fontSize }: { fontSize: FontSize }) {
       <Node {...b2} label="B 2s" value={bits.b2} fontSize={fontSize} onToggle={flip("b2")} />
       <Node {...a1} label="A 1s" value={bits.a1} fontSize={fontSize} onToggle={flip("a1")} />
       <Node {...b1} label="B 1s" value={bits.b1} fontSize={fontSize} onToggle={flip("b1")} />
-      <Node {...four} label="sum 4s" value={carry4v} fontSize={fontSize} output />
-      <Node {...two} label="sum 2s" value={sum2v} fontSize={fontSize} output />
-      <Node {...one} label="sum 1s" value={sum1v} fontSize={fontSize} output />
+      <Node {...four} label="Jumlah 4" value={carry4v} fontSize={fontSize} output />
+      <Node {...two} label="Jumlah 2s" value={sum2v} fontSize={fontSize} output />
+      <Node {...one} label="jumlah 1s" value={sum1v} fontSize={fontSize} output />
     </>
   );
 }
@@ -297,10 +297,10 @@ function EightDigitAdder({ fontSize }: { fontSize: FontSize }) {
         );
       })}
       <text x={W / 2} y={38} textAnchor="middle" fontSize={fontSize(11)} className="fill-foreground font-semibold select-none">
-        8 digits of A and 8 digits of B come in
+        8 digit A dan 8 digit B masuk
       </text>
       <text x={W / 2} y={y + 105} textAnchor="middle" fontSize={fontSize(11)} className="fill-foreground font-semibold select-none">
-        The sum comes out, with each block passing its carry to the next
+        Jumlah keluar, dengan masing-masing blok melewati mengangkut ke berikutnya
       </text>
     </>
   );
@@ -367,7 +367,7 @@ function PhoneChip({ fontSize }: { fontSize: FontSize }) {
         </g>
       ))}
       <text x={W / 2} y={235} textAnchor="middle" fontSize={fontSize(11)} className="fill-foreground font-semibold select-none">
-        Far too many gates to draw: each dot here stands for about a million
+        Terlalu banyak gerbang untuk ditarik: masing-masing titik di sini berdiri untuk sekitar satu juta
       </text>
     </>
   );
@@ -389,7 +389,7 @@ const STAGES: Stage[] = [
     id: "one",
     tab: "1 gate",
     gates: 1,
-    title: "One gate answers one yes-or-no question",
+    title: "Satu gerbang menjawab satu ya-atau-tidak ada pertanyaan",
     text: "An AND gate on its own: you need an umbrella if it's raining AND you're going outside. Tap an input to flip it between 0 and 1.",
     draw: (fontSize) => <OneGate fontSize={fontSize} />,
   },
@@ -397,7 +397,7 @@ const STAGES: Stage[] = [
     id: "two",
     tab: "2 gates",
     gates: 2,
-    title: "Two gates add two 1-digit numbers",
+    title: "Dua gerbang menambahkan dua angka 1 digit",
     text: "Computers write numbers in binary, using only the digits 0 and 1. Adding two such digits takes just an XOR (the sum digit) and an AND (whether to carry a 1). Tap the inputs to try 0 + 0, 0 + 1, and 1 + 1.",
     draw: (fontSize) => <HalfAdder fontSize={fontSize} />,
   },
@@ -405,7 +405,7 @@ const STAGES: Stage[] = [
     id: "seven",
     tab: "7 gates",
     gates: 7,
-    title: "Seven gates add two 2-digit numbers",
+    title: "Tujuh gerbang menambahkan dua angka 2 digit",
     text: "Two-digit binary numbers go up to 3, so this circuit can work out anything from 0 + 0 up to 3 + 3. Tap the inputs to change the numbers.",
     draw: (fontSize) => <TwoDigitAdder fontSize={fontSize} />,
     height: (k) => spreadY(H, k),
@@ -414,7 +414,7 @@ const STAGES: Stage[] = [
     id: "forty",
     tab: "40 gates",
     gates: 40,
-    title: "About 40 gates add two 8-digit numbers",
+    title: "Sekitar 40 gerbang menambahkan dua angka 8 digit",
     text: "Chain eight small adders together, each passing its carry to the next, and you can add any two numbers up to 255.",
     draw: (fontSize) => <EightDigitAdder fontSize={fontSize} />,
   },
@@ -422,7 +422,7 @@ const STAGES: Stage[] = [
     id: "multiply",
     tab: "350 gates",
     gates: 350,
-    title: "About 350 gates multiply two 8-digit numbers",
+    title: "Sekitar 350 gerbang kalikan dua angka 8 digit",
     text: "Multiplying is lots of adding, so a multiplier is a grid of small adders: a few hundred gates in all.",
     draw: () => <Multiplier />,
   },
@@ -430,7 +430,7 @@ const STAGES: Stage[] = [
     id: "apollo",
     tab: "5,600 gates",
     gates: 5600,
-    title: "About 5,600 gates flew astronauts to the Moon",
+    title: "Sekitar 5.600 gerbang astronot terbang ke Bulan",
     text: "The Apollo Guidance Computer, which steered the 1969 Moon landing, was built from about 5,600 gates, all of a single kind. Each dot below is one gate.",
     draw: () => <DenseGates count={5600} cols={112} color="#f59e0b" />,
   },
@@ -438,7 +438,7 @@ const STAGES: Stage[] = [
     id: "phone",
     tab: "Billions",
     gates: 3e9,
-    title: "Billions of gates fit in your pocket",
+    title: "Miliaran gerbang cocok di saku kamu",
     text: "A modern phone chip, such as Apple's A17 Pro, packs 19 billion transistors (the tiny switches that gates are made from) into a square about a centimeter across. That works out to billions of gates.",
     draw: (fontSize) => <PhoneChip fontSize={fontSize} />,
   },
@@ -449,8 +449,8 @@ const SCALE_MAX_POWER = 10;
 const SCALE_TICKS = [
   { power: 0, label: "1" },
   { power: 3, label: "1,000" },
-  { power: 6, label: "1 million" },
-  { power: 9, label: "1 billion" },
+  { power: 6, label: "1 juta" },
+  { power: 9, label: "1 miliar" },
 ];
 
 function GateScale({ gates, fontSize, svgRef }: { gates: number; fontSize: FontSize; svgRef: RefObject<SVGSVGElement | null> }) {
@@ -497,8 +497,8 @@ export function GateScaleTour() {
 
   return (
     <WidgetContainer
-      title="From One Gate to Billions"
-      description="Bigger jobs are just more gates, wired together. You don't need to follow the wiring."
+      title="Dari Satu Gerbang ke Miliaran"
+      description="Pekerjaan yang lebih besar hanya lebih banyak gerbang, kabel bersama-sama."
       onReset={reset}
     >
       <WidgetTabs tabs={STAGES.map((s) => ({ id: s.id, label: s.tab }))} activeTab={stageId} onTabChange={setStageId} />

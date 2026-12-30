@@ -82,7 +82,7 @@ export function LogicGatePlayground() {
   return (
     <WidgetContainer
       title="Logic Gates"
-      description="Tap the inputs to toggle them. Switch between gates with the tabs."
+      description="Tekan masukan untuk menjungkitkannya. Berpindah antar gerbang dengan tab."
       onReset={reset}
     >
       <WidgetTabs tabs={GATE_TABS} activeTab={gate} onTabChange={setGate} />
@@ -96,7 +96,7 @@ export function LogicGatePlayground() {
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full max-w-lg mx-auto"
-        aria-label="Logic gate diagram"
+        aria-label="Diagram logik gerbang"
       >
         <defs>
           <marker
@@ -120,7 +120,7 @@ export function LogicGatePlayground() {
           fontSize={fontSize(12)}
           className="fill-foreground font-bold pointer-events-none select-none"
         >
-          Input A
+          Masukan A
         </text>
         <g
           className="cursor-pointer"
@@ -154,7 +154,7 @@ export function LogicGatePlayground() {
               fontSize={fontSize(12)}
           className="fill-foreground font-bold pointer-events-none select-none"
             >
-              Input B
+              Masukan B
             </text>
             <g
               className="cursor-pointer"
@@ -241,7 +241,7 @@ export function LogicGatePlayground() {
           fontSize={fontSize(12)}
           className="fill-foreground font-bold pointer-events-none select-none"
         >
-          Output
+          Keluaran
         </text>
         <circle
           cx={OUT_X}
@@ -267,7 +267,7 @@ export function LogicGatePlayground() {
       <div className="mt-4 flex justify-center">
         <div className="min-w-[200px]">
           <div className="text-xs font-semibold text-foreground mb-2">
-            Truth Table
+            Tabel Kebenaran
           </div>
           <table className="w-full text-xs">
             <thead>

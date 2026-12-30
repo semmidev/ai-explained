@@ -22,49 +22,49 @@ const PRESET_GROUPS: PresetGroup[] = [
   {
     name: "Bigger animal",
     presets: [
-      { a: "elephant", b: "mouse", c: "rabbit", label: "elephant \u2212 mouse + rabbit" },
-      { a: "elephant", b: "mouse", c: "cat", label: "elephant \u2212 mouse + cat" },
-      { a: "elephant", b: "mouse", c: "salmon", label: "elephant \u2212 mouse + salmon" },
-      { a: "elephant", b: "mouse", c: "lizard", label: "elephant \u2212 mouse + lizard" },
+      { a: "elephant", b: "mouse", c: "rabbit", label: "gajah \\u2212 mouse + kelinci" },
+      { a: "elephant", b: "mouse", c: "cat", label: "gajah \\u2212 mouse + kucing" },
+      { a: "elephant", b: "mouse", c: "salmon", label: "gajah \\u2212 mouse + salmon" },
+      { a: "elephant", b: "mouse", c: "lizard", label: "tikus + kadal \\u2212 gajah" },
     ],
   },
   {
     name: "Gender",
     presets: [
-      { a: "king", b: "man", c: "woman", label: "king \u2212 man + woman" },
-      { a: "actor", b: "man", c: "woman", label: "actor \u2212 man + woman" },
-      { a: "nephew", b: "man", c: "woman", label: "nephew \u2212 man + woman" },
+      { a: "king", b: "man", c: "woman", label: "raja \\u2212 pria + wanita" },
+      { a: "actor", b: "man", c: "woman", label: "aktor \\u2212 man + woman" },
+      { a: "nephew", b: "man", c: "woman", label: "keponakan \\u2212 pria + wanita" },
     ],
   },
   {
     name: "Capitals",
     presets: [
-      { a: "paris", b: "france", c: "germany", label: "paris \u2212 france + germany" },
-      { a: "paris", b: "france", c: "japan", label: "paris \u2212 france + japan" },
-      { a: "tokyo", b: "japan", c: "france", label: "tokyo \u2212 japan + france" },
+      { a: "paris", b: "france", c: "germany", label: "Paris \\u2212 france + germany" },
+      { a: "paris", b: "france", c: "japan", label: "Paris \\u2212 france + japan" },
+      { a: "tokyo", b: "japan", c: "france", label: "tokyo \\u2212 japan + france" },
     ],
   },
   {
     name: "Verb tense",
     presets: [
-      { a: "walking", b: "walk", c: "swim", label: "walking \u2212 walk + swim" },
-      { a: "walked", b: "walk", c: "fly", label: "walked \u2212 walk + fly" },
-      { a: "walked", b: "walk", c: "swim", label: "walked \u2212 walk + swim" },
+      { a: "walking", b: "walk", c: "swim", label: "berjalan \\u2212 walk + berenang" },
+      { a: "walked", b: "walk", c: "fly", label: "berjalan \\u2212 walk + fly" },
+      { a: "walked", b: "walk", c: "swim", label: "berjalan \\u2212 walk + berenang" },
     ],
   },
   {
     name: "Comparative",
     presets: [
-      { a: "bigger", b: "big", c: "fast", label: "bigger \u2212 big + fast" },
-      { a: "bigger", b: "big", c: "slow", label: "bigger \u2212 big + slow" },
-      { a: "faster", b: "fast", c: "slow", label: "faster \u2212 fast + slow" },
+      { a: "bigger", b: "big", c: "fast", label: "lebih besar \\u2212 besar + cepat" },
+      { a: "bigger", b: "big", c: "slow", label: "lebih besar \\u2212 besar + lambat" },
+      { a: "faster", b: "fast", c: "slow", label: "lebih cepat \\u2212 cepat + lambat" },
     ],
   },
   {
     name: "Workplace",
     presets: [
-      { a: "surgeon", b: "hospital", c: "restaurant", label: "surgeon \u2212 hospital + restaurant" },
-      { a: "farmer", b: "farm", c: "school", label: "farmer \u2212 farm + school" },
+      { a: "surgeon", b: "hospital", c: "restaurant", label: "ahli bedah \\u2212 rumah sakit + restoran" },
+      { a: "farmer", b: "farm", c: "school", label: "petani \\u2212 pertanian + sekolah" },
     ],
   },
 ];
@@ -175,9 +175,9 @@ export function EmbeddingArithmetic() {
 
   if (loading) {
     return (
-      <WidgetContainer title="Embedding Arithmetic" description="Loading...">
+      <WidgetContainer title="Embedding Aritmetik" description="Memuat…">
         <div className="flex items-center justify-center p-8 text-sm text-muted">
-          Loading word vectors...
+          Memuat vektor kata...
         </div>
       </WidgetContainer>
     );
@@ -185,23 +185,23 @@ export function EmbeddingArithmetic() {
 
   if (error || !data) {
     return (
-      <WidgetContainer title="Embedding Arithmetic">
-        <div className="p-4 text-sm text-error">Failed to load embedding data.</div>
+      <WidgetContainer title="Embedding Aritmetik">
+        <div className="p-4 text-sm text-error">Gagal memuat data embedding.</div>
       </WidgetContainer>
     );
   }
 
   return (
     <WidgetContainer
-      title="Embedding Arithmetic"
-      description="Subtract one word's embedding from another, add a third, and see what word lands nearest the result."
+      title="Embedding Aritmetik"
+      description="Kurangi satu kata embedding dari yang lain, tambahkan sepertiga, dan lihat apa kata - kata itu mendarat lebih dekat."
       onReset={resetState}
     >
       {/* Phones: presets in one grouped dropdown (the native picker), so the
           equation and results aren't pushed a screen and a half down. */}
       {compact ? (
       <label className="mb-4 flex items-center gap-2">
-        <span className="shrink-0 text-xs font-medium text-muted">Try:</span>
+        <span className="shrink-0 text-xs font-medium text-muted">Coba:</span>
         <select
           value={
             PRESET_GROUPS.flatMap((g) => g.presets).find(
@@ -218,7 +218,7 @@ export function EmbeddingArithmetic() {
           className="min-w-0 flex-1 rounded-lg border border-border bg-white px-2 py-2"
         >
           <option value="" disabled>
-            Pick an example…
+            Pilih contoh..
           </option>
           {PRESET_GROUPS.map((group) => (
             <optgroup key={group.name} label={group.name}>
@@ -268,7 +268,7 @@ export function EmbeddingArithmetic() {
       <div className="mb-4 flex flex-wrap items-start gap-2">
         <div className="flex-1 min-w-[100px]">
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Word A
+            Kata A
           </label>
           <Autocomplete
             words={data.words}
@@ -277,10 +277,10 @@ export function EmbeddingArithmetic() {
             value={wordA}
           />
         </div>
-        <span className="mt-7 text-lg font-bold text-muted select-none">&minus;</span>
+        <span className="mt-7 text-lg font-bold text-muted select-none">−</span>
         <div className="flex-1 min-w-[100px]">
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Word B
+            Kata B
           </label>
           <Autocomplete
             words={data.words}
@@ -292,7 +292,7 @@ export function EmbeddingArithmetic() {
         <span className="mt-7 text-lg font-bold text-muted select-none">+</span>
         <div className="flex-1 min-w-[100px]">
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Word C
+            Kata C
           </label>
           <Autocomplete
             words={data.words}
@@ -304,10 +304,10 @@ export function EmbeddingArithmetic() {
         <span className="mt-7 text-lg font-bold text-muted select-none">=</span>
         <div className="flex-1 min-w-[100px]">
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Result
+            Hasil
           </label>
           <div className="rounded-md border border-dashed border-accent bg-accent/5 px-2.5 py-1.5 text-xs text-muted">
-            nearest match
+            Pasangan terdekat
           </div>
           <div className="mt-1 text-sm font-semibold text-accent">
             {missingWord
@@ -322,12 +322,12 @@ export function EmbeddingArithmetic() {
       {/* Results */}
       {missingWord ? (
         <div className="rounded-lg bg-surface p-4 text-xs text-muted">
-          &ldquo;{missingWord}&rdquo; is not in the vocabulary. Try another word.
+          “{missingWord}Coba kata lain.
         </div>
       ) : results.length > 0 ? (
         <div>
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Top 5 nearest words to the result
+            Atas 5 kata terdekat untuk hasilnya
           </label>
           <div className="space-y-0.5">
             {results.map((r, i) => {

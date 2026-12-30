@@ -198,8 +198,8 @@ function SentenceShares({ model, sentence }: { model: EmbeddingModel; sentence: 
             {word}
           </span>
           <div>
-            <ShareBar label="Real" share={real?.[i] ?? 0} color={COLORS[word]} />
-            <ShareBar label="Guess" share={guess[i]} color="var(--color-muted)" />
+            <ShareBar label="Nyata" share={real?.[i] ?? 0} color={COLORS[word]} />
+            <ShareBar label="Tebak" share={guess[i]} color="var(--color-muted)" />
           </div>
         </div>
       ))}
@@ -238,8 +238,8 @@ export function EmbeddingTrainer() {
 
   return (
     <WidgetContainer
-      title="Learn an Embedding"
-      description="Every word and every prefix starts at a random spot. Training moves them until the prefixes predict the right words."
+      title="Pelajari sebuah Embedding"
+      description="Setiap kata dan setiap prefiks dimulai pada titik acak. Pelatihan bergerak mereka sampai awalan memprediksi kata-kata yang tepat."
       onReset={reset}
     >
       <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -250,13 +250,13 @@ export function EmbeddingTrainer() {
               <svg width={12} height={12} viewBox="0 0 12 12">
                 <circle cx={6} cy={6} r={4.5} fill="var(--color-muted)" />
               </svg>
-              word
+              kata
             </span>
             <span className="flex items-center gap-1">
               <svg width={14} height={14} viewBox="0 0 14 14">
                 <Diamond x={7} y={7} size={8} color="var(--color-muted)" />
               </svg>
-              prefix
+              awalan
             </span>
           </div>
         </div>
@@ -288,7 +288,7 @@ export function EmbeddingTrainer() {
               disabled={isTraining}
               className="rounded-md bg-foreground/10 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-foreground/20 disabled:opacity-40"
             >
-              Step
+              Langkah
             </button>
             <button
               onClick={() => setIsTraining((t) => !t)}
@@ -296,17 +296,17 @@ export function EmbeddingTrainer() {
                 isTraining ? "bg-error hover:bg-error/80" : "bg-accent hover:bg-accent/80"
               }`}
             >
-              {isTraining ? "Pause" : "Train"}
+              {isTraining ? "Jeda" : "Kereta"}
             </button>
             <button
               onClick={() => setState(startState())}
               className="rounded-md bg-foreground/10 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-foreground/20"
             >
-              Scramble
+              Hancurkan!
             </button>
           </div>
           <div className="text-xs text-muted">
-            Step <span className="font-mono text-foreground">{steps}</span> · Error{" "}
+            Langkah <span className="font-mono text-foreground">{steps}</span> · Galat{" "}
             <span className="font-mono text-foreground">{totalError(model, TRAINING_DATA).toFixed(2)}</span>
           </div>
         </div>
@@ -315,7 +315,7 @@ export function EmbeddingTrainer() {
       <div className="mt-5 rounded-lg border border-border p-3">
         <div className="mb-3">
           <SelectControl
-            label="Which words fill this blank?"
+            label="Kata apa yang mengisi kosong ini?"
             value={selected.id}
             options={SENTENCES.map((sentence) => ({ value: sentence.id, label: sentenceLabel(sentence) }))}
             onChange={setSelectedId}

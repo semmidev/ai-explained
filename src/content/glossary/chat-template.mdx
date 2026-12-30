@@ -1,18 +1,19 @@
 ---
 term: chat template
-aliases: [chat templates]
+aliases: [chat templates, template percakapan]
+short: "Format yang merangkai pesan sistem, pengguna, asisten, dan tool menjadi urutan token yang bisa dibaca model."
 firstAppearance: conversations
 ---
 
-A **chat template** is the format that turns a conversation into the single block of text a model is given, with markers saying who said what.
+**template percakapan** adalah format yang mengubah percakapan menjadi satu blok teks sebuah model diberikan, dengan penanda yang mengatakan siapa yang mengatakan apa.
 
-A model does not see turns, or people, or a chat window. It sees one long piece of text and writes what comes after it. The template is what puts that text together: the system prompt, then each message in order, each one wrapped in markers, ending with the marker that opens the model's own turn.
+Model tidak melihat perubahan, atau orang-orang, atau jendela obrolan. Ini melihat satu panjang sepotong teks dan menulis apa yang datang setelah itu. Templat adalah apa yang menempatkan teks yang bersama-sama: system prompt, kemudian setiap pesan dalam rangka, masing-masing dibungkus dalam penanda, berakhir dengan penanda yang membuka giliran model sendiri.
 
-What the markers do:
+Apa penanda lakukan:
 
-- **They say who is speaking** — something like `<|user|>` before your message and `<|assistant|>` before the reply, so the model can tell your words from its own.
-- **They are real tokens** — not punctuation the model has to interpret, but entries in its vocabulary, the same as any word.
-- **They say where a turn ends** — the model writes the closing marker itself when its reply is finished, which is how the program running it knows to stop and show you the answer.
-- **They leave the last turn open** — the text handed over ends with the marker that starts the model's turn, so an answer is the thing left to write.
+- **Mereka mengatakan siapa yang berbicara** seperti `<|user|>` sebelum pesan kamu dan `<|assistant|>` sebelum jawabannya, sehingga model dapat memberitahu kata-kata kamu dari sendiri.
+- **Mereka adalah token nyata** tidak tertulis model harus menginterpretasikan, tapi masukan dalam kosakatanya, sama dengan kata apapun.
+- **Mereka mengatakan di mana giliran berakhir** ▪ Model menulis penanda penutup itu sendiri ketika jawabannya selesai, yaitu bagaimana program yang menjalankannya tahu untuk berhenti dan menunjukkan jawabannya.
+- **Mereka meninggalkan giliran terakhir terbuka** ) teks yang diserahkan berakhir dengan penanda yang memulai giliran model, jadi jawabannya adalah hal yang tersisa untuk menulis.
 
-The exact markers differ from model to model. Send a model text in a shape it was not post-trained on and it behaves noticeably worse.
+Penanda yang tepat berbeda dari model ke model. Kirim teks model dalam bentuk yang tidak terlatih pada dan berperilaku lebih buruk.

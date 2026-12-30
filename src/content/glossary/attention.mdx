@@ -1,24 +1,25 @@
 ---
 term: attention
 aliases: [attentions]
+short: "Mekanisme yang memungkinkan token memperbarui representasinya dengan mengambil informasi dari token lain yang relevan."
 firstAppearance: attention
 ---
 
-**Attention** is the mechanism that lets a token in one layer of a transformer know which tokens in the previous layer to get information from.
+**Attention** adalah mekanisme yang memungkinkan token dalam satu lapis transformer tahu dari mana token di lapis sebelumnya untuk mendapatkan informasi.
 
-For each token, attention answers a single question: out of all the tokens in the previous layer, which ones have the information I need? It does this by giving every token three vectors:
+Untuk masing-masing token, attention menjawab satu pertanyaan: dari semua token Yang mana yang memiliki informasi yang saya butuhkan? token tiga vektor:
 
-- A **query** — what kind of information this token is looking for (e.g. "a noun").
-- A **key** — a label describing the kind of information this token offers to others (e.g. "a noun"). The key is a *tag*, not the actual content.
-- A **value** — the actual content this token shares when others attend to it (e.g. the specific identity "cat").
+- **query** informasi seperti apa yang token ini cari (mis "a noun").
+- A **key** Sebuah label yang menggambarkan jenis informasi ini token menawarkan diri kepada orang lain (mis. "a noun"). Kuncinya adalah *tag*, bukan konten yang sebenarnya.
+- **value** adalah isi sebenarnya yang token bagikan ketika orang lain menghadirinya (mis. identitas spesifik "cat").
 
-Each token's query is matched against every other token's key via dot product; the highest-scoring matches contribute their values most strongly, and the token's new representation is the softmax-weighted blend of those values. In short: *query asks, key advertises, value delivers*.
+Masing-masing token's query Dicocokkan dengan setiap lainnya token's kunci melalui hasil kali titik; pertandingan dengan skor tertinggi berkontribusi nilai-nilai mereka paling kuat, dan token's representasi baru adalah campuran softmax-weighted dari nilai-nilai tersebut *query bertanya, kunci mengiklankan, nilai pengiriman*.
 
-Some examples:
+Beberapa contoh:
 
-- **A pronoun resolving itself** — "she" has a query for "female noun"; "the woman" has a key advertising female-noun info and a value carrying who that woman is. The query matches the key, and "she" pulls in the value.
-- **Disambiguating "bank"** — in "she made a deposit at the bank", "bank" asks "is there a money-context word nearby?"; "deposit"'s key advertises that, so "bank" gathers in its value — the financial context — rather than river information.
-- **A pronoun resolved across paragraphs** — a novel introduces "John" once at the start; thousands of words later, "John picked up the scalpel" — attention can gather information from the original introduction. No fixed-window model can do this.
-- **Inside ChatGPT** — every token in your prompt and the model's response uses attention to gather information from every previous token, in parallel, at every layer.
+- **Sebuah kata ganti menyelesaikan sendiri** — "she" memiliki query untuk "female noun"; "the woman" memiliki kunci iklan perempuan-noun info dan nilai membawa siapa wanita itu query cocok dengan kunci, dan "she" menarik dalam nilai.
+- **Disambiguasi "bank"** Dalam "she made a deposit at the bank", "bank" tanya "is there a money-context word nearby?"; "deposit"'s kunci mengiklankan bahwa, jadi "bank" mengumpulkan dalam nilainya ı konteks keuangan daripada informasi sungai.
+- **Kata ganti yang diselesaikan melintasi paragraf** Sebuah novel memperkenalkan "John" sekali di awal; ribuan kata kemudian, "John picked up the scalpel" — attention dapat mengumpulkan informasi dari pengenalan aslinya. tidak ada model jendela tetap yang bisa melakukan ini.
+- **Di dalam ChatGPT** Setiap orang token di dalam kamu prompt dan model menggunakan respon attention untuk mengumpulkan informasi dari setiap sebelumnya token, dalam paralel, di setiap lapisan.
 
-Attention is the single biggest reason modern AI works as well as it does — it's the *A* in *Attention Is All You Need*, the paper that introduced the transformer.
+Attention adalah satu-satunya alasan terbesar modern AI bekerja serta tidak ° itu *A* dalam *Attention Adalah Satu-satunya yang kamu butuhkan*, kertas yang memperkenalkan transformer.

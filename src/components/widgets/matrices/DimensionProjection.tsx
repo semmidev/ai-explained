@@ -89,13 +89,13 @@ export function DimensionProjection() {
 
   return (
     <WidgetContainer
-      title="Changing Dimensions"
-      description="A 1×2 matrix projects 2D points onto a 1D line — reducing a dimension"
+      title="Mengubah Dimensi"
+      description="Sebuah proyek matriks 1×2 2D menunjuk ke garis 1D ▪ mengurangi dimensi"
       onReset={handleReset}
     >
       {/* Shape selector */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-muted">Shape:</span>
+        <span className="text-xs font-medium text-muted">Bentuk:</span>
         {(
           [
             { id: "arrow" as ShapeType, label: "Arrow" },
@@ -315,7 +315,7 @@ export function DimensionProjection() {
           fontSize={fontSize(10)}
           fill="#9ca3af"
         >
-          1D output
+          Keluaran 1D
         </text>
       </svg>
 
@@ -333,13 +333,13 @@ export function DimensionProjection() {
             <span className="text-muted">]</span>
           </div>
         </div>
-        <div className="text-xs text-muted">1&times;2 matrix</div>
+        <div className="text-xs text-muted">1×2 matriks</div>
       </div>
 
       {/* Angle slider */}
       <div className="flex items-center gap-3">
         <span className="shrink-0 text-xs font-medium text-muted">
-          Line direction
+          Arah garis
         </span>
         <input
           type="range"
@@ -351,17 +351,17 @@ export function DimensionProjection() {
           className="h-1.5 flex-1"
         />
         <span className="w-10 text-right font-mono text-xs font-bold text-muted">
-          {angle}&deg;
+          {angle}°
         </span>
       </div>
 
       {/* Preset angles */}
       <div className="mt-3 flex flex-wrap gap-2">
         {[
-          { label: "Horizontal (0\u00b0)", angle: 0 },
-          { label: "Vertical (90\u00b0)", angle: 90 },
-          { label: "Diagonal (45\u00b0)", angle: 45 },
-          { label: "Diagonal (-45\u00b0)", angle: -45 },
+          { label: "Horisontal (0\\u00b0)", angle: 0 },
+          { label: "Vertikal (90\\u00b0)", angle: 90 },
+          { label: "Diagonal (45\\u00b0)", angle: 45 },
+          { label: "Diagonal (-45\\u00b0)", angle: -45 },
         ].map((preset) => (
           <button
             key={preset.label}

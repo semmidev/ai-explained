@@ -30,7 +30,7 @@ interface Preset {
 const PRESETS: Preset[] = [
   {
     id: "animals-foods",
-    label: "Animals + Foods",
+    label: "Binatang + Makanan",
     groups: [
       {
         name: "Animals",
@@ -62,7 +62,7 @@ const PRESETS: Preset[] = [
   },
   {
     id: "vehicles-instruments",
-    label: "Vehicles + Instruments",
+    label: "Kendaraan + Instrumen",
     groups: [
       {
         name: "Vehicles",
@@ -92,7 +92,7 @@ const PRESETS: Preset[] = [
   },
   {
     id: "animals-foods-instruments",
-    label: "Animals + Foods + Instruments",
+    label: "Hewan + Makanan + Instrumen",
     groups: [
       {
         name: "Animals",
@@ -262,8 +262,8 @@ export function CombinedNumberLine() {
 
   return (
     <WidgetContainer
-      title="One Dimension, Multiple Meanings"
-      description="A single number line can encode both the category a word belongs to AND a property within that category — and you can pack as many categories onto the line as you like."
+      title="Satu Dimensi, Banyak Makna"
+      description="Sebuah nomor baris tunggal dapat mengkodekan kedua kategori sebuah kata milik AND properti dalam kategori tersebut dan kamu dapat pak sebanyak kategori ke baris seperti yang kamu inginkan."
       onReset={resetState}
     >
       <WidgetTabs tabs={tabs} activeTab={activePreset} onTabChange={(id) => { setActivePreset(id); setHoveredWord(null); }} />
@@ -359,7 +359,7 @@ export function CombinedNumberLine() {
       </div>
 
       <div className="mt-2 rounded-lg bg-surface p-3 text-xs text-muted">
-        One number encodes <em>two</em> things: which category something belongs to (which region of the line it falls in) and a property <em>within</em> that category. Different regions of the number line mean different things, and you can add as many regions as you need.
+        Satu nomor encodes <em>dua</em> hal-hal: kategori mana sesuatu milik (bagian mana dari garis itu jatuh) dan properti <em>di dalam</em> Daerah yang berbeda dari garis bilangan berarti hal yang berbeda, dan kamu dapat menambahkan daerah sebanyak yang kamu butuhkan.
       </div>
     </WidgetContainer>
   );

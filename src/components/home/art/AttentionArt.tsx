@@ -65,7 +65,7 @@ export function AttentionArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="aa"
       css={css}
-      label='In "The cat ate because it was hungry", the word "it" attends most strongly to "cat"'
+      label='Dalam "The cat ate because it was hungry", kata "it" menghadiri paling kuat ke "cat"'
     >
       {arcs.map((a, i) => (
         <path

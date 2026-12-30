@@ -19,8 +19,8 @@ export function SkillLoop() {
 
   return (
     <WidgetContainer
-      title="Loading a skill"
-      description="The conversation opens with a list of what is available, one line each."
+      title="Memuat skill"
+      description="Percakapan ini dibuka dengan daftar apa yang tersedia, satu baris masing - masing."
       onReset={() => setScenarioId(skillScenarios[0].id)}
     >
       <WidgetTabs

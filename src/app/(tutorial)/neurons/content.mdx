@@ -1,148 +1,148 @@
-In <Ch slug='optimization' /> we saw that, if we have a suitable model, we can optimize its parameters to produce whatever function we want - whether that function translates text, writes code, generates images, or anything else.
+Di <Ch slug='optimization' /> kita melihat bahwa model dengan struktur yang tepat bisa dilatih untuk mendekati fungsi yang kita inginkan. Fungsinya bisa berupa penerjemah teks, penulis kode, atau pembuat gambar.
 
-For this to work, the model needs to have two properties:
+Kita mencari model dengan dua sifat:
 
-- **It must be a universal approximator** - This means that the model can compute any function of finite input, provided you make it big enough and find the right parameters (<Ch slug="computation" />).
-- **It must be smooth** - This means that a tiny change to its parameters makes only a tiny change to its output (<Ch slug="optimization" />).
+- **Mampu menjadi aproksimator universal.** Dengan kapasitas cukup dan parameter yang sesuai, model dapat mendekati berbagai fungsi yang kita perlukan (lihat <Ch slug="computation" />).
+- **Cukup mulus untuk dilatih.** Perubahan parameter yang kecil sebaiknya menghasilkan perubahan keluaran yang bisa diukur (lihat <Ch slug="optimization" />).
 
-The most widely used model that has both properties is the **neural network**. This chapter builds one from scratch, starting with logic gates, which can build any function but aren't smooth.
+**Jaringan saraf** adalah salah satu model yang memiliki kedua sifat tersebut. Kita akan merancangnya mulai dari gerbang logika.
 
-## Logic Gates Can Build Any Function, but Aren't Smooth
+## Gerbang Logika Bisa Menyusun Fungsi dengan Keluaran Diskret {/* id: logic-gates-can-build-any-function-but-arent-smooth */}
 
-Every computer is built from **logic gates**: tiny components that combine true-or-false values, written as 1 and 0.
+Komputer dibangun dari **gerbang logika**. Komponen sederhana ini mengolah nilai benar atau salah, yang ditulis sebagai 1 dan 0.
 
-- **AND**: "Are *both* things true?" You need an umbrella if it's raining AND you're going outside.
-- **OR**: "Is *at least one* thing true?" You'll get wet if it's raining OR someone sprays you with a hose.
-- **XOR** (short for "exclusive or"): "Is *exactly one* thing true?" "You can have cake or ice cream" usually means one or the other, but not both.
-- **NOT**: Flips the answer. NOT true is false, NOT false is true.
+- **AND** bernilai benar jika *keduanya* benar. Kamu perlu payung jika hujan AND kamu akan keluar.
+- **OR** bernilai benar jika *setidaknya salah satu* benar. Kamu bisa basah jika hujan OR seseorang menyemprotmu dengan selang.
+- **XOR** bernilai benar jika *tepat satu* masukan benar. Kalau boleh memilih satu hidangan penutup, kamu bisa memilih kue atau es krim.
+- **NOT** membalik masukan. NOT 1 menghasilkan 0, dan NOT 0 menghasilkan 1.
 
 <LogicGatePlaygroundWidget>
-Tap the inputs to toggle them between 0 and 1. Switch between AND, OR, XOR, and NOT with the tabs. Tap the truth table rows to jump to that input combination.
+Tekan masukan untuk mengubahnya antara 0 dan 1. Buka tab AND, OR, XOR, dan NOT, lalu pilih baris di tabel kebenaran untuk mencoba kombinasi tertentu.
 </LogicGatePlaygroundWidget>
 
-Wire gates together, with the output of one feeding the input of the next, and you can compute anything a computer can. A couple of gates can add two digits of binary (numbers written using only 0s and 1s). A few thousand gates flew astronauts to the Moon. The chip in your phone has billions.
+Saat gerbang dirangkai, keluaran satu gerbang dapat menjadi masukan bagi gerbang lain. Dengan beberapa gerbang, kita bisa menjumlahkan dua digit biner. Ribuan gerbang membantu menjalankan komputer yang membawa astronaut ke Bulan. Cip ponsel modern memiliki miliaran gerbang.
 
 <GateScaleWidget>
-Step through the tabs, from one gate to billions. You don't need to follow how any of these circuits work. Just notice that every one is built from the same simple gates, wired together.
+Ikuti contoh dari satu gerbang sampai miliaran. Perhatikan bagaimana rangkaian yang rumit masih tersusun dari komponen dasar yang sama.
 </GateScaleWidget>
 
-But you can't train a circuit of gates. The only things you can change are choices like "is this gate an AND or an OR?", and you can't make a gate 1% more like an OR. Its outputs snap between 0 and 1, so a small change either does nothing or flips the answer completely. There's no slope to follow.
+Rangkaian gerbang biasa sulit dilatih dengan gradient descent. Pada gerbang diskret, kita memilih operasi seperti AND atau OR, dan keluarannya melompat antara 0 dan 1. Perubahan kecil belum tentu memberikan petunjuk arah yang bisa dipakai.
 
 <KeyInsight>
-**Logic gates can build any function, but they aren't smooth.** What we want is something that acts like a logic gate, but whose behavior slides smoothly as you turn its knobs. We'll build it in three steps.
+**Gerbang logika dapat digabungkan untuk menghitung fungsi yang kompleks.** Untuk melatih rangkaiannya dengan gradien, kita perlu membuat perilakunya berubah lebih mulus saat parameternya digeser.
 </KeyInsight>
 
-## Step 1: Values Between True and False
+## Langkah 1: Nilai di Antara Benar dan Salah {/* id: step-1-values-between-true-and-false */}
 
-Logic gates work on 0 (false) and 1 (true). But what if, rather than just 0 or 1, an input could be any number between 0 and 1? Then 0.2 could mean "probably not", 0.5 "not sure", and 0.9 "almost certainly". That's closer to the real world, where we're rarely completely sure of anything.
+Gerbang logika biasanya memakai 0 untuk salah dan 1 untuk benar. Kita bisa memperluasnya dengan nilai di antara 0 dan 1. Nilai 0,2 bisa dibaca sebagai “kemungkinan kecil”, 0,5 sebagai “belum pasti”, dan 0,9 sebagai “hampir yakin”.
 
-Here's a way to compute AND that works with numbers like these: add up the two inputs, and if the total is more than 1.5, output 1. Otherwise output 0. When the inputs are exactly 0 or 1, only 1 + 1 gets over 1.5, so this is exactly AND.
+Untuk menirukan AND, jumlahkan kedua masukan dan keluarkan 1 jika totalnya lebih besar daripada 1,5. Jika tidak, keluarkan 0. Untuk masukan biner, hanya 1 + 1 yang melampaui 1,5.
 
 <ThresholdGateWidget gate="AND">
-Tap each row of the table and check that the output matches AND. Then slide the inputs to in-between values and read what each one means. How sure do both inputs need to be before AND says yes?
+Tekan tiap baris dan periksa apakah hasilnya cocok dengan AND. Setelah itu, geser masukan ke nilai antara 0 dan 1. Seberapa tinggi kedua masukan agar keluarannya menjadi 1?
 </ThresholdGateWidget>
 
-OR works the same way with a lower bar: output 1 if the total is more than 0.5. Any single 1 gets over that.
+OR bekerja dengan ambang yang lebih rendah. Keluarkan 1 jika totalnya lebih besar daripada 0,5. Satu masukan bernilai 1 saja sudah cukup.
 
 <ThresholdGateWidget gate="OR">
-Tap each row and check that the output matches OR. The only difference from AND is where the bar sits.
+Periksa hasil OR pada setiap baris. Bandingkan posisi ambangnya dengan AND.
 </ThresholdGateWidget>
 
-NOT needs one more idea: multiply the input by −1 before adding. Then output 1 if the total is more than −0.5. An input of 0 gives a total of 0, which is more than −0.5, so the output is 1. An input of 1 gives −1, which isn't, so the output is 0.
+Gerbang NOT membutuhkan satu langkah tambahan. Kalikan masukan dengan −1, lalu keluarkan 1 jika hasilnya lebih besar daripada −0,5. Masukan 0 menghasilkan 0, sehingga keluarannya 1. Masukan 1 menghasilkan −1, sehingga keluarannya 0.
 
 <ThresholdGateWidget gate="NOT">
-Slide the input from 0 to 1 and watch the total move the *other* way. Multiplying by −1 is what flips the answer.
+Geser masukan dari 0 ke 1 dan lihat bagaimana totalnya bergerak ke arah sebaliknya. Perkalian dengan −1 membalik respons terhadap masukan.
 </ThresholdGateWidget>
 
-## Step 2: The Gate That Does Everything
+## Langkah 2: Satu Gerbang untuk Berbagai Operasi {/* id: step-2-the-gate-that-does-everything */}
 
-All three gates follow the same pattern, so we can make one machine that can be any of them:
+Ketiga gerbang mengikuti pola yang sama. Kita bisa membuat satu unit yang perilakunya ditentukan oleh dua jenis parameter.
 
-1. Multiply each input by a number called its **weight**. The weight says how much that input counts, and a negative weight means the input counts *against* the answer.
-2. Add up the weighted inputs, plus one more number called the **bias**. The bias replaces the bar. Instead of asking "is the total more than 1.5?", we add a bias of −1.5 and ask "is the total more than 0?" It's the same question.
-3. If the total is more than 0, output 1. Otherwise output 0. We'll call this the **cutoff**.
+1. Kalikan setiap masukan dengan **bobot**. Bobot menentukan seberapa besar pengaruh masukan. Bobot negatif membuat masukan itu mengurangi total.
+2. Jumlahkan semua hasil perkalian, lalu tambahkan **bias**. Misalnya, membandingkan jumlah awal dengan 1,5 setara dengan menambahkan bias −1,5 dan membandingkan hasilnya dengan 0.
+3. Jika total lebih besar daripada 0, keluarkan 1. Jika tidak, keluarkan 0. Nilai 0 di sini menjadi **ambang**.
 
 <CutoffGateWidget>
-Tap AND, OR, and NOT A to see the weights and bias for each gate, and check the table underneath. Then set the knobs yourself. Can you find other settings that also compute AND? What does a weight of 0 do?
+Pilih AND, OR, atau NOT A untuk melihat bobot dan biasnya, lalu periksa tabel kebenaran. Coba atur nilainya sendiri agar unit masih menghitung AND. Apa yang terjadi jika bobot salah satu masukan menjadi 0?
 </CutoffGateWidget>
 
-This is real progress. Which gate we get is no longer a choice between separate parts. It's set by numbers, the weights and the bias, and those are knobs, just like the knobs of the models in <Ch slug="computation" />. (This add-then-compare machine is called a *perceptron*, and it was invented in 1958.)
+Kita bisa mengubah jenis operasi dengan mengatur bobot dan bias, sama seperti pada model di <Ch slug="computation" />. Unit dengan penjumlahan berbobot dan ambang ini biasa disebut *perceptron*.
 
-But it's still not smooth. Try nudging the bias in the playground above: the output doesn't change at all, until suddenly it flips from 0 to 1. That's the stepped curve from <Ch slug="optimization" /> again.
+Coba geser bias sedikit. Keluaran bisa tetap sama sampai total melintasi ambang, lalu tiba-tiba berubah. Ini mirip kurva bertangga di <Ch slug="optimization" />.
 
-## Step 3: Replace the Cutoff With a Slope
+## Langkah 3: Mengganti Ambang Tajam dengan Kurva Mulus {/* id: step-3-replace-the-cutoff-with-a-slope */}
 
-The fix is to replace the sudden cutoff with a smooth S-shaped curve called the **sigmoid**. It squashes any number into the range 0 to 1. Large positive totals become close to 1. Large negative totals become close to 0. Totals near 0 get a value in between. Think of it as a **dimmer switch** instead of a light switch: instead of snapping between off and on, it slides smoothly between them.
+Kita bisa mengganti fungsi ambang dengan kurva berbentuk S yang disebut **sigmoid**. Fungsi ini mengubah angka menjadi nilai antara 0 dan 1. Nilai positif yang besar menghasilkan keluaran mendekati 1. Nilai negatif yang besar secara mutlak menghasilkan keluaran mendekati 0. Peralihannya paling cepat di sekitar tengah.
 
 <SigmoidExplorerWidget>
-Drag the input slider left and right. The output stays glued near 0 or 1 for extreme values, but changes rapidly in the middle. Where does the steepest part of the curve fall?
+Geser masukan ke kiri dan ke kanan. Pada nilai ekstrem, keluaran mendekati 0 atau 1. Di bagian tengah, keluarannya berubah lebih cepat. Di mana bagian kurva paling curam?
 </SigmoidExplorerWidget>
 
-The key property for us: when you change a weight by a small amount, the output now changes by a small amount. No sudden jumps. That's exactly what <Ch slug="optimization" /> told us we need.
+Dengan fungsi seperti ini, perubahan bobot yang kecil dapat menghasilkan perubahan keluaran yang kecil. Itulah sifat yang membantu kita menerapkan metode optimasi dari <Ch slug="optimization" />.
 
-## The Artificial Neuron
+## Neuron Buatan {/* id: the-artificial-neuron */}
 
-Put Steps 2 and 3 together and you have an **artificial neuron**, the building block of every neural network. A neuron does two things:
+Jika kedua langkah terakhir digabungkan, kita mendapatkan **neuron buatan**. Unit ini melakukan dua operasi:
 
-1. **Weighted sum.** Multiply each input by its weight, add them up, and add the bias.
-2. **Activation function.** Pass the total through a smooth function, such as the sigmoid, which decides how strongly the neuron responds.
+1. **Jumlah berbobot.** Kalikan setiap masukan dengan bobotnya, jumlahkan, lalu tambahkan bias.
+2. **Fungsi aktivasi.** Masukkan totalnya ke fungsi seperti sigmoid untuk menghitung respons neuron.
 
-The name comes from brain cells, which we'll compare at the end of this chapter. Below is the same machine you played with in Step 2, with the cutoff swapped for the sigmoid.
+Namanya terinspirasi dari sel saraf. Dalam simulasi di bawah, fungsi ambang pada contoh perceptron sudah diganti dengan sigmoid.
 
 <NeuronFreePlayWidget>
-Tap **AND**, **OR**, and **NOT A** and watch the weights glide to each gate. Unlike the cutoff machine, the output now slides smoothly as the weights move, instead of jumping. Then slide the inputs to in-between values and see how the output responds. Finally, try to set the knobs so the neuron computes XOR.
+Pilih **AND**, **OR**, dan **NOT A**, lalu amati perubahan bobot serta keluarannya. Geser masukan ke nilai antara 0 dan 1. Terakhir, coba atur bobot dan bias sehingga satu neuron menghitung XOR.
 </NeuronFreePlayWidget>
 
-This neuron has two inputs, so that it can work like a logic gate. In practice, neurons can have many more. Neurons in modern AI systems often have thousands of inputs, each with its own weight. The recipe stays the same: multiply each input by its weight, add them all up along with the bias, and pass the total through the activation function.
+Neuron contoh ini hanya punya dua masukan. Pada jaringan sungguhan, satu neuron dapat menerima ribuan masukan dengan bobot yang berbeda. Langkah perhitungannya tetap sama.
 
 <KeyInsight>
-**A neuron is a smooth, trainable logic gate.** With the right weights it can compute AND, OR, NOT, and more. Because small changes to the weights produce small changes in the output, we can find those weights using optimization. And neurons handle in-between values naturally, which suits messy, uncertain real-world data.
+**Neuron buatan menggabungkan penjumlahan berbobot dan fungsi aktivasi.** Kombinasi ini dapat menirukan operasi seperti AND, OR, dan NOT sambil menghasilkan keluaran yang lebih mulus untuk membantu pelatihan.
 </KeyInsight>
 
-## Three Neurons Solve XOR
+## Tiga Neuron untuk Memecahkan XOR {/* id: three-neurons-solve-xor */}
 
-Logic gates become powerful when you wire them together, and the same is true of neurons. The simplest example is **XOR**, which means "one or the other, but not both." A single neuron can't compute XOR: whatever weights you give it, it can't get all four input combinations right at once. But two neurons feeding into a third can. The two middle neurons are called **hidden neurons**, because they don't produce the final answer. They work out partial answers that the output neuron needs:
+**XOR** mengharuskan tepat satu dari dua masukan bernilai benar. Satu neuron dengan ambang linear tidak bisa mengelompokkan keempat kombinasi masukan XOR dengan benar. Kita bisa memecah tugasnya menjadi dua perhitungan antara dan satu perhitungan akhir.
 
-- **Hidden Neuron 1** computes OR: "is *at least one* input on?"
-- **Hidden Neuron 2** computes NAND (not-and): "are they *not both* on?"
-- **Output neuron** computes AND of those two results: "at least one is on, AND they're not both on." That's XOR.
+- **Neuron tersembunyi pertama** menghitung OR, yaitu apakah setidaknya satu masukan aktif.
+- **Neuron tersembunyi kedua** menghitung NAND, yaitu apakah kedua masukan tidak aktif secara bersamaan.
+- **Neuron keluaran** menghitung AND dari kedua hasil tersebut. Keluaran aktif hanya jika ada setidaknya satu masukan aktif dan keduanya tidak aktif sekaligus.
 
 <TwoNeuronXORWidget>
-Tap each neuron to see its weights. Tap the input nodes to toggle them between 0 and 1 and trace the signal through. Then hit Optimize and watch all three neurons find the right weights together.
+Pilih tiap neuron untuk melihat bobotnya. Ubah masukan antara 0 dan 1, lalu ikuti sinyalnya melewati jaringan. Jalankan optimasi untuk melihat ketiga neuron menyesuaikan bobotnya bersama-sama.
 </TwoNeuronXORWidget>
 
-<Callout type="info" title="The XOR Crisis">
-In 1969, Minsky and Papert published *Perceptrons*, proving that single-layer networks can't solve XOR. This was taken as proof that neural networks were a dead end, and it killed most neural network research for over a decade: the "AI winter." The fix was always sitting there, obvious in hindsight: use more than one layer.
+<Callout type="info" title="Krisis XOR">
+Dalam *Perceptrons* (1969), Minsky dan Papert menunjukkan keterbatasan perceptron satu lapis, termasuk ketidakmampuannya menghitung XOR. Hasil ini ikut membentuk pandangan terhadap jaringan saraf pada masa itu. Dengan menambah lapisan, jaringan bisa menggabungkan beberapa keputusan sederhana untuk menghitung XOR.
 </Callout>
 
-## Neural Networks
+## Jaringan Saraf {/* id: neural-networks */}
 
-A **neural network** is just many neurons wired together like this, arranged in **layers**. Each neuron takes its inputs from the layer before and passes its output to the layer after. Every connection has its own weight, and every neuron has its own bias. Together, those weights and biases are the network's knobs, which training adjusts.
+**Jaringan saraf** menyusun neuron ke dalam **lapisan**. Neuron menerima keluaran lapisan sebelumnya dan mengirim hasilnya ke lapisan berikutnya. Setiap koneksi memiliki bobot, dan tiap neuron memiliki bias. Pelatihan menyesuaikan parameter tersebut.
 
 <NetworkOverviewWidget>
-Tap the different neurons to see what each type does.
+Pilih beberapa neuron untuk membandingkan peran neuron masukan, tersembunyi, dan keluaran.
 </NetworkOverviewWidget>
 
-XOR needed a single hidden layer working out partial answers. Harder problems need many. You can't jump straight from raw pixels to "that's a cat," so you build up through stepping stones. The first hidden layer might detect simple patterns: edges, color patches, textures. The next combines those into parts: eyes, ears, fur. A later layer combines *those* into whole objects: "cat" or "dog." GPT-3 has 96 layers, and the most advanced models today likely have more.
+Satu lapisan tersembunyi cukup untuk contoh XOR. Tugas yang lebih kompleks sering memakai banyak lapisan. Pada pengenalan gambar, lapisan awal bisa menangkap pola sederhana seperti tepi atau tekstur. Lapisan selanjutnya menggabungkannya menjadi bagian objek dan kemudian representasi objek yang lebih utuh. Sebagai gambaran skala, GPT-3 terbesar memakai 96 lapisan.
 
-No human decides what each layer computes. The network learns that as part of its training, using the same recipe as always: make a tiny change to the knobs that reduces the error. Every weight affects the final output, so for every weight we can work out which way to nudge it to reduce the error (its **gradient**, from <Ch slug="optimization" />). An algorithm called **backpropagation** works this out for every weight at once, by flowing the error signal backward through the layers.
+Jaringan mempelajari peran setiap lapisan selama pelatihan. Karena bobot memengaruhi keluaran akhir, kita dapat menghitung bagaimana setiap bobot memengaruhi loss. Algoritme **backpropagation** menghitung gradien itu secara efisien dengan meneruskan informasi turunan dari lapisan akhir ke lapisan sebelumnya. Gradiennya kemudian digunakan oleh metode optimasi yang dibahas di <Ch slug="optimization" />.
 
-## A Smooth Universal Approximator
+## Aproksimator Universal dengan Aktivasi Mulus {/* id: a-smooth-universal-approximator */}
 
-Now we can see why a neural network has both properties from the start of this chapter. Each neuron can act as a logic gate, and logic gates can build any function, so a big enough network can too. And every weight is a smooth knob, so optimization can find the right settings. Smooth logic gates are only one way to think about neural networks, though: trained networks rarely look like tidy circuits, and later chapters offer more realistic pictures, starting with <Ch slug="vectors" />'s view of a neuron as a detector.
+Jaringan yang cukup besar bisa mendekati berbagai fungsi dengan menggabungkan banyak neuron. Jika fungsi aktivasinya sesuai, gradien dapat dipakai untuk mencari nilai parameter. Gambaran gerbang logika membantu kita mulai dari contoh sederhana. Di <Ch slug="vectors" />, kita akan melihat neuron dari sudut pandang lain, yaitu sebagai pendeteksi pola.
 
-## How Do Networks Compare to Brains?
+## Bagaimana Jaringan Saraf Dibandingkan dengan Otak? {/* id: how-do-networks-compare-to-brains */}
 
-Artificial neurons were inspired by the neurons in our brains, which also add up weighted signals from many others and fire when the total is high enough. Each connection between brain neurons, called a **synapse**, plays roughly the role of a weight. So here's how brains and AI systems compare, counting synapses and weights:
+Neuron buatan terinspirasi dari sel saraf yang menerima dan menanggapi sinyal dari sel lain. Sambungan biologis yang disebut **sinapsis** dapat dibandingkan secara kasar dengan bobot pada model.
 
 <NeuronScaleComparisonWidget />
 
-There's something strange in this chart. Today's largest language models have roughly as many parameters as a mouse brain has synapses (though comparing artificial parameters to biological synapses is not an exact match). Yet they can write essays and translate languages, and mice generally can't. And elephants have more brain neurons than humans, yet aren't smarter than us. The number of connections isn't everything. What matters most is **how good the weights are**. That's what training is all about, and we'll get deeper into it in later chapters.
+Perbandingan jumlah membantu memberi gambaran tentang skala, tetapi sinapsis dan parameter adalah satuan yang berbeda. Perilaku sistem bergantung pada bagaimana koneksi tersusun dan apa yang dapat dipelajari sistem dari pengalamannya atau data pelatihannya.
 
-## What's Next
+## Selanjutnya {/* id: whats-next */}
 
-A neuron is just a weighted sum and an activation function. But what *is* that weighted sum, really? In <Ch slug="vectors" />, we'll meet **vectors**, lists of numbers that describe things, and discover that a neuron's weighted sum is actually a geometric operation called a dot product. It measures how closely the input matches what the neuron is looking for, which turns out to be a powerful way to think about what each neuron does.
+Neuron menghitung jumlah berbobot sebelum menerapkan fungsi aktivasi. Di <Ch slug="vectors" />, kita akan melihat bahwa jumlah berbobot ini merupakan **hasil kali titik**, yaitu operasi pada vektor yang dapat membantu mengukur kecocokan pola masukan dengan bobot.
 
 <TryItInPyTorch notebook="neurons">
-Build a neuron from scratch, implement AND/OR gates, watch a single neuron fail on XOR, then train a two-layer network that succeeds, and see how it splits up its inputs.
+Buat neuron dari awal, terapkan gerbang AND dan OR, amati kesulitan satu neuron pada XOR, lalu latih jaringan dua lapis yang dapat menyelesaikannya.
 </TryItInPyTorch>

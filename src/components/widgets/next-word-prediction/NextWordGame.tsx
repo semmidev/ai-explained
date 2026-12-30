@@ -64,8 +64,8 @@ export function NextWordGame() {
 
   return (
     <WidgetContainer
-      title="Guess the Next Word"
-      description="Can you predict what comes next? See what it takes."
+      title="Tebak Kata Berikutnya"
+      description="Dapatkah kamu memprediksi apa yang terjadi selanjutnya?"
       onReset={resetState}
     >
       {finished ? (
@@ -74,22 +74,20 @@ export function NextWordGame() {
             {score} / {SENTENCES.length}
           </div>
           <div className="text-sm text-muted">
-            You got {score} out of {SENTENCES.length} right.
+            Kamu punya {score} dari {SENTENCES.length} Benar.
           </div>
           <div className="mx-auto max-w-md rounded-lg bg-surface px-4 py-3 text-left text-sm text-foreground">
-            To predict the next word well, you need to understand{" "}
-            <span className="font-semibold">grammar</span>,{" "}
-            <span className="font-semibold">facts about the world</span>,{" "}
-            <span className="font-semibold">emotions</span>, and{" "}
-            <span className="font-semibold">common sense</span>. A model that
-            can do this well must have learned a lot about language — and the
-            world.
+            Untuk memprediksi kata berikutnya dengan baik, kamu perlu memahami{" "}
+            <span className="font-semibold">tata bahasa</span>,{" "}
+            <span className="font-semibold">fakta-fakta tentang dunia</span>,{" "}
+            <span className="font-semibold">emosi</span>, dan{" "}
+            <span className="font-semibold">akal sehat</span>Sebuah model yang dapat melakukan hal ini dengan baik pasti telah belajar banyak tentang bahasa dan dunia.
           </div>
           <button
             onClick={resetState}
             className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
           >
-            Play Again
+            Putar Lagi
           </button>
         </div>
       ) : (
@@ -97,10 +95,10 @@ export function NextWordGame() {
           {/* Progress */}
           <div className="flex items-center justify-between text-xs text-muted">
             <span>
-              Question {currentIdx + 1} of {SENTENCES.length}
+              Pertanyaan {currentIdx + 1} dari {SENTENCES.length}
             </span>
             <span className="font-mono">
-              Score: {score}/{currentIdx + (checked ? 1 : 0)}
+              Nilai: {score}/{currentIdx + (checked ? 1 : 0)}
             </span>
           </div>
 
@@ -120,7 +118,7 @@ export function NextWordGame() {
                 value={guess}
                 onChange={(e) => setGuess(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Type your guess..."
+                placeholder="Ketik tebakanmu..."
                 className="flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent/30"
                 autoFocus
               />
@@ -129,7 +127,7 @@ export function NextWordGame() {
                 disabled={!guess.trim()}
                 className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark disabled:opacity-40"
               >
-                Check
+                Periksa
               </button>
             </div>
           ) : (
@@ -137,13 +135,12 @@ export function NextWordGame() {
               {/* Result */}
               {isCorrect ? (
                 <div className="flex items-center gap-2 rounded-md bg-green-50 px-3 py-2 text-sm font-medium text-green-700">
-                  <span className="text-lg">&#10003;</span> Nice! &ldquo;{guess.trim()}&rdquo; is a
-                  great prediction.
+                  <span className="text-lg">&#10003;</span> Bagus!{guess.trim()}Ini adalah prediksi yang hebat.
                 </div>
               ) : (
                 <div className="space-y-2">
                   <div className="rounded-md bg-error/10 px-3 py-2 text-sm text-error">
-                    &ldquo;{guess.trim()}&rdquo; wasn&apos;t in our list. Common answers:
+                    “{guess.trim()}Tidak ada dalam daftar kami
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {sentence.answers.map((a) => (
@@ -166,7 +163,7 @@ export function NextWordGame() {
                 onClick={handleNext}
                 className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
               >
-                {currentIdx + 1 >= SENTENCES.length ? "See Results" : "Next"}
+                {currentIdx + 1 >= SENTENCES.length ? "Lihat Hasil" : "Berikutnya"}
               </button>
             </div>
           )}

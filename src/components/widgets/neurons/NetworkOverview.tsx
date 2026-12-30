@@ -13,10 +13,10 @@ const W = 500;
 const H = 240;
 
 const LAYERS = [
-  { label: "Input", count: 3, color: "#3b82f6", bg: "#f0f4ff" },
+  { label: "Masukan", count: 3, color: "#3b82f6", bg: "#f0f4ff" },
   { label: "Hidden", count: 5, color: "#f59e0b", bg: "#fef9ee" },
   { label: "Hidden", count: 4, color: "#f59e0b", bg: "#fef9ee" },
-  { label: "Output", count: 2, color: "#10b981", bg: "#f0fdf4" },
+  { label: "Keluaran", count: 2, color: "#10b981", bg: "#f0fdf4" },
 ];
 
 const LAYER_XS = [80, 200, 320, 430];
@@ -59,15 +59,15 @@ export function NetworkOverview() {
 
   return (
     <WidgetContainer
-      title="A Neural Network"
-      description="Layers of neurons, connected together"
+      title="Contoh Jaringan Saraf"
+      description="Lapisan neuron, terhubung bersama-sama"
       onReset={() => setSelected(null)}
     >
       <svg
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full max-w-[560px]"
-        aria-label="Diagram of a neural network with input, hidden, and output layers"
+        aria-label="Diagram dari jaringan saraf dengan input, tersembunyi, dan output lapis"
       >
         {/* Connections between layers */}
         {nodePositions.map((layerNodes, li) => {
@@ -164,7 +164,7 @@ export function NetworkOverview() {
         </p>
       ) : (
         <div className="mt-3 max-w-[560px] rounded-lg border-2 border-dashed border-accent/40 bg-accent/5 px-4 py-3 text-center text-sm font-medium text-accent">
-          👆 Tap any neuron to learn what it does.
+          Tekan setiap neuron untuk belajar apa yang dilakukannya.
         </div>
       )}
     </WidgetContainer>

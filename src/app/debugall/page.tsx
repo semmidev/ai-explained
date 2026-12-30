@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function DebugAllPage() {
   return (
     <main style={{ maxWidth: 700, margin: "2rem auto", padding: "0 1rem" }}>
-      <h1>All Chapters (debug)</h1>
+      <h1>Semua Bab (debug)</h1>
       <ul style={{ listStyle: "none", padding: 0 }}>
         {chapters.map((ch) => (
           <li key={ch.slug} style={{ marginBottom: "0.5rem" }}>
@@ -21,7 +21,7 @@ export default function DebugAllPage() {
                 color: ch.ready ? "green" : "gray",
               }}
             >
-              {ch.ready ? "ready" : "coming soon"}
+              {ch.ready ? "Siap" : "segera datang"}
             </span>
           </li>
         ))}

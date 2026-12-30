@@ -89,8 +89,8 @@ export function VelocityExplorer() {
 
   return (
     <WidgetContainer
-      title="Velocity as a Vector"
-      description="Drag the arrow to change speed and direction"
+      title="Velocity sebagai Vektor"
+      description="Seret panah untuk mengubah kecepatan dan arah"
       onReset={handleReset}
     >
       <div className="grid gap-4 sm:grid-cols-[auto_auto] justify-start items-start">
@@ -139,10 +139,10 @@ export function VelocityExplorer() {
 
           <div className="mt-3 rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
             <div className="font-mono text-xs">
-              velocity = ({vx.toFixed(2)}, {vy.toFixed(2)})
+              kecepatan = ({vx.toFixed(2)}, {vy.toFixed(2)})
             </div>
             <div className="text-sm text-muted">
-              Heading <span className="font-semibold text-foreground">{dirLabel}</span> at speed{" "}
+              Tajuk <span className="font-semibold text-foreground">{dirLabel}</span> kecepatan{" "}
               <span className="font-semibold text-foreground">{speed.toFixed(2)}</span>
             </div>
           </div>

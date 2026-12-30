@@ -12,8 +12,8 @@ export function PromptsAndCompletions() {
 
   return (
     <WidgetContainer
-      title="Prompts and completions"
-      description="Give a model some text, and it writes the text that follows."
+      title="Prompt dan completion"
+      description="Berikan contoh beberapa teks, dan tulislah ayat berikut ini."
       onReset={() => setExampleId(promptExamples[0].id)}
     >
       <WidgetTabs
@@ -25,7 +25,7 @@ export function PromptsAndCompletions() {
       <div className="overflow-hidden rounded-lg border border-widget-border">
         <div className="border-b border-widget-border bg-surface px-4 py-2">
           <span className="text-xs font-bold uppercase tracking-widest text-muted">
-            The prompt
+            prompt
           </span>
         </div>
         <div className="whitespace-pre-wrap bg-surface px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
@@ -36,7 +36,7 @@ export function PromptsAndCompletions() {
       <div className="mt-4 overflow-hidden rounded-lg border border-accent/40">
         <div className="border-b border-accent/30 bg-accent/10 px-4 py-2">
           <span className="text-xs font-bold uppercase tracking-widest text-accent">
-            The completion
+            completion
           </span>
         </div>
         <div className="whitespace-pre-wrap bg-accent/5 px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
@@ -47,7 +47,7 @@ export function PromptsAndCompletions() {
       <div className="mt-4 overflow-hidden rounded-lg border border-dashed border-border">
         <div className="border-b border-border bg-foreground/[0.03] px-4 py-2">
           <span className="text-xs font-bold uppercase tracking-widest text-muted">
-            The two of them together
+            Mereka berdua bersama-sama
           </span>
         </div>
         <div className="whitespace-pre-wrap px-4 py-3 font-mono text-sm leading-relaxed">

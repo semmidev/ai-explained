@@ -1,17 +1,17 @@
 import { test, expect, type Page } from "@playwright/test";
 
 async function fillRequired(page: Page) {
-  await page.getByLabel("Your email").fill("teacher@example.com");
-  await page.getByLabel("School or organization").fill("Playwright High");
+  await page.getByLabel("Email kamu").fill("teacher@example.com");
+  await page.getByLabel("Sekolah atau organisasi").fill("Playwright High");
   // Not getByLabel: the "Fitting it into a course" section also matches "Course".
-  await page.getByRole("textbox", { name: "Course" }).fill("AI and Society");
+  await page.getByRole("textbox", { name: "Kelas atau mata pelajaran" }).fill("AI dan Masyarakat");
 }
 
 test.describe("Educators page", () => {
   test("renders every part of the course with linked chapters", async ({ page }) => {
     await page.goto("/educators");
-    await expect(page.getByRole("heading", { level: 1, name: "For educators" })).toBeVisible();
-    for (const part of ["The building blocks", "Meaning as numbers", "The transformer", "From model to assistant"]) {
+    await expect(page.getByRole("heading", { level: 1, name: "Untuk Pengajar" })).toBeVisible();
+    for (const part of ["Dasar-Dasar AI", "Makna dalam Angka", "Arsitektur Transformer", "Dari Model ke Asisten"]) {
       await expect(page.getByRole("heading", { name: new RegExp(part) })).toBeVisible();
     }
     await expect(page.getByRole("link", { name: "Attention", exact: true })).toHaveAttribute("href", "/attention");
@@ -19,7 +19,7 @@ test.describe("Educators page", () => {
 
   test("is linked from the site header", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("banner").getByRole("link", { name: "For educators" }).click();
+    await page.getByRole("banner").getByRole("link", { name: "Untuk Pengajar" }).click();
     await expect(page).toHaveURL(/\/educators$/);
   });
 
@@ -30,10 +30,10 @@ test.describe("Educators page", () => {
       return route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
     });
     await page.goto("/educators");
-    await page.getByLabel("Your email").fill("teacher@example.com");
-    await page.getByRole("button", { name: "Send" }).click();
+    await page.getByLabel("Email kamu").fill("teacher@example.com");
+    await page.getByRole("button", { name: "Kirim" }).click();
 
-    await expect(page.getByLabel("School or organization")).toHaveJSProperty("validity.valueMissing", true);
+    await expect(page.getByLabel("Sekolah atau organisasi")).toHaveJSProperty("validity.valueMissing", true);
     expect(posted).toBe(false);
   });
 
@@ -45,15 +45,15 @@ test.describe("Educators page", () => {
     });
     await page.goto("/educators");
     await fillRequired(page);
-    await page.getByLabel(/how many students/i).fill("30");
-    await page.getByRole("button", { name: "Send" }).click();
+    await page.getByLabel(/perkiraan jumlah siswa/i).fill("30");
+    await page.getByRole("button", { name: "Kirim" }).click();
 
-    await expect(page.getByText(/it means a lot/i)).toBeVisible();
+    await expect(page.getByText(/terima kasih/i)).toBeVisible();
     expect(body).toMatchObject({
       type: "educator",
       email: "teacher@example.com",
       organization: "Playwright High",
-      course: "AI and Society",
+      course: "AI dan Masyarakat",
       students: "30",
     });
   });
@@ -65,6 +65,6 @@ test.describe("Educators page", () => {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow).toBe(0);
-    await expect(page.getByRole("banner").getByRole("link", { name: "For educators" })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Untuk Pengajar" })).toBeVisible();
   });
 });

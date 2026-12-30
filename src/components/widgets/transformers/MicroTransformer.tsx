@@ -164,7 +164,7 @@ function InternalsView({
   return (
     <div>
       <div className="mb-3 text-xs text-muted">
-        The last token&apos;s representation as it flows through each layer:
+        representasi token yang terakhir ketika mengalir melalui setiap lapis:
       </div>
       <div className="flex flex-wrap gap-4">
         {result.layerOutputs.map((output, l) => {
@@ -178,7 +178,7 @@ function InternalsView({
           return (
             <div key={l} className="flex flex-col items-center">
               <div className="mb-1 text-[9px] font-medium text-muted">
-                Layer {l + 1}
+                Lapis {l + 1}
               </div>
               <div className="flex gap-px">
                 {Array.from(
@@ -207,9 +207,8 @@ function InternalsView({
         })}
       </div>
       <div className="mt-3 text-[10px] text-muted">
-        Blue = positive, red = negative. Each bar is one dimension of the{" "}
-        {config.embed_dim}-dimensional embedding. Notice how the pattern
-        changes as information flows through layers.
+        Biru = positif, merah = negatif. setiap bar adalah salah satu dimensi{" "}
+        {config.embed_dim}-dimensi embedding. Perhatikan bagaimana perubahan pola sebagai informasi mengalir melalui lapisan.
       </div>
     </div>
   );
@@ -270,7 +269,7 @@ export function MicroTransformer() {
     return (
       <WidgetContainer
         title="Micro Transformer (50K params)"
-        description="A real transformer running in your browser"
+        description="transformer asli berjalan dalam peramban kamu"
       >
         <div className="flex items-center justify-center py-12">
           <div className="flex items-center gap-3 text-sm text-muted">
@@ -294,7 +293,7 @@ export function MicroTransformer() {
                 strokeLinecap="round"
               />
             </svg>
-            Loading micro transformer model…
+            Memuat model transformer mikro..
           </div>
         </div>
       </WidgetContainer>
@@ -305,11 +304,10 @@ export function MicroTransformer() {
     return (
       <WidgetContainer
         title="Micro Transformer (50K params)"
-        description="A real transformer running in your browser"
+        description="transformer asli berjalan dalam peramban kamu"
       >
         <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-700 dark:text-amber-400">
-          {error} — The model hasn&apos;t been trained and uploaded yet. This
-          widget will work once the model weights are available on R2.
+          {error} ▪ Model ini belum dilatih dan diunggah. Widget ini akan bekerja setelah berat model tersedia pada R2.
         </div>
       </WidgetContainer>
     );
@@ -318,7 +316,7 @@ export function MicroTransformer() {
   return (
     <WidgetContainer
       title="Micro Transformer (50K params)"
-      description="A real transformer running in your browser — see every computation"
+      description="transformer asli berjalan di peramban kamu melihat setiap komputasi"
       onReset={handleReset}
     >
       {/* Preset buttons */}
@@ -346,13 +344,13 @@ export function MicroTransformer() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-          placeholder="Type a prompt..."
+          placeholder="Ketik prompt..."
         />
         <div className="mt-1 flex items-center justify-between text-[10px] text-muted">
-          <span>{tokens.length} tokens</span>
+          <span>{tokens.length} token</span>
           <span>
-            {model!.config.num_layers} layer, {model!.config.num_heads} heads,{" "}
-            {model!.config.embed_dim}d embeddings
+            {model!.config.num_layers} lapis, {model!.config.num_heads} kepala,{" "}
+            {model!.config.embed_dim}d embedding
           </span>
         </div>
       </div>
@@ -365,7 +363,7 @@ export function MicroTransformer() {
         {tab === "predictions" && (
           <div>
             <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-              Top predictions (click to extend)
+              Prediksi atas (klik untuk memperpanjang)
             </div>
             {predictions.length > 0 ? (
               <PredictionBars
@@ -374,7 +372,7 @@ export function MicroTransformer() {
               />
             ) : (
               <div className="py-8 text-center text-sm text-muted">
-                Type something to see predictions
+                Ketik sesuatu untuk melihat prediksi
               </div>
             )}
           </div>

@@ -78,7 +78,7 @@ export function VectorsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="va"
       css={css}
-      label="Animals drawn as arrows on size and fluffiness axes, with cat and dog pointing in similar directions"
+      label="Binatang - binatang yang ditarik sebagai anak panah dengan kapak ukuran dan bulu, dengan kucing dan anjing yang menunjuk ke arah yang sama"
     >
       <path
         d={`M${ORIGIN.x},18 V${ORIGIN.y} H306`}
@@ -87,10 +87,10 @@ export function VectorsArt({ accent }: { accent: string }) {
         strokeWidth={1.5}
       />
       <text x={306} y={ORIGIN.y + 16} fontSize={10} textAnchor="end" fill="#94a3b8" fontFamily="var(--font-geist-mono)">
-        size →
+        ukuran →
       </text>
       <text x={ORIGIN.x - 8} y={22} fontSize={10} textAnchor="end" fill="#94a3b8" fontFamily="var(--font-geist-mono)" transform={`rotate(-90 ${ORIGIN.x - 8} 22)`}>
-        fluffy →
+        FLEND →
       </text>
       <g className="va-arc">
         <path
@@ -100,7 +100,7 @@ export function VectorsArt({ accent }: { accent: string }) {
           strokeWidth={2}
         />
         <text x={arcMid.x + 8} y={arcMid.y - 4} fontSize={10} fill={accent} fontFamily="var(--font-geist-mono)">
-          similar
+          mirip
         </text>
       </g>
       {tips.map((t, i) => {

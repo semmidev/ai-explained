@@ -1,18 +1,19 @@
 ---
 term: prefix
-aliases: [prefixes, sentence prefix, sentence prefixes]
+aliases: [prefixes, sentence prefix, sentence prefixes, prefiks]
+short: "Bagian awal dari urutan token yang digunakan sebagai kondisi untuk memprediksi kelanjutannya."
 firstAppearance: embeddings
 ---
 
-A **prefix** is the start of a piece of text, up to the point where the next word is missing.
+**awalan** adalah awal dari sepotong teks, sampai ke titik di mana kata berikutnya hilang.
 
-A language model is given a prefix and has to predict the word that comes next. The blank at the end marks the missing word.
+Sebuah model bahasa diberikan sebuah awalan dan harus memprediksi kata yang datang berikutnya. Kosong di akhir menandai kata yang hilang.
 
-Some examples:
+Beberapa contoh:
 
-- **"I like to pet my ___"** — a prefix that is usually followed by "dog" or "cat".
-- **"I was bitten by a ___"** — followed by "dog" far more often than "wolf", because people meet far more dogs than wolves.
-- **"The capital of France is ___"** — a prefix where predicting the next word means knowing a fact.
-- **A whole conversation so far** — when a chatbot writes a reply, everything said up to that point is the prefix, and it adds one word at a time.
+- **"I like to pet my ___"** ▪ sebuah awalan yang biasanya diikuti oleh "dog" atau "cat".
+- **"I was bitten by a ___"** diikuti oleh "dog" jauh lebih sering daripada "wolf", karena orang bertemu lebih banyak anjing dari pada serigala.
+- **"The capital of France is ___"** å sebuah awalan di mana memprediksi kata berikutnya berarti mengetahui fakta.
+- **Seluruh percakapan sejauh ini** ketika seorang chatbot menulis balasan, semuanya mengatakan sampai saat itu adalah awalan, dan menambahkan satu kata pada suatu waktu.
 
-The prefix a model is working from is also called its context.
+Awalan suatu model sedang bekerja dari juga disebut konteksnya.

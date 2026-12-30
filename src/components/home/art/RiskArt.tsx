@@ -62,10 +62,10 @@ export function RiskArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="rk"
       css={buildCss(accent)}
-      label="Jobs switched one by one from a human to the AI, sending email, spending money, deploying code and flying drones, while a gauge of what is at stake fills up"
+      label="Pekerjaan beralih satu per satu dari manusia ke AI, mengirim email, menghabiskan uang, menyebarkan kode dan pesawat terbang, sementara alat pengukur apa yang dipertaruhkan mengisi"
     >
       <text x={TRACK.x} y={24} fontSize={10} fill="#64748b" fontFamily="var(--font-geist-mono)">
-        human → AI
+        MANUSIA → AI
       </text>
       {JOBS.map((job, i) => {
         const y = ROW_Y0 + i * ROW_DY;
@@ -96,7 +96,7 @@ export function RiskArt({ accent }: { accent: string }) {
         );
       })}
       <text x={GAUGE.x + GAUGE.w / 2} y={24} fontSize={10} textAnchor="middle" fill="#64748b" fontFamily="var(--font-geist-mono)">
-        at stake
+        dipertaruhkan
       </text>
       <rect x={GAUGE.x} y={GAUGE.y} width={GAUGE.w} height={GAUGE.h} rx={6} fill="white" stroke="#cbd5e1" strokeWidth={1.5} />
       <rect className="rk-gauge" x={GAUGE.x + 3} y={GAUGE.y + 3} width={GAUGE.w - 6} height={GAUGE.h - 6} rx={4} fill={accent} />

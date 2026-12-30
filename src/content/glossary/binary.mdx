@@ -1,22 +1,23 @@
 ---
 term: binary
-aliases: []
+aliases: [biner]
+short: "Sistem bilangan berbasis dua yang menggunakan digit 0 dan 1."
 firstAppearance: neurons
 ---
 
-**Binary** is a way of writing numbers using only two digits, 0 and 1. Computers use it because each digit can be stored as a simple on-or-off signal.
+**Biner** adalah cara menulis angka hanya menggunakan dua digit, 0 dan 1. Komputer menggunakannya karena setiap digit dapat disimpan sebagai sinyal on-or-off sederhana.
 
-It works just like the ordinary numbers you already use, with 2 in place of 10. In ordinary numbers, each digit is worth ten times the one to its right: 1s, 10s, 100s. So 305 means 3 hundreds, 0 tens, and 5 ones. In binary, each digit is worth *twice* the one to its right: 1s, 2s, 4s, 8s, and so on.
+Ini bekerja sama seperti angka biasa yang sudah kamu gunakan, dengan 2 di tempat 10 dalam bilangan biasa, setiap digit bernilai sepuluh kali lipat satu ke kanan: 1s, 10s, 100s. jadi 305 berarti 3 ratus, 0, dan 5 satu. dalam biner, masing-masing digit bernilai *dua kali* yang tepat: 1s, 2s, 4s, 8s, dan seterusnya.
 
-To read a binary number, add up the places that hold a 1:
+Untuk membaca angka biner, tambahkan tempat-tempat yang memegang 1:
 
 - **11** = 2 + 1 = 3
 - **101** = 4 + 1 = 5
 - **110** = 4 + 2 = 6
 - **1101** = 8 + 4 + 1 = 13
 
-Counting up from zero in binary goes: 0, 1, 10, 11, 100, 101, 110, 111, 1000.
+Menghitung dari nol dalam bilangan biner berlangsung: 0, 1, 10, 11, 100, 101, 110, 111, 1000.
 
-Adding in binary works like long addition, except that a column carries as soon as it reaches 2, rather than 10. So 1 + 1 = 10: write 0 and carry the 1. The adding circuits in the Neural Networks chapter do exactly this, using AND, OR, and XOR gates.
+Menambahkan karya biner seperti penambahan panjang, kecuali kolom yang membawa segera setelah mencapai 2, bukan 10. Jadi 1 + 1 = 10: tulis 0 dan bawa sirkuit tambahan di bab Jaringan Neural melakukan hal ini dengan tepat, menggunakan AND, OR, dan XOR.
 
-Each binary digit is called a **bit**. Eight bits can hold any number from 0 to 255, and everything a computer stores, including text, colors, and sound, is ultimately stored as bits.
+Setiap digit biner disebut **bit**. Delapan bit dapat menyimpan angka apapun dari 0 sampai 255, dan semua toko komputer, termasuk teks, warna, dan suara, pada akhirnya disimpan sebagai bit.

@@ -79,7 +79,7 @@ export function CaseTabs({ set }: { set: CaseSet }) {
                 ))}
                 {example.evidence && (
                   <>
-                    <div className="pt-1 text-xs font-bold uppercase tracking-widest text-muted">Why it&apos;s plausible</div>
+                    <div className="pt-1 text-xs font-bold uppercase tracking-widest text-muted">Mengapa masuk akal</div>
                     {example.evidence.map((paragraph) => (
                       <p key={paragraph} className="text-base leading-relaxed text-foreground">
                         {paragraph}

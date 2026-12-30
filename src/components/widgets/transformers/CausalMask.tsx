@@ -6,15 +6,15 @@ import { ToggleControl } from "../shared/ToggleControl";
 
 const SENTENCES = [
   {
-    label: "Story opening",
+    label: "Pembukaan cerita",
     words: ["Once", "upon", "a", "time", "there", "was", "a", "cat"],
   },
   {
-    label: "Simple sentence",
+    label: "Kalimat sederhana",
     words: ["The", "dog", "chased", "the", "cat", "up", "the", "tree"],
   },
   {
-    label: "With pronoun",
+    label: "Dengan kata ganti",
     words: ["The", "cat", "sat", "because", "it", "was", "very", "tired"],
   },
 ];
@@ -69,8 +69,8 @@ export function CausalMask() {
 
   return (
     <WidgetContainer
-      title="Causal Mask"
-      description="See which words each position can attend to"
+      title="Mask Kausal"
+      description="Lihat kata-kata mana yang dapat dihadirkan setiap posisi"
       onReset={handleReset}
     >
       {/* Sentence selector */}
@@ -96,7 +96,7 @@ export function CausalMask() {
       {/* Mask toggle */}
       <div className="mb-4">
         <ToggleControl
-          label="Causal mask (no peeking forward)"
+          label="Topeng kausal (tidak mengintip ke depan)"
           checked={maskEnabled}
           onChange={setMaskEnabled}
         />
@@ -105,7 +105,7 @@ export function CausalMask() {
       {/* Word selector */}
       <div className="mb-4">
         <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-          Click a word to see what it can attend to
+          Klik kata untuk melihat apa yang dapat menghadiri
         </div>
         <div className="flex flex-wrap gap-2">
           {words.map((word, i) => {
@@ -140,20 +140,20 @@ export function CausalMask() {
         {selectedWord !== null && (
           <div className="mt-2 text-xs text-muted">
             <span className="font-semibold text-accent">
-              &ldquo;{words[selectedWord]}&rdquo;
+              “{words[selectedWord]}”
             </span>{" "}
-            (position {selectedWord + 1}) can see{" "}
+            (posisi {selectedWord + 1}) dapat melihat{" "}
             {maskEnabled ? (
               <>
-                positions 1–{selectedWord + 1} (
-                {selectedWord + 1} word{selectedWord > 0 ? "s" : ""})
+                posisi 1 °{selectedWord + 1} (
+                {selectedWord + 1} kata{selectedWord > 0 ? "s" : ""})
               </>
             ) : (
-              <>all {n} words (no mask)</>
+              <>semua {n} kata (tanpa topeng)</>
             )}
             {!maskEnabled && (
               <span className="ml-1 text-red-400">
-                — it can see the future!
+                Dia bisa melihat masa depan!
               </span>
             )}
           </div>
@@ -162,7 +162,7 @@ export function CausalMask() {
 
       {/* Attention matrix */}
       <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-        Attention matrix {maskEnabled ? "(triangle — no future access)" : "(full — cheating!)"}
+        Attention matriks {maskEnabled ? "(triangle tidak ada akses masa depan)" : "(Berselingkuh penuh)"}
       </div>
       <div className="overflow-x-auto">
         <div className="inline-block">
@@ -240,17 +240,12 @@ export function CausalMask() {
       <div className="mt-3 rounded-md border border-border bg-surface/50 px-3 py-2 text-xs text-muted">
         {maskEnabled ? (
           <>
-            The causal mask creates a <strong>triangle</strong> — each word can
-            only attend to itself and earlier words. The upper-right is blocked.
-            This is what makes text generation possible: the model learns to
-            predict without peeking.
+            Topeng kausal menciptakan <strong>segitiga</strong> Setiap kata hanya dapat hadir untuk dirinya sendiri dan kata-kata sebelumnya. kanan atas diblokir. ini adalah apa yang membuat pembuatan teks mungkin: model belajar untuk memprediksi tanpa mengintip.
           </>
         ) : (
           <>
-            With the mask off, every word can see every other word — including{" "}
-            <strong>future words</strong>. During training, this would mean the
-            model just copies the answer instead of learning patterns. Try
-            turning the mask back on!
+            Dengan topeng, setiap kata dapat melihat setiap kata lainnya termasuk{" "}
+            <strong>kata-kata masa depan</strong>Selama pelatihan, ini berarti model hanya menyalin jawaban bukannya belajar pola.
           </>
         )}
       </div>

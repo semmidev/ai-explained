@@ -1,16 +1,17 @@
 ---
 term: error
-aliases: [errors]
+aliases: [errors, galat]
+short: "Ukuran perbedaan antara keluaran model dan hasil yang diharapkan."
 firstAppearance: optimization
 ---
 
-An **error** is a number that says how far off something is from perfect.
+**galat** adalah angka yang mengatakan seberapa jauh sesuatu dari sempurna.
 
-Some examples:
+Beberapa contoh:
 
-- **A student's test score** — got 72 out of 100, target is 100. Error = 100 − 72 = 28 points.
-- **A runner's time** — finished a race in 14.2 seconds, target is 0 (impossible, but smaller is always better). Error = 14.2 − 0 = 14.2.
-- **A photo classifier** — the answer is "cat", but the model only gave "cat" 30% probability. Error = 100% − 30% = 70%.
-- **A next-word predictor** — the next word in "The cat sat on the ___" is "mat", but the model gave "mat" only 1% probability. The error formula `−log(probability of the right word)` turns this into ≈ 4.6 (very bad); a 99% guess would have given ≈ 0.01 (very good).
+- **Nilai tes siswa** mendapat 72 dari 100, target adalah 100.
+- **Waktu pelari A** selesai balapan dalam 14,2 detik, target adalah 0 (tidak mungkin, tapi lebih kecil selalu lebih baik). Error = 14.2 0 = 14.2.
+- **Sebuah klasifikasi foto** Jawabannya adalah "cat", tapi model hanya memberi "cat" Kemungkinan 30%.
+- **Prediktor kata-berikutnya** Kata selanjutnya dalam "The cat sat on the ___" adalah "mat", tapi model memberi "mat" Hanya 1% kemungkinan, formula kesalahan `−log(probability of the right word)` mengubah ini menjadi 4,6 (sangat buruk); sebuah tebakan 99% akan memberikan 0.01 (sangat baik).
 
-Averaged across many examples, the error becomes the loss — the number training tries to make small.
+Rata-rata di banyak contoh, kesalahan menjadi loss å pelatihan nomor mencoba untuk membuat kecil.

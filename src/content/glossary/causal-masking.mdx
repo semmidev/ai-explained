@@ -1,17 +1,18 @@
 ---
 term: causal masking
 aliases: [causal mask, causal masks, causal-mask]
+short: "Pembatasan pada attention yang mencegah suatu posisi membaca token yang muncul setelahnya."
 firstAppearance: positions
 ---
 
-**Causal masking** is the rule that each token in a language model is only allowed to attend to tokens *before* it in the sequence — never to future tokens.
+**Causal masking** adalah aturan bahwa masing-masing token dalam model bahasa hanya diizinkan untuk menghadiri token *sebelum* dalam urutan tidak pernah ke masa depan token.
 
-This serves two purposes. First, it matches the training task: a next-word predictor is supposed to predict the next word without seeing it, so it can't be allowed to peek ahead. Second, it removes any ambiguity about direction — positional encoding tells the model about distance, and causal masking handles the question of which side.
+Pertama, ini cocok dengan tugas pelatihan: prediksi kata berikutnya seharusnya memprediksi kata berikutnya tanpa melihatnya, sehingga tidak dapat diizinkan untuk mengintip ke depan. kedua, itu menghapus ambiguitas apapun tentang arah positional encoding memberitahu model tentang jarak dan causal masking menangani pertanyaan dari sisi mana.
 
-Some examples:
+Beberapa contoh:
 
-- **The first token** — has nothing to attend to except itself; its representation can only be based on what it inherently is.
-- **The fifth token** — can attend to tokens 1 through 4, plus itself. Cannot see tokens 6 onward.
-- **Generating text** — when the model predicts the next word, causal masking guarantees the prediction depends only on what came before, not on what's about to come.
+- **token pertama** tidak memiliki apa-apa untuk menghadiri kecuali dirinya sendiri; representasinya hanya dapat didasarkan pada apa itu bawaan.
+- **token kelima** dapat menghadiri token 1 sampai 4, ditambah sendiri. Tidak dapat melihat token 6 dan seterusnya.
+- **Membuat teks** ketika model memprediksi kata berikutnya, causal masking menjamin prediksi hanya tergantung pada apa yang datang sebelumnya, tidak pada apa yang akan datang.
 
-Causal masking is what makes a transformer a *causal* (left-to-right) language model. Other transformer variants — used for translation, classification, or filling in masked words — don't apply causal masking because they're allowed to see the whole input at once.
+Causal masking adalah apa yang membuat transformer a *kausal* (kiri-ke-kanan) model bahasa transformer varian yang digunakan untuk terjemahan, klasifikasi, atau mengisi kata-kata bertopeng tidak berlaku causal masking karena mereka diperbolehkan untuk melihat seluruh masukan sekaligus.

@@ -41,12 +41,12 @@ for (let i = 0; i < 16; i++) {
 
 const EDGE_COLORS = ["#ef4444", "#22c55e", "#3b82f6", "#a855f7"]; // X, Y, Z, W
 const PLANE_OPTIONS = [
-  { value: "XW", label: "XW plane", desc: "Rotate X into W" },
-  { value: "YW", label: "YW plane", desc: "Rotate Y into W" },
+  { value: "XW", label: "Pesawat XW", desc: "Rotate X into W" },
+  { value: "YW", label: "Pesawat YW", desc: "Rotate Y into W" },
   { value: "ZW", label: "ZW plane", desc: "Rotate Z into W" },
-  { value: "XY", label: "XY plane", desc: "Ordinary 2D rotation" },
-  { value: "XZ", label: "XZ plane", desc: "Rotate X into Z" },
-  { value: "YZ", label: "YZ plane", desc: "Rotate Y into Z" },
+  { value: "XY", label: "Pesawat XY", desc: "Ordinary 2D rotation" },
+  { value: "XZ", label: "Pesawat XZ", desc: "Rotate X into Z" },
+  { value: "YZ", label: "Pesawat YZ", desc: "Rotate Y into Z" },
 ];
 
 function rotate4D(
@@ -178,8 +178,8 @@ export function HigherDimensions() {
 
   return (
     <WidgetContainer
-      title="Rotation in Four Dimensions"
-      description="A tesseract — the 4D equivalent of a cube — projected to your screen"
+      title="Rotasi dalam Empat Dimensi"
+      description="Sebuah tesseract ▪ Setara dengan sebuah kubus yang diproyeksikan ke layar kamu"
       onReset={handleReset}
     >
       {/* Dimension comparison table */}
@@ -194,35 +194,35 @@ export function HigherDimensions() {
                 Matrix
               </th>
               <th className="px-3 py-1.5 text-left font-medium text-muted">
-                Entries
+                Entri
               </th>
               <th className="px-3 py-1.5 text-left font-medium text-muted">
-                Rotation planes
+                Pesawat rotasi
               </th>
             </tr>
           </thead>
           <tbody className="font-mono">
             <tr className="border-b border-border/50">
               <td className="px-3 py-1">2D</td>
-              <td className="px-3 py-1">2&times;2</td>
+              <td className="px-3 py-1">2×2</td>
               <td className="px-3 py-1">4</td>
               <td className="px-3 py-1">1</td>
             </tr>
             <tr className="border-b border-border/50">
               <td className="px-3 py-1">3D</td>
-              <td className="px-3 py-1">3&times;3</td>
+              <td className="px-3 py-1">3×3</td>
               <td className="px-3 py-1">9</td>
               <td className="px-3 py-1">3</td>
             </tr>
             <tr className="border-b border-border/50 bg-accent/5 font-semibold">
               <td className="px-3 py-1">4D</td>
-              <td className="px-3 py-1">4&times;4</td>
+              <td className="px-3 py-1">4×4</td>
               <td className="px-3 py-1">16</td>
               <td className="px-3 py-1">6</td>
             </tr>
             <tr>
               <td className="px-3 py-1 text-muted">768D</td>
-              <td className="px-3 py-1 text-muted">768&times;768</td>
+              <td className="px-3 py-1 text-muted">768×768</td>
               <td className="px-3 py-1 text-muted">589,824</td>
               <td className="px-3 py-1 text-muted">294,528</td>
             </tr>
@@ -287,7 +287,7 @@ export function HigherDimensions() {
 
       {/* Controls */}
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <span className="text-xs font-medium text-muted">Rotation plane:</span>
+        <span className="text-xs font-medium text-muted">Pesawat putar:</span>
         {PLANE_OPTIONS.map((opt) => (
           <button
             key={opt.value}
@@ -313,12 +313,12 @@ export function HigherDimensions() {
           onClick={() => setIsAnimating(!isAnimating)}
           className="rounded-md border border-border px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
         >
-          {isAnimating ? "Pause" : "Play"}
+          {isAnimating ? "Jeda" : "Putar"}
         </button>
         <span className="text-xs text-muted">
           {plane.includes("W")
-            ? "Watch the inner and outer cubes swap \u2014 that\u2019s 4D rotation!"
-            : "This looks like an ordinary 3D rotation"}
+            ? "Perhatikan dalam dan luar kubus swap \\u2014 yang\\u2019s 4D rotasi!"
+            : "Ini terlihat seperti rotasi 3D biasa"}
         </span>
       </div>
     </WidgetContainer>

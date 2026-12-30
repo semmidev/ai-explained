@@ -43,7 +43,7 @@ function offered(text: string): SkillTurn {
 export const skillScenarios: SkillScenario[] = [
   {
     id: "tool-use",
-    label: "Using a tool properly",
+    label: "Menggunakan tool dengan benar",
     turns: [
       offered(
         `  report-fault  reporting something broken to the council
@@ -90,7 +90,7 @@ One dark streetlight is not urgent. A whole dark street is.`,
   },
   {
     id: "rules",
-    label: "Following someone's rules",
+    label: "Mengikuti aturan seseorang",
     turns: [
       offered(
         `  family-food  what this family eats
@@ -123,7 +123,7 @@ Sunday is the roast, so Saturday should be something else.`,
   },
   {
     id: "chained",
-    label: "One skill leading to another",
+    label: "Satu skill memimpin ke lain",
     turns: [
       offered(
         `  restaurant-search  finding somewhere to eat

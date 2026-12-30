@@ -1,19 +1,20 @@
 ---
 term: token
 aliases: [tokens]
+short: "Satuan yang dibaca atau dihasilkan model bahasa, misalnya kata, bagian kata, spasi, atau tanda baca."
 firstAppearance: embeddings
 ---
 
-A **token** is the smallest unit of text a language model works with — usually a whole word, a piece of a word, or a piece of punctuation.
+**token** adalah satuan teks terkecil model bahasa yang bekerja dengan ▪ biasanya sebuah kata utuh, sepotong kata, atau sepotong tanda baca.
 
-Language models don't process text one character at a time, or one full word at a time. They split text into tokens of an in-between size that strikes a good balance: common words become their own token, while rare or invented words are assembled from smaller known pieces. That way the model can handle "treeishness" (split into `tree`, `-ish`, `-ness`) without ever having seen it before.
+Model bahasa tidak memproses teks satu per satu, atau satu kata secara penuh. Mereka membagi teks ke dalam token dari di-antara ukuran yang menyerang keseimbangan yang baik: kata-kata umum menjadi mereka sendiri token, sementara langka atau penemuan kata-kata dirakit dari potongan yang lebih kecil dikenal. Dengan begitu model dapat menangani "treeishness" (split into `tree`, `-ish`, `-ness`) tanpa pernah melihatnya sebelumnya.
 
-Some examples:
+Beberapa contoh:
 
-- **A whole word** — `cat`, `the`, `running`. Common words usually get their own token.
-- **A word fragment** — `-ing`, `super-`, `-ness`. Less common words are built from pieces.
-- **Punctuation and symbols** — `!`, `,`, `?`, even spaces are each tokens.
-- **An invented word** — "qwertyflorp" gets broken into known subword pieces; the model can still process it.
-- **Inside GPT-3** — each token is represented by a 12 288-dimensional embedding; the model sees only the tokens, never the original characters.
+- **Sebuah kata utuh** — `cat`, `the`, `running`. Kata umum biasanya mendapatkan mereka sendiri token.
+- **Sebuah fragmen kata** `-ing`, `super-`, `-ness`. kurang kata-kata yang umum dibangun dari potongan-potongan.
+- **Tanda Baca dan simbol** — `!`, `,`, `?`, bahkan spasi masing-masing token.
+- **Sebuah kata ditemukan** ▪ "qwertyflorp" akan pecah menjadi potongan-potongan subword yang dikenal; model masih dapat memprosesnya.
+- **Di dalam GPT-3**: Setiap token direpresentasikan oleh embedding; model hanya melihat karakter asli token.
 
-Splitting text into tokens (a process called *tokenisation*) is the first thing any language model does to its input, and the last thing it un-does to produce its output.
+Memisahkan teks ke token (proses yang disebut *tokenisasi*) adalah hal pertama yang dilakukan model bahasa apapun terhadap inputnya, dan hal terakhir yang tidak-tidak untuk menghasilkan output.

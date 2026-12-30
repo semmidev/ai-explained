@@ -1,18 +1,19 @@
 ---
 term: transformer
 aliases: [transformers]
+short: "Arsitektur jaringan saraf yang menggabungkan lapisan attention dan pemrosesan feed-forward."
 firstAppearance: transformers
 ---
 
-A **transformer** is the neural-network architecture behind every major modern AI — ChatGPT, Claude, Gemini, Llama — built by stacking many layers, each of which uses attention to let every token gather information from every other token.
+A **transformer** adalah arsitektur neural-network di belakang setiap AI modern utama ChatGPT, Claude, Gemini, Llama ı dibangun dengan menumpuk banyak lapisan, masing-masing yang menggunakan attention untuk membiarkan setiap token mengumpulkan informasi dari setiap orang lain token.
 
-A passage of text enters as token embeddings. Each layer creates a richer representation of every token by combining what's already known about that token with information attention pulls in from other tokens. After many layers, the final representation of the last token has enough context to predict what should come next. The architecture's defining trick is attention: instead of fixed wiring between neurons, attention decides at runtime which token's information should flow where.
+Sebuah bagian teks masuk sebagai token embeddingSetiap lapisan menciptakan representasi kaya dari setiap token dengan menggabungkan apa yang sudah diketahui tentang itu token dengan informasi attention menarik dalam dari yang lain tokenSetelah banyak lapisan, representasi akhir dari yang terakhir token memiliki cukup konteks untuk memprediksi apa yang harus datang selanjutnya. Trik arsitektur mendefinisikan adalah attention: daripada kabel tetap antara neuron, attention memutuskan saat berjalan yang tokenInformasi itu harus mengalir kemana.
 
-Some examples:
+Beberapa contoh:
 
-- **A toy 5-layer transformer** — one attention head per layer, a few hundred parameters. Enough to demonstrate the wiring; not enough to do anything useful.
-- **GPT-2** — 12 layers, 12 heads per layer, 768-dimensional embeddings, ~117 million parameters. Generates short stories.
-- **GPT-3** — 96 layers, 96 heads per layer, 12 288-dimensional embeddings, 175 billion parameters. Surprised everyone with its emergent abilities.
-- **Frontier models like Claude or GPT-4** — exact dimensions undisclosed but believed to be substantially larger.
+- **Mainan 5-layer transformer** 1 attention head per lapis, beberapa ratus parameter. cukup untuk mendemonstrasikan kabel; tidak cukup untuk melakukan sesuatu yang berguna.
+- **GPT-2** 12 lapis, 12 kepala per lapis, 768 dimensi embedding, ~117 juta parameter. Hasilkan cerita pendek.
+- **GPT-3** 96 lapisan, 96 kepala per lapis, 12 288 dimensi embedding, 175 miliar parameter mengejutkan semua orang dengan kemampuan munculnya.
+- **Model paling mutakhir seperti Claude atau GPT-4** dimensi yang tepat tapi diyakini lebih besar.
 
-The original paper introducing the architecture was called *"Attention Is All You Need"* — and the title turned out to be right. The same architecture, scaled up, is what powers nearly every conversation, translation, and code-completion tool you've used in the last few years.
+Kertas asli memperkenalkan arsitektur disebut *"Attention Is All You Need"* Dan judulnya ternyata benar. arsitektur yang sama, skalanya, adalah kekuatan hampir setiap percakapan, terjemahan, dan pelengkapan kode tool Kamu telah digunakan dalam beberapa tahun terakhir.

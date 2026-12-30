@@ -58,7 +58,7 @@ export default function SiteOgPage() {
           maxWidth: 1000,
         }}
       >
-        Learn AI Layer by Layer
+        Belajar AI Lapis demi Lapis
       </div>
       <div
         style={{
@@ -70,7 +70,7 @@ export default function SiteOgPage() {
           maxWidth: 900,
         }}
       >
-        An interactive guide to understanding AI from first principles
+        Panduan interaktif untuk memahami AI dari dasar
       </div>
     </div>
   );

@@ -15,9 +15,9 @@ interface Pair {
 }
 
 const PAIRS: Pair[] = [
-  { label: "Fast pair", speed: 30, color: "#ef4444" },   // red
-  { label: "Medium pair", speed: 10, color: "#f59e0b" }, // amber
-  { label: "Slow pair", speed: 2, color: "#3b82f6" },    // blue
+  { label: "Pasangan cepat", speed: 30, color: "#ef4444" },   // red
+  { label: "Pasangan sedang", speed: 10, color: "#f59e0b" }, // amber
+  { label: "Pasangan lambat", speed: 2, color: "#3b82f6" },    // blue
 ];
 
 const DISTANCES = [1, 2, 3, 5, 10, 20];
@@ -179,8 +179,8 @@ export function RoPEDistanceSensitivity() {
 
   return (
     <WidgetContainer
-      title="Per-Query Distance Sensitivity"
-      description="Different query vectors can have different attention-vs-distance curves depending on which dimension pairs carry the signal"
+      title="Jarak Per-Query Sensitivitas"
+      description="Vektor query berbeda dapat memiliki kurva jarak perhatian-vs yang berbeda tergantung pada mana pasangan dimensi membawa sinyal"
       onReset={handleReset}
     >
       <div className="flex flex-col gap-4">
@@ -194,7 +194,7 @@ export function RoPEDistanceSensitivity() {
                 : "border border-border text-muted hover:text-foreground"
             }`}
           >
-            Distance-sensitive
+            Jarak-sensitif
           </button>
           <button
             onClick={() => handlePreset("insensitive")}
@@ -204,7 +204,7 @@ export function RoPEDistanceSensitivity() {
                 : "border border-border text-muted hover:text-foreground"
             }`}
           >
-            Distance-insensitive
+            Jarak-tidak sensitif
           </button>
         </div>
 
@@ -245,7 +245,7 @@ export function RoPEDistanceSensitivity() {
               <MiniCircleSVG pair={pair} distance={5} />
               <span className="text-[10px] text-muted">
                 <span style={{ color: pair.color }}>{pair.label}</span>
-                {" at d=5"}
+                {" di d=5"}
               </span>
             </div>
           ))}
@@ -360,7 +360,7 @@ export function RoPEDistanceSensitivity() {
               fill="currentColor"
               opacity={0.4}
             >
-              Distance (positions apart)
+              Jarak (sisi terpisah)
             </text>
           </svg>
         </div>
@@ -369,30 +369,30 @@ export function RoPEDistanceSensitivity() {
         <div className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground">
           {preset === "sensitive" ? (
             <>
-              Signal concentrated in the <strong style={{ color: PAIRS[0].color }}>fast-rotating pair</strong> — attention drops off sharply with distance. This query strongly prefers nearby tokens.
+              Sinyal terkonsentrasi di <strong style={{ color: PAIRS[0].color }}>pasangan cepat-rotating</strong> attention ini turun tajam dengan jarak query sangat suka dekat token.
             </>
           ) : preset === "insensitive" ? (
             <>
-              Signal concentrated in the <strong style={{ color: PAIRS[2].color }}>slow-rotating pair</strong> — attention barely changes with distance. This query attends broadly across the whole context.
+              Sinyal terkonsentrasi di <strong style={{ color: PAIRS[2].color }}>pasangan lambat-rotasi</strong> attention hampir tidak berubah dengan jarak query ini hadir secara luas di seluruh konteks.
             </>
           ) : (
             <>
               {pairWeights[dominantIdx] > 0.3 ? (
                 <>
-                  Signal is strongest in the{" "}
+                  Sinyal paling kuat dalam{" "}
                   <strong style={{ color: PAIRS[dominantIdx].color }}>
                     {PAIRS[dominantIdx].label.toLowerCase()}
                   </strong>{" "}
                   ({PAIRS[dominantIdx].speed}°/pos).{" "}
                   {dominantIdx === 0
-                    ? "Faster rotation means attention drops off more quickly with distance — this query prefers nearby tokens."
+                    ? "Rotasi lebih cepat berarti attention turun lebih cepat dengan jarak ini query lebih suka di dekatnya token."
                     : dominantIdx === 2
-                      ? "Slower rotation means the angle difference grows slowly — this query attends more uniformly across positions."
-                      : "A moderate rotation speed gives a balanced falloff — this query has a mild preference for nearby tokens."}
+                      ? "Rotasi yang lebih lambat berarti perbedaan sudut tumbuh perlahan-lahan query ini menghadiri lebih seragam di berbagai posisi."
+                      : "Sebuah kecepatan rotasi sedang memberikan sebuah falloff seimbang å ini query memiliki pilihan ringan untuk dekat token."}
                 </>
               ) : (
                 <>
-                  All pair weights are low — the overall signal is weak, so attention is spread relatively evenly across distances.
+                  Semua beban pasangan tinggal sedikit. Sinyal keseluruhan lemah, jadi attention menyebar secara relatif merata melewati jarak.
                 </>
               )}
             </>

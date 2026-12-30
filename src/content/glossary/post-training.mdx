@@ -1,18 +1,19 @@
 ---
 term: post-training
 aliases: [post-train, post-trains, post-trained, posttraining]
+short: "Tahap setelah pre-training yang menyesuaikan perilaku model, misalnya agar lebih baik dalam mengikuti instruksi."
 firstAppearance: post-training
 ---
 
-**Post-training** is everything done to a model after pre-training, to teach it how to use what it already knows.
+**Post-training** adalah segalanya dilakukan untuk model setelah pre-training, untuk mengajarkannya bagaimana menggunakan apa yang sudah diketahui.
 
-It does not add facts. It picks, out of everything the model could say, the kind of thing you actually wanted. It is a thin layer of training compared with pre-training, and it is the whole difference between a base model and something like ChatGPT.
+Ini tidak menambahkan fakta, tapi memilih dari semua model yang kamu inginkan pre-training, dan itu adalah seluruh perbedaan antara model dasar dan sesuatu seperti ChatGPT.
 
-Some ways it is done:
+Beberapa cara yang dilakukan:
 
-- **Show it good answers** — people write ideal responses by hand and the model is trained on them.
-- **Let someone pick a winner** — a person sees two answers and says which is better, and the model is pushed towards the winner.
-- **Let a model judge** — one copy of the model scores another's answer against written rules, which is far cheaper than paying people.
-- **Check the answer** — for maths and code, the answer can be checked automatically, so no human or judge is needed at all.
+- **Tampilkan jawaban yang baik** ▪ Orang menulis respon ideal dengan tangan dan model dilatih pada mereka.
+- **Biarkan seseorang memilih pemenang** adalah orang yang melihat dua jawaban dan mengatakan mana yang lebih baik, dan modelnya didorong menuju pemenang.
+- **Biarkan hakim model** 1 salinan dari model tersebut mencetak jawaban lain yang bertentangan dengan aturan tertulis, yang jauh lebih murah daripada membayar orang.
+- **Periksa jawabannya** untuk matematika dan kode, jawabannya dapat diperiksa secara otomatis, jadi tidak ada manusia atau hakim yang dibutuhkan sama sekali.
 
-Every one of these is a way of scoring answers, so that better answers become more likely next time.
+Setiap salah satu dari ini adalah cara mencetak jawaban, sehingga jawaban yang lebih baik menjadi lebih mungkin waktu berikutnya.

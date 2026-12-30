@@ -280,8 +280,8 @@ export function CoordinateDescentTrap() {
 
   return (
     <WidgetContainer
-      title="The Coordinate Descent Trap"
-      description="Why you must optimize all parameters together."
+      title="Perangkap Sendar Koordinat"
+      description="Mengapa kamu harus mengoptimalkan semua parameter bersama-sama."
       onReset={reset}
     >
       <div className="flex flex-col items-center gap-4">
@@ -375,7 +375,7 @@ export function CoordinateDescentTrap() {
               className="fill-white text-[9px] font-bold"
               style={{ textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}
             >
-              min
+              men
             </text>
 
             {/* Coordinate descent path */}
@@ -459,7 +459,7 @@ export function CoordinateDescentTrap() {
                   className="fill-white text-[9px] font-bold"
                   style={{ textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}
                 >
-                  start
+                  awal
                 </text>
               </>
             )}
@@ -472,7 +472,7 @@ export function CoordinateDescentTrap() {
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-error" />
               <span className="text-muted">
-                One at a time: {coordPath.length - 1} steps, loss{" "}
+                Satu per satu: {coordPath.length - 1} langkah, loss{" "}
                 {coordLoss !== null ? coordLoss.toFixed(1) : "—"}
               </span>
             </div>
@@ -481,7 +481,7 @@ export function CoordinateDescentTrap() {
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-success" />
               <span className="text-muted">
-                Together: {gradPath.length - 1} steps, loss{" "}
+                Bersama: {gradPath.length - 1} langkah, loss{" "}
                 {gradLoss !== null ? gradLoss.toFixed(1) : "—"}
               </span>
             </div>
@@ -499,7 +499,7 @@ export function CoordinateDescentTrap() {
                 : "bg-error/10 text-error hover:bg-error/20 disabled:opacity-40"
             }`}
           >
-            {isAnimating === "coord" ? "Stop" : "One at a time"}
+            {isAnimating === "coord" ? "Berhenti" : "Satu per satu"}
           </button>
           <button
             onClick={startGradDescent}
@@ -510,7 +510,7 @@ export function CoordinateDescentTrap() {
                 : "bg-success/10 text-success hover:bg-success/20 disabled:opacity-40"
             }`}
           >
-            {isAnimating === "grad" ? "Stop" : "Together"}
+            {isAnimating === "grad" ? "Berhenti" : "Bersama"}
           </button>
           <button
             onClick={startBoth}
@@ -521,13 +521,13 @@ export function CoordinateDescentTrap() {
                 : "bg-accent/10 text-accent hover:bg-accent/20 disabled:opacity-40"
             }`}
           >
-            {isAnimating === "both" ? "Stop" : "Compare both"}
+            {isAnimating === "both" ? "Berhenti" : "Bandingkan keduanya"}
           </button>
         </div>
 
         {/* Color scale legend */}
         <div className="flex items-center gap-2 text-[10px] text-muted">
-          <span>Low loss</span>
+          <span>loss rendah</span>
           <div
             className="w-24 h-2 rounded-full"
             style={{
@@ -535,7 +535,7 @@ export function CoordinateDescentTrap() {
                 "linear-gradient(to right, rgb(10,30,120), rgb(30,130,180), rgb(230,230,60), rgb(255,255,255))",
             }}
           />
-          <span>High loss</span>
+          <span>loss tinggi</span>
         </div>
       </div>
     </WidgetContainer>

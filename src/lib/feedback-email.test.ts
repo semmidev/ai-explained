@@ -20,19 +20,19 @@ describe("composeEmail — chapter feedback", () => {
 
   it("requires a message", () => {
     expect(composeEmail({ email: "ada@example.com" }, PAGE)).toEqual({
-      error: "Message required (max 5000 chars).",
+      error: "Isi pesan dengan maksimal 5.000 karakter.",
     });
   });
 
   it("rejects a message over 5000 characters", () => {
     expect(composeEmail({ email: "ada@example.com", message: "x".repeat(5001) }, PAGE)).toEqual({
-      error: "Message too long (max 5000 chars).",
+      error: "Pesan terlalu panjang (maksimal 5.000 karakter).",
     });
   });
 
   it("requires a valid email", () => {
     expect(composeEmail({ email: "nope", message: "hi" }, PAGE)).toEqual({
-      error: "Valid email required.",
+      error: "Masukkan alamat email yang valid.",
     });
   });
 });
@@ -71,10 +71,10 @@ describe("composeEmail — educator sign-up", () => {
 
   it("requires the organization and course", () => {
     expect(composeEmail({ ...educator, organization: " " }, PAGE)).toEqual({
-      error: "School or organization and course are required.",
+      error: "Isi nama sekolah atau organisasi serta nama kelas.",
     });
     expect(composeEmail({ ...educator, course: "" }, PAGE)).toEqual({
-      error: "School or organization and course are required.",
+      error: "Isi nama sekolah atau organisasi serta nama kelas.",
     });
   });
 });

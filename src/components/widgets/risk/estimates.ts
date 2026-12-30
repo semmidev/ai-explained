@@ -27,7 +27,7 @@ export const estimates: Estimate[] = [
     range: [22, 22],
     statement: "Chance of an AI takeover, and 46% that humanity irreversibly messes up its future soon after powerful AI.",
     year: 2023,
-    sources: [{ label: "Christiano, My views on doom", url: "https://www.lesswrong.com/posts/xWMqsvHapP3nwdSW8/my-views-on-doom" }],
+    sources: [{ label: "Christiano, pandangan saya tentang azab", url: "https://www.lesswrong.com/posts/xWMqsvHapP3nwdSW8/my-views-on-doom" }],
   },
   {
     who: "Dario Amodei",
@@ -41,11 +41,11 @@ export const estimates: Estimate[] = [
   {
     who: "Yoshua Bengio",
     role: "Winner of the Turing Award, computing's top prize; one of the founders of deep learning",
-    label: "About 20%",
+    label: "Sekitar 20%",
     range: [20, 20],
     statement: "Chance of a catastrophic outcome from AI.",
     year: 2023,
-    sources: [{ label: "Wikipedia, P(doom)", url: "https://en.wikipedia.org/wiki/P(doom)" }],
+    sources: [{ label: "Wikipedia, P↑doom)", url: "https://en.wikipedia.org/wiki/P(doom)" }],
   },
   {
     who: "Geoffrey Hinton",
@@ -54,7 +54,7 @@ export const estimates: Estimate[] = [
     range: [10, 20],
     statement: "Chance of AI wiping out humanity within about 30 years.",
     year: 2024,
-    sources: [{ label: "Wikipedia, P(doom)", url: "https://en.wikipedia.org/wiki/P(doom)" }],
+    sources: [{ label: "Wikipedia, P↑doom)", url: "https://en.wikipedia.org/wiki/P(doom)" }],
   },
   {
     who: "Elon Musk",
@@ -68,11 +68,11 @@ export const estimates: Estimate[] = [
   {
     who: "AI researchers (survey)",
     role: "2,778 researchers who had published at top AI conferences",
-    label: "5% (median answer)",
+    label: "5% (jawaban menengah)",
     range: [5, 5],
     statement: "Median chance, among 2,778 AI researchers, of AI causing human extinction or a similarly permanent loss of control.",
     year: 2023,
-    sources: [{ label: "AI Impacts 2023 survey", url: "https://wiki.aiimpacts.org/ai_timelines/predictions_of_human-level_ai_timelines/ai_timeline_surveys/2023_expert_survey_on_progress_in_ai" }],
+    sources: [{ label: "Dampak AI 2023 survei", url: "https://wiki.aiimpacts.org/ai_timelines/predictions_of_human-level_ai_timelines/ai_timeline_surveys/2023_expert_survey_on_progress_in_ai" }],
   },
   {
     who: "Demis Hassabis",
@@ -85,7 +85,7 @@ export const estimates: Estimate[] = [
   {
     who: "Yann LeCun",
     role: "Winner of the Turing Award, computing's top prize; one of the founders of deep learning",
-    label: "Not worried \"at all\"",
+    label: "Tidak khawatir \"at all\"",
     range: [0, 0],
     statement: "About AI wiping out humanity. He calls warnings that \"AI can kill us all\" \"incredibly destructive\".",
     year: 2026,

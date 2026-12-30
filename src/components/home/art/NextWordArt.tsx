@@ -66,15 +66,15 @@ export function NextWordArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="nw"
       css={`.nw{--nw-accent:${accent}}\n${css}`}
-      label='Probability bars for the next word after "Once upon a", with "time" winning'
+      label='Probabilitas bar untuk kata berikutnya setelah "Once upon a", dengan kemenangan "time"'
     >
       <text x={150} y={46} fontSize={20} textAnchor="end" fill="#334155" fontFamily="var(--font-serif)">
-        Once upon a
+        Sekali pada suatu
       </text>
       <rect x={158} y={26} width={70} height={28} rx={5} fill="none" stroke="#cbd5e1" strokeDasharray="4 3" />
       <rect className="nw-cursor" x={163} y={31} width={2} height={18} fill="#94a3b8" />
       <text className="nw-word" x={193} y={46} fontSize={20} textAnchor="middle" fill={accent} fontFamily="var(--font-serif)" fontStyle="italic">
-        time
+        waktu
       </text>
       {CANDIDATES.map(({ word, p }, i) => {
         const y = ROW_Y0 + i * ROW_DY;

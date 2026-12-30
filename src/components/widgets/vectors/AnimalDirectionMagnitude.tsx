@@ -86,7 +86,7 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "color",
-    label: "Color",
+    label: "Warna",
     xAxisLabel: "Red",
     yAxisLabel: "Blue",
     centered: false,
@@ -187,7 +187,7 @@ function RotaryControl({
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Direction</div>
+      <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Arah</div>
       <svg
         ref={svgRef}
         viewBox={`0 0 ${KNOB_SIZE} ${KNOB_SIZE}`}
@@ -339,8 +339,8 @@ export function AnimalDirectionMagnitude() {
 
   return (
     <WidgetContainer
-      title="Direction and Magnitude"
-      description="Direction = what kind of thing. Magnitude = how much."
+      title="Arah dan Kekuatan"
+      description="Arah = hal seperti apa."
       onReset={handleReset}
     >
       <WidgetTabs
@@ -351,7 +351,7 @@ export function AnimalDirectionMagnitude() {
 
       {example.id === "color" && (
         <div className="mb-3 text-[11px] text-muted">
-          Real color has three dimensions (red, green, blue), but we show only two here because 2D is easier to visualize.
+          Warna sebenarnya memiliki tiga dimensi (merah, hijau, biru), tapi kami menunjukkan hanya dua di sini karena 2D lebih mudah untuk dibayangkan.
         </div>
       )}
 
@@ -482,7 +482,7 @@ export function AnimalDirectionMagnitude() {
         {/* Unit vector dot */}
         <circle cx={unitTipX} cy={unitTipY} r={5} fill={vecColor} />
         <text x={unitTipX + 10} y={unitTipY + 4} fontSize={9} fill={vecColor} fontWeight={600} opacity={0.7}>
-          direction
+          arah
         </text>
 
         {/* Drag handle at vector tip */}
@@ -496,7 +496,7 @@ export function AnimalDirectionMagnitude() {
       <div className="mt-3">
         <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1" style={{ fontVariantNumeric: "tabular-nums" }}>
           <div className="font-mono text-xs">
-            <span className="text-muted">Direction (unit vector):</span>{" "}
+            <span className="text-muted">Arah (vektor unit):</span>{" "}
             <span style={{ color: vecColor }}>({fmt(unitX)}, {fmt(unitY)})</span>
           </div>
           <div className="font-mono text-xs">
@@ -504,7 +504,7 @@ export function AnimalDirectionMagnitude() {
             <span style={{ color: vecColor }}>{example.formatMagnitude(magnitude)}</span>
           </div>
           <div className="font-mono text-xs text-muted pt-1 border-t border-foreground/5">
-            Full vector: {magnitude.toFixed(1)} × ({fmt(unitX)}, {fmt(unitY)}) = ({fmt(scaledX)}, {fmt(scaledY)})
+            Vektor penuh: {magnitude.toFixed(1)} × ({fmt(unitX)}, {fmt(unitY)}) = ({fmt(scaledX)}, {fmt(scaledY)})
           </div>
         </div>
       </div>

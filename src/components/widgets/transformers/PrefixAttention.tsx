@@ -7,7 +7,7 @@ type MaskMode = "causal" | "prefix";
 
 const EXAMPLES = [
   {
-    label: "Story prompt",
+    label: "Cerita prompt",
     prompt: ["Once", "upon", "a", "time"],
     generated: ["there", "was", "a", "cat"],
   },
@@ -64,7 +64,7 @@ export function PrefixAttention() {
   return (
     <WidgetContainer
       title="Prefix Attention"
-      description="Compare causal-only vs prefix attention — prompt words can see each other"
+      description="Bandingkan awalan kausal vs attention prompt"
       onReset={handleReset}
     >
       {/* Example selector */}
@@ -113,14 +113,14 @@ export function PrefixAttention() {
               : "bg-surface text-muted hover:text-foreground"
           }`}
         >
-          Prefix attention (square + triangle)
+          Prefix attention (square + segitiga)
         </button>
       </div>
 
       {/* Word display */}
       <div className="mb-4">
         <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-          Click a word to see what it can attend to
+          Klik kata untuk melihat apa yang dapat menghadiri
         </div>
         <div className="flex flex-wrap gap-1.5">
           {allWords.map((word, i) => {
@@ -157,13 +157,13 @@ export function PrefixAttention() {
         {selectedWord !== null && (
           <div className="mt-2 text-xs text-muted">
             <span className="font-semibold text-accent">
-              &ldquo;{allWords[selectedWord]}&rdquo;
+              “{allWords[selectedWord]}”
             </span>{" "}
-            ({isPromptWord(selectedWord) ? "prompt" : "generated"}) can see{" "}
-            <strong>{visibleCount}</strong> of {n} words
+            ({isPromptWord(selectedWord) ? "prompt" : "dihasilkan"}) dapat melihat{" "}
+            <strong>{visibleCount}</strong> dari {n} kata
             {mode === "prefix" && isPromptWord(selectedWord) && (
               <span className="ml-1 text-blue-400">
-                — full visibility within the prompt!
+                Jarak pandang penuh dalam prompt!
               </span>
             )}
           </div>
@@ -187,7 +187,7 @@ export function PrefixAttention() {
                 className="inline-block h-2.5 w-2.5 rounded"
                 style={{ backgroundColor: GEN_COLOR }}
               />
-              Generated
+              Hasilkan
             </span>
           </div>
 
@@ -286,18 +286,13 @@ export function PrefixAttention() {
       <div className="mt-3 rounded-md border border-border bg-surface/50 px-3 py-2 text-xs text-muted">
         {mode === "causal" ? (
           <>
-            <strong>Causal only:</strong> Pure triangle mask. Even prompt words
-            are restricted — &ldquo;upon&rdquo; can&apos;t see &ldquo;time&rdquo; even
-            though both are in the input you typed. This is simpler but wastes
-            information.
+            <strong>Kausal saja:</strong> Topeng segitiga murni prompt Kata-kata dibatasi “upon” tidak dapat melihat “time” walaupun keduanya berada dalam masukan yang kamu ketik. Ini lebih sederhana tetapi membuang informasi.
           </>
         ) : (
           <>
-            <strong>Prefix attention:</strong> The prompt block (blue) has{" "}
-            <strong>full attention</strong> — every prompt word can see every
-            other prompt word. Generated words (green) can see the full prompt
-            plus earlier generated words. The shape is a filled square
-            (prompt) with a triangle (generation) extending below.
+            <strong>Prefix attention:</strong> Blok prompt (biru) memiliki{" "}
+            <strong>full attention</strong> Setiap orang prompt kata dapat melihat setiap lainnya prompt kata. kata yang dihasilkan (hijau) dapat melihat penuh prompt
+            ditambah kata-kata yang dihasilkan sebelumnya. Bentuk adalah sebuah kuadrat penuh (prompt) dengan segitiga (generasi) memperluas di bawah ini.
           </>
         )}
       </div>

@@ -466,8 +466,8 @@ export function NeuronOptimizer() {
 
   return (
     <WidgetContainer
-      title="Neuron Optimizer"
-      description="Pick a gate, explore the loss landscape, then optimize."
+      title="Optimizer Neuron"
+      description="Pilih gerbang, menjelajahi lanskap loss, lalu optimalkan."
       onReset={reset}
     >
       {/* Gate selector */}
@@ -491,14 +491,14 @@ export function NeuronOptimizer() {
       <div className="flex flex-col md:flex-row gap-4 mb-4">
         {/* Truth table */}
         <div className="flex-1 min-w-0">
-          <div className="text-xs font-semibold text-foreground mb-2">Truth Table</div>
+          <div className="text-xs font-semibold text-foreground mb-2">Tabel Kebenaran</div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-border">
                   <th className="px-2 py-1.5 text-left font-medium text-muted">A</th>
                   <th className="px-2 py-1.5 text-left font-medium text-muted">B</th>
-                  <th className="px-2 py-1.5 text-left font-medium text-muted">Output</th>
+                  <th className="px-2 py-1.5 text-left font-medium text-muted">Keluaran</th>
                   <th className="px-2 py-1.5 text-left font-medium text-muted">Target</th>
                   <th className="px-2 py-1.5 text-left font-medium text-muted">Loss</th>
                   <th className="px-2 py-1.5 text-center font-medium text-muted"></th>
@@ -565,7 +565,7 @@ export function NeuronOptimizer() {
             />
           ) : (
             <div className="flex items-center justify-center h-32 text-sm text-muted border border-dashed border-border rounded-lg">
-              Click a row in the truth table to see the neuron in action
+              Klik baris di tabel kebenaran untuk melihat neuron dalam aksi
             </div>
           )}
         </div>
@@ -573,11 +573,11 @@ export function NeuronOptimizer() {
 
       {/* Loss curve panels */}
       <div className="text-xs font-semibold text-foreground mb-2">
-        Loss Landscape (each curve sweeps one parameter, holding the others fixed)
+        Loss Landscape (setiap kurva menyapu satu parameter, memegang yang lain tetap)
       </div>
       <div className="flex gap-2 mb-4">
         <LossCurvePanel
-          label="Weight A"
+          label="Berat A"
           param="wA"
           value={wA}
           gradient={gradients.dWA}
@@ -588,7 +588,7 @@ export function NeuronOptimizer() {
           targets={targets}
         />
         <LossCurvePanel
-          label="Weight B"
+          label="Berat B"
           param="wB"
           value={wB}
           gradient={gradients.dWB}
@@ -618,7 +618,7 @@ export function NeuronOptimizer() {
           disabled={isOptimizing}
           className="px-4 py-2 text-sm font-medium rounded-md transition-colors bg-foreground/10 text-foreground hover:bg-foreground/20 disabled:opacity-40"
         >
-          Step
+          Langkah
         </button>
         <button
           onClick={startOptimize}
@@ -628,10 +628,10 @@ export function NeuronOptimizer() {
               : "bg-accent text-white hover:bg-accent/80"
           }`}
         >
-          {isOptimizing ? "Stop" : "Optimize"}
+          {isOptimizing ? "Berhenti" : "Optimasi"}
         </button>
         {totalLoss < 0.5 && (
-          <span className="text-xs font-medium text-success">Converged!</span>
+          <span className="text-xs font-medium text-success">Dibendung!</span>
         )}
       </div>
     </WidgetContainer>

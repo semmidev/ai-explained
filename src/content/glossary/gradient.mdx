@@ -1,20 +1,21 @@
 ---
 term: gradient
-aliases: [gradients]
+aliases: [gradients, gradien]
+short: "Vektor turunan yang menunjukkan bagaimana keluaran fungsi berubah saat masing-masing masukan diubah."
 firstAppearance: optimization
 ---
 
-A **gradient** is a number for each parameter of a model, telling you which way to nudge that parameter to reduce the loss fastest from where the model currently is.
+Sebuah **gradients-action** adalah angka untuk setiap parameter model, memberi tahu kamu cara mana untuk menyenggol parameter tersebut untuk mengurangi loss tercepat dari mana model saat ini.
 
-The "from where the model currently is" matters: a gradient isn't a fixed property of a parameter. It depends on the current values of *every* parameter, plus the training data being looked at. As soon as gradient descent takes a step and the parameters shift, all the gradients change. The gradient only says "*right now, given this state, here's the direction to move*"; once you've moved, the gradient has to be recomputed before the next step.
+"from where the model currently is" penting: gradien bukan properti tetap dari parameter. Ini tergantung pada nilai saat ini dari parameter *setiap*, ditambah data pelatihan yang sedang dilihat. Segera setelah gradient descent mengambil langkah dan pergeseran parameter, semua gradients perubahan. Gradien hanya mengatakan "*sekarang, mengingat keadaan ini, inilah arah untuk bergerak*Z"; setelah kamu pindah, gradient harus direkomit sebelum langkah berikutnya.
 
-Take the gradients of every parameter together and you can think of them as a single vector pointing in the direction of fastest loss reduction across the whole model. That vector is what gradient descent follows — for one step.
+Ambil gradien dari setiap parameter bersama-sama dan kamu dapat berpikir bahwa mereka sebagai vektor tunggal menunjuk ke arah tercepat loss pengurangan seluruh model. vektor itu adalah apa gradient descent berikut 0 langkah.
 
-Some examples:
+Beberapa contoh:
 
-- **A one-parameter model** — the gradient is a single number: the slope of the loss curve at the parameter's current value. Move the parameter and the slope changes.
-- **A two-parameter model** — the gradient is two numbers, forming an arrow on a 2D loss landscape that points in the steepest downhill direction *from where you are*. Take a step and the arrow tilts.
-- **A million-parameter network** — a million numbers, one per parameter, computed efficiently by [backpropagation](/glossary#backpropagation). After every training step, they all get recomputed.
-- **The gradient inside ChatGPT** — about a trillion numbers, recomputed at every training step.
+- **Model satu-parameter** adalah sebuah gradien: kemiringan dari kurva loss pada nilai parameter saat ini. Pindahkan parameter dan perubahan kemiringan.
+- **Model dua-parameter** adalah dua angka, membentuk panah pada lanskap 2D loss yang menunjuk ke arah menurun paling curam *dari tempat kamu berada*.
+- **Jaringan jutaan meter** 1 juta angka, satu per parameter, dihitung secara efisien oleh [backpropagation](/glossary#backpropagation). Setelah setiap langkah latihan, mereka semua mendapatkan rekomputasi.
+- **Gradien dalam ChatGPT** sekitar satu triliun angka, dikomunikasikan pada setiap langkah latihan.
 
-Training is, mechanically, the loop of *compute the gradient, take a small step in its direction, repeat* — and the reason it has to be a loop is that the gradient changes every time you take a step.
+Pelatihan adalah, secara mekanis, loop *Menghitung gradien, mengambil langkah kecil ke arahnya, ulangi* dan alasan harus lingkaran adalah bahwa perubahan gradien setiap kali kamu mengambil langkah.

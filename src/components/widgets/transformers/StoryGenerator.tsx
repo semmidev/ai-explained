@@ -108,8 +108,8 @@ export function StoryGenerator() {
 
   return (
     <WidgetContainer
-      title="Story Generator"
-      description="Watch auto-regressive generation with temperature control"
+      title="Penjangkit Cerita"
+      description="Watch auto-regressive generation with temperatur control"
       onReset={handleReset}
     >
       {/* Prompt selector */}
@@ -124,7 +124,7 @@ export function StoryGenerator() {
                 : "bg-surface text-muted hover:text-foreground"
             }`}
           >
-            &ldquo;{p}&rdquo;
+            “{p}”
           </button>
         ))}
       </div>
@@ -132,7 +132,7 @@ export function StoryGenerator() {
       {/* Temperature slider */}
       <div className="mb-2">
         <SliderControl
-          label="Temperature"
+          label="Temperatur"
           value={temperature}
           min={0}
           max={2}
@@ -142,8 +142,8 @@ export function StoryGenerator() {
         />
       </div>
       <div className="mb-4 flex justify-between px-1 text-[10px] text-muted">
-        <span>Safe &amp; predictable</span>
-        <span>Creative &amp; wild</span>
+        <span>Aman dan dapat diprediksi</span>
+        <span>Kreatif &amp; liar</span>
       </div>
 
       {/* Generate / Stop buttons */}
@@ -153,14 +153,14 @@ export function StoryGenerator() {
             onClick={handleGenerate}
             className="rounded-md bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
           >
-            {isDone ? "Generate Again" : "Generate"}
+            {isDone ? "Buat Lagi" : "Hasilkan"}
           </button>
         ) : (
           <button
             onClick={handleStop}
             className="rounded-md bg-red-500 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-red-600"
           >
-            Stop
+            Berhenti
           </button>
         )}
       </div>
@@ -180,18 +180,16 @@ export function StoryGenerator() {
       {isDone && (
         <div className="mt-3 space-y-2">
           <div className="rounded-md border border-border bg-surface/50 px-3 py-2 text-xs text-muted">
-            Temperature {temperature.toFixed(1)} gives{" "}
+            Temperatur {temperature.toFixed(1)} memberi{" "}
             {tempKey === "low"
-              ? "the same predictable story every time"
+              ? "cerita yang sama diprediksi setiap kali"
               : tempKey === "medium"
-                ? "a balanced mix of coherence and creativity"
-                : "wild, unpredictable text"}
-            . Temperature 0 always gives the same story. Higher temperature = more
-            randomness = more creative (or more nonsensical).
+                ? "campuran seimbang dari koherensi dan kreativitas"
+                : "teks liar dan tak terduga"}
+            Suhu 0 selalu memberikan cerita yang sama. suhu tinggi = lebih acak = lebih kreatif (atau lebih tidak masuk akal).
           </div>
           <div className="text-[10px] text-muted">
-            This is exactly how ChatGPT and Claude generate text &mdash; the same
-            architecture, much bigger.
+            Inilah tepatnya cara ChatGPT dan Claude menghasilkan teks yang sama arsitektur, jauh lebih besar.
           </div>
         </div>
       )}

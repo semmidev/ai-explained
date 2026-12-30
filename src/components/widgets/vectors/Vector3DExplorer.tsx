@@ -130,14 +130,14 @@ export function Vector3DExplorer() {
 
   return (
     <WidgetContainer
-      title="Vectors in 3D"
-      description="Three properties place animals in a 3D space — drag to rotate"
+      title="Vektor dalam 3D"
+      description="Tiga properti menempatkan hewan dalam ruang 3D tarik untuk memutar"
       onReset={handleReset}
     >
       <div className="mb-4 space-y-3">
-        <PropTabs label="X axis" value={xProp} onChange={(p) => setXProp(p)} color="#ef4444" disabled={[yProp, zProp]} />
-        <PropTabs label="Y axis" value={yProp} onChange={(p) => setYProp(p)} color="#22c55e" disabled={[xProp, zProp]} />
-        <PropTabs label="Z axis" value={zProp} onChange={(p) => setZProp(p)} color="#3b82f6" disabled={[xProp, yProp]} />
+        <PropTabs label="Sumbu X" value={xProp} onChange={(p) => setXProp(p)} color="#ef4444" disabled={[yProp, zProp]} />
+        <PropTabs label="Sumbu Y" value={yProp} onChange={(p) => setYProp(p)} color="#22c55e" disabled={[xProp, zProp]} />
+        <PropTabs label="sumbu Z" value={zProp} onChange={(p) => setZProp(p)} color="#3b82f6" disabled={[xProp, yProp]} />
       </div>
 
       <svg
@@ -178,7 +178,7 @@ export function Vector3DExplorer() {
       </svg>
 
       <p className="mt-2 text-center text-xs text-muted">
-        Drag to rotate. Three dimensions capture more distinctions, but our animal vectors have six properties — they really live in 6D space.
+        3 dimensi menangkap lebih banyak perbedaan, tapi vektor hewan kita memiliki enam sifat mereka benar-benar hidup di ruang 6D.
       </p>
     </WidgetContainer>
   );

@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as FeedbackPayload;
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ error: "Permintaan tidak valid." }, { status: 400 });
   }
 
   if (body.hp_referrer && body.hp_referrer.trim().length > 0) {
@@ -83,7 +83,7 @@ export async function POST(request: Request) {
 
   if (!sendRes) {
     return NextResponse.json(
-      { error: "Feedback is temporarily unavailable. Please try again later." },
+      { error: "Formulir masukan sedang tidak tersedia. Coba lagi nanti." },
       { status: 503 },
     );
   }
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
     const detail = await sendRes.text();
     console.error(`${provider} error`, sendRes.status, detail);
     return NextResponse.json(
-      { error: "Couldn't send your message. Please try again." },
+      { error: "Pesan gagal dikirim. Coba lagi." },
       { status: 502 },
     );
   }

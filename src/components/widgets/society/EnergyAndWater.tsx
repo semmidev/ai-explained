@@ -21,8 +21,8 @@ export function EnergyAndWater() {
 
   return (
     <WidgetContainer
-      title="What AI costs to run"
-      description="AI's electricity and water use, next to other things people use them for."
+      title="Apa biaya AI untuk menjalankan"
+      description="Penggunaan listrik dan air AI, selain hal-hal lain yang digunakan orang untuk."
       onReset={() => {
         setResourceId("electricity");
         setView("everyday");
@@ -34,7 +34,7 @@ export function EnergyAndWater() {
         onTabChange={setResourceId}
       />
 
-      <div className="mb-5 inline-flex rounded-lg border border-border bg-surface p-0.5" role="group" aria-label="View">
+      <div className="mb-5 inline-flex rounded-lg border border-border bg-surface p-0.5" role="group" aria-label="Tilik">
         {(["everyday", "world", "overTime"] as const).map((v) => (
           <button
             key={v}

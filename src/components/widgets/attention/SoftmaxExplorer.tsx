@@ -40,46 +40,46 @@ const COLORS_LIGHT = [
 
 const PRESETS: Preset[] = [
   {
-    label: "Score of 1",
+    label: "Nilai 1",
     scores: [1, 0, 0, 0],
     description:
-      "A scores 1 and the rest score 0. Even so, A only gets about 47% — and each zero still keeps around 18%. When the scores are small, softmax stays flat, so even a token that scored nothing keeps a slice.",
+      "Skor 1 dan sisanya 0 softmax tetap datar, jadi bahkan token yang mencetak skor tidak menyimpan sepotong.",
   },
   {
-    label: "Score of 9",
+    label: "Nilai 9",
     scores: [9, 0, 0, 0],
     description:
-      "Same shape, but now A scores 9. This time A takes almost all the weight and the zeros vanish. Bigger scores make the winner dominate — which is why models scale their scores up before softmax.",
+      "Bentuk yang sama, tapi sekarang A skor 9, kali ini A mengambil hampir semua berat dan nol menghilang. skor yang lebih besar membuat pemenang mendominasi å itulah sebabnya model memperbesar skor mereka sebelum softmax.",
   },
   {
-    label: "All equal",
+    label: "Semua sama",
     scores: [2, 2, 2, 2],
     description:
-      "When all scores are the same, softmax splits weight evenly — 25% each. Nobody is shouting louder than anyone else.",
+      "Ketika semua skor sama, softmax membagi berat badan secara merata 25% setiap orang tidak ada yang berteriak keras dari orang lain.",
   },
   {
-    label: "Moderate, rest silent",
+    label: "Sedang, istirahat diam",
     scores: [3, 0, 0, 0],
     description:
-      "A is only moderately confident, but nobody else is saying anything. A wins by default — it gets most of the weight even though its score isn't huge.",
+      "A hanya cukup percaya diri, tapi tidak ada orang lain mengatakan apa-apa.",
   },
   {
-    label: "Moderate meets loud",
+    label: "Moderate memenuhi keras",
     scores: [3, 8, 0, 0],
     description:
-      "A was winning comfortably — but now B is shouting much louder. B drowns out A and takes nearly all the weight. The moderate voice barely registers.",
+      "A menang dengan nyaman tapi sekarang B berteriak lebih keras B tenggelam keluar A dan mengambil hampir semua berat suara sedang nyaris tidak mendaftar",
   },
   {
-    label: "Close race",
+    label: "Ras tutup",
     scores: [3, 2.5, 2, 0],
     description:
-      "A is slightly ahead, but B and C aren't far behind. Softmax spreads weight across all three — no single winner.",
+      "Softmax menyebar berat badan di ketiganya.",
   },
   {
-    label: "Two competitors",
+    label: "Dua pesaing",
     scores: [5, 5, 0, 0],
     description:
-      "A and B are tied and both much higher than C and D. Softmax gives them roughly 50% each — a tie at the top.",
+      "A dan B terikat dan keduanya jauh lebih tinggi dari C dan D Softmax memberi mereka sekitar 50% masing-masing dasi di atas.",
   },
 ];
 
@@ -108,8 +108,8 @@ export function SoftmaxExplorer() {
 
   return (
     <WidgetContainer
-      title="Softmax Explorer"
-      description="Drag the sliders to change raw scores and see how softmax converts them into weights."
+      title="Eksperimen Softmax"
+      description="Tarik penggeser untuk mengubah skor mentah dan lihat bagaimana softmax mengubahnya menjadi berat."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
@@ -174,9 +174,9 @@ export function SoftmaxExplorer() {
 
         {/* Formula — shown but not emphasized */}
         <div className="rounded border border-border bg-foreground/[0.02] px-4 py-2.5 text-center">
-          <span className="text-xs text-muted">The formula, if you&apos;re curious: </span>
+          <span className="text-xs text-muted">Formulanya, jika kau penasaran: </span>
           <span className="font-mono text-xs text-foreground/70">
-            weight(i) = e<sup className="text-[10px] sm:text-[9px]">score(i)</sup> / Σ e<sup className="text-[10px] sm:text-[9px]">score(j)</sup>
+            loadfulgui) = e<sup className="text-[10px] sm:text-[9px]">mencetak gol</sup> / Σ e<sup className="text-[10px] sm:text-[9px]">mencetak gol</sup>
           </span>
         </div>
 

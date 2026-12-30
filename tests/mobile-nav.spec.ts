@@ -8,27 +8,27 @@ test.describe("Mobile chapter drawer", () => {
   }) => {
     await page.goto("/computation");
 
-    const hamburger = page.getByRole("button", { name: "Open chapter list" });
+    const hamburger = page.getByRole("button", { name: "Buka daftar bab" });
     await expect(hamburger).toBeVisible();
 
     await hamburger.click();
 
     // Drawer is open — close button visible.
     const closeButton = page
-      .getByRole("button", { name: "Close chapter list" })
+      .getByRole("button", { name: "Tutup daftar bab" })
       .first();
     await expect(closeButton).toBeVisible();
 
     // The drawer leads with this chapter's sections; other chapters are
     // behind the chapter menu. Pick "Neural Networks" (chapter 3, neurons).
-    await page.getByRole("button", { name: "Switch chapter" }).click();
-    await page.getByRole("link", { name: /Neural Networks/ }).click();
+    await page.getByRole("button", { name: "Pilih bab" }).click();
+    await page.getByRole("link", { name: /Jaringan Saraf/ }).click();
 
     await expect(page).toHaveURL("/neurons");
 
     // Drawer closes after route change.
     await expect(
-      page.getByRole("button", { name: "Close chapter list" }).first(),
+      page.getByRole("button", { name: "Tutup daftar bab" }).first(),
     ).not.toBeVisible();
   });
 
@@ -36,16 +36,16 @@ test.describe("Mobile chapter drawer", () => {
     page,
   }) => {
     await page.goto("/computation");
-    await page.getByRole("button", { name: "Open chapter list" }).click();
+    await page.getByRole("button", { name: "Buka daftar bab" }).click();
 
-    await page.getByRole("link", { name: "Functions with Knobs" }).click();
+    await page.getByRole("link", { name: "Fungsi dengan Pengatur" }).click();
 
     await expect(page).toHaveURL("/computation#functions-with-knobs");
     await expect(
-      page.getByRole("button", { name: "Close chapter list" }).first(),
+      page.getByRole("button", { name: "Tutup daftar bab" }).first(),
     ).not.toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Functions with Knobs" }),
+      page.getByRole("heading", { name: "Fungsi dengan Pengatur" }),
     ).toBeInViewport();
   });
 
@@ -53,7 +53,7 @@ test.describe("Mobile chapter drawer", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/computation");
     await expect(
-      page.getByRole("button", { name: "Open chapter list" }),
+      page.getByRole("button", { name: "Buka daftar bab" }),
     ).not.toBeVisible();
   });
 });

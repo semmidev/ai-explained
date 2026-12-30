@@ -53,11 +53,11 @@ export function LiveAttention() {
   if (state.loading) {
     return (
       <WidgetContainer
-        title="Live Attention Heads"
-        description="A tiny transformer running in your browser"
+        title="Live Attention head"
+        description="transformer kecil berjalan dalam peramban kamu"
       >
         <div className="flex items-center justify-center py-12 text-sm text-muted">
-          Loading attention model…
+          Memuat attention model..
         </div>
       </WidgetContainer>
     );
@@ -66,11 +66,11 @@ export function LiveAttention() {
   if (state.error || !state.model || !state.tokenizer) {
     return (
       <WidgetContainer
-        title="Live Attention Heads"
-        description="A tiny transformer running in your browser"
+        title="Live Attention head"
+        description="transformer kecil berjalan dalam peramban kamu"
       >
         <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-700 dark:text-amber-400">
-          Couldn&apos;t load the live model: {state.error ?? "unknown error"}.
+          Tidak dapat memuat model hidup: {state.error ?? "unknown error"}.
         </div>
       </WidgetContainer>
     );
@@ -78,8 +78,8 @@ export function LiveAttention() {
 
   return (
     <WidgetContainer
-      title="Live Attention Heads"
-      description="A tiny transformer running in your browser — type any sentence and watch attention happen."
+      title="Live Attention head"
+      description="Sebuah transformer kecil berjalan dalam browser kamu tipe kalimat apapun dan menonton attention terjadi."
     >
       <LiveAttentionLoaded model={state.model} tokenizer={state.tokenizer} />
     </WidgetContainer>
@@ -134,8 +134,7 @@ function LiveAttentionLoaded({
       {result && (
         <div>
           <div className="mb-1 text-xs font-medium text-muted">
-            All heads ({model.config.num_layers} × {model.config.num_heads}) — click a cell to
-            inspect that head
+            Semua heads ({model.config.num_layers} × {model.config.num_heads}) Klik sel untuk memeriksa kepala itu
           </div>
           <div
             className="grid gap-1"
@@ -189,13 +188,13 @@ function LiveAttentionLoaded({
       {/* Sentence input — placed directly above the token row so it's
           obvious the reader can edit the sentence. */}
       <div>
-        <label className="mb-1 block text-xs font-medium text-muted">Sentence (edit me)</label>
+        <label className="mb-1 block text-xs font-medium text-muted">Kalimat (menyuntingku)</label>
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
           rows={2}
           className="w-full rounded-md border border-border bg-surface px-3 py-2 font-mono text-sm"
-          placeholder="Type any sentence…"
+          placeholder="Ketik setiap kalimat.."
         />
       </div>
 
@@ -205,15 +204,15 @@ function LiveAttentionLoaded({
           <div className="mb-1 text-xs font-medium text-muted">
             {selectedToken !== null ? (
               <>
-                Attention from{" "}
-                <span className="font-mono">{result.tokens[selectedToken]}</span> in head{" "}
+                Attention dari{" "}
+                <span className="font-mono">{result.tokens[selectedToken]}</span> di kepala{" "}
                 <span className="font-mono">
                   L{selectedHead.layer}H{selectedHead.head}
                 </span>
-                {running ? " · running…" : ""}
+                {running ? " · berjalan.." : ""}
               </>
             ) : (
-              <>Click any token below to see what it attends to{running ? " · running…" : ""}</>
+              <>Klik semua token di bawah ini untuk melihat apa yang ia hadiri{running ? " · berjalan.." : ""}</>
             )}
           </div>
           <div className="flex flex-wrap items-end gap-x-1 gap-y-4 rounded-lg border border-border bg-surface px-5 py-5">

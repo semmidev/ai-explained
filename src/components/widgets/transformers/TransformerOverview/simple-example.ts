@@ -47,7 +47,7 @@ const tokens: OverviewToken[] = [
 ];
 
 const layers: OverviewLayer[] = [
-  { id: "L0", label: "Input", attention: [] },
+  { id: "L0", label: "Masukan", attention: [] },
   {
     id: "L1",
     label: "Previous-token",
@@ -59,7 +59,7 @@ const layers: OverviewLayer[] = [
   },
   {
     id: "L2",
-    label: "Resolve pronouns",
+    label: "Temukan acuan kata ganti",
     attention: [
       // its (3) ← dog (1) — picks up the noun "a specific dog"
       { fromTokenIndex: 1, toTokenIndex: 3, weight: 0.5, headId: "refers" },
@@ -67,7 +67,7 @@ const layers: OverviewLayer[] = [
       { fromTokenIndex: 2, toTokenIndex: 3, weight: 0.5, headId: "refers" },
     ],
   },
-  { id: "Predict", label: "Predict", attention: [] },
+  { id: "Predict", label: "Prediksi", attention: [] },
 ];
 
 export const simpleOverviewExample: OverviewExample = {

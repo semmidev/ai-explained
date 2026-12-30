@@ -1,18 +1,19 @@
 ---
 term: neuron
 aliases: [neurons]
+short: "Unit komputasi yang menggabungkan masukan melalui bobot, menambahkan bias, dan menerapkan fungsi aktivasi."
 firstAppearance: neurons
 ---
 
-A **neuron** is a function that multiplies its inputs by weights and applies an activation function.
+A **neuron** adalah sebuah fungsi yang melipatgandakan inputnya dengan berat dan menerapkan fungsi aktivasi.
 
-Neurons are loosely inspired by the brain, and they're typically wired up in layers — each neuron taking its inputs from the outputs of the previous layer.
+Neuron terinspirasi secara longgar oleh otak, dan mereka biasanya kabel di lapisan ▪ Setiap neuron mengambil masukan dari output dari lapisan sebelumnya.
 
-There are several ways to think about a neuron:
+Ada beberapa cara untuk berpikir tentang neuron:
 
-- **As a simulation of a brain neuron** — biological neurons receive electrical signals from other neurons through synapses, and fire if the total exceeds a threshold. An artificial neuron mirrors this loosely: weights stand in for synapse strengths, the weighted sum for the total incoming signal, and the activation function for the fire-or-not decision.
-- **As a smooth logic gate** — with the right weights, a single neuron can compute AND, OR, or NOT. Unlike a real logic gate (whose inputs and output are strictly 0 or 1), a neuron accepts any value and its output changes *smoothly* as the inputs change — which is what makes it trainable.
-- **As a pattern detector** — the weights describe *what* the neuron is looking for; the bias decides how much evidence it needs before firing. A neuron with bear-like weights, fed an animal vector as input, asks "is this bear-like?"
-- **As math** — `output = activation(w₁·x₁ + w₂·x₂ + … + wₙ·xₙ + b)`. The weights `w` decide what the neuron looks for; the bias `b` shifts the threshold; the activation function squashes the result into a useful range.
+- **Sebagai simulasi dari neuron otak** neuron biologis menerima sinyal listrik dari neuron lain melalui sinapsis, dan api jika total melampaui batas. Sebuah neuron buatan cermin ini longgar: berat badan berdiri di untuk kekuatan sinaps, jumlah yang ditimbang untuk total sinyal masuk, dan fungsi aktivasi untuk keputusan api-atau-bukan.
+- **Sebagai pintu logika yang halus** dengan bobot yang tepat, satu neuron dapat menghitung dan, OR, atau TIDAK. Tidak seperti gerbang logika nyata (yang masukan dan keluaran ketat 0 atau 1), sebuah neuron menerima nilai apapun dan hasilnya mengubah *lancar* sebagai masukan berubah å yang membuat itu dapat dilatih.
+- **Sebagai detektor pola** ▪ Berat menggambarkan *apa* yang dicari oleh neuron; bias memutuskan berapa banyak bukti yang dibutuhkan sebelum menembak. neuron dengan berat seperti beruang, memberi makan hewan vektor sebagai masukan, bertanya "is this bear-like?"Z
+- **Sebagai matematika** ¤ `output = activation(w₁·x₁ + w₂·x₂ + … + wₙ·xₙ + b)`. Berat `w` memutuskan apa yang neuron cari; bias `b` menggeser ambang batas; fungsi aktivasi melumuri menghasilkan jangkauan yang berguna.
 
-The weights and bias are parameters; training adjusts all of them.
+Berat dan bias adalah parameter; pelatihan menyesuaikan mereka semua.

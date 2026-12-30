@@ -76,7 +76,7 @@ const STEPS: Step[] = [
     reach: { "Running code": 1, "Computer use": 1, "Weapons": 1 },
     sources: [
       { label: "Wikipedia, Claude", url: "https://en.wikipedia.org/wiki/Claude_(language_model)" },
-      { label: "Wikipedia, lethal autonomous weapons", url: "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon" },
+      { label: "Wikipedia, senjata otonom mematikan", url: "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon" },
     ],
   },
   {
@@ -87,10 +87,10 @@ const STEPS: Step[] = [
     could: "AI reached gold-medal standard at the International Mathematical Olympiad. Agents began doing tasks on their own on real computers, and the length of task they could complete was doubling about every seven months. Driverless taxis gave hundreds of thousands of rides a week, and humanoid robots began rolling off production lines.",
     reach: { "Running code": 2, "Computer use": 1, "Weapons": 1 },
     sources: [
-      { label: "Google DeepMind", url: "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" },
+      { label: "Google Deep Minnd", url: "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" },
       { label: "METR", url: "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" },
       { label: "Wikipedia, Waymo", url: "https://en.wikipedia.org/wiki/Waymo" },
-      { label: "Wikipedia, humanoid robots", url: "https://en.wikipedia.org/wiki/Humanoid_robot" },
+      { label: "Wikipedia, robot humanoid", url: "https://en.wikipedia.org/wiki/Humanoid_robot" },
     ],
   },
   {
@@ -103,10 +103,10 @@ const STEPS: Step[] = [
     sources: [
       { label: "Wikipedia, METR", url: "https://en.wikipedia.org/wiki/METR" },
       { label: "Wikipedia, Waymo", url: "https://en.wikipedia.org/wiki/Waymo" },
-      { label: "Wikipedia, humanoid robots", url: "https://en.wikipedia.org/wiki/Humanoid_robot" },
-      { label: "Wikipedia, lethal autonomous weapons", url: "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon" },
-      { label: "Wikipedia, lights-out factories", url: "https://en.wikipedia.org/wiki/Lights_out_(manufacturing)" },
-      { label: "PNNL on AI in power systems", url: "https://www.pnnl.gov/publications/artificial-intelligence-and-machine-learning-applications-modern-power-systems" },
+      { label: "Wikipedia, robot humanoid", url: "https://en.wikipedia.org/wiki/Humanoid_robot" },
+      { label: "Wikipedia, senjata otonom mematikan", url: "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon" },
+      { label: "Wikipedia, pabrik lampu-out", url: "https://en.wikipedia.org/wiki/Lights_out_(manufacturing)" },
+      { label: "PNNL pada AI dalam sistem daya", url: "https://www.pnnl.gov/publications/artificial-intelligence-and-machine-learning-applications-modern-power-systems" },
     ],
   },
   {
@@ -227,15 +227,15 @@ export function Trajectory() {
 
   return (
     <WidgetContainer
-      title="Where AI is heading"
-      description="How fast AI has improved, how much of the world it can act on, and where that could lead."
+      title="Menuju ke mana AI menuju"
+      description="Seberapa cepat AI telah meningkat, berapa banyak dunia itu dapat bertindak pada, dan di mana yang bisa menyebabkan."
       onReset={() => setStepId(STEPS[0].id)}
     >
       <WidgetTabs tabs={STEPS.map((s) => ({ id: s.id, label: s.label }))} activeTab={step.id} onTabChange={setStepId} />
       <div className="not-prose mb-2 flex flex-wrap items-center gap-2">
         <span className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">{step.when}</span>
         {step.imagined && (
-          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Imagined, not a prediction</span>
+          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Bayangkan, bukan prediksi</span>
         )}
       </div>
       <p className="not-prose mb-3 text-base leading-relaxed text-foreground">{step.could}</p>

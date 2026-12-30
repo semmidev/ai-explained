@@ -18,10 +18,10 @@ interface Preset {
 }
 
 const PRESETS: Preset[] = [
-  { label: "tiny \u2194 huge", wordA: "tiny", wordB: "huge", description: "Pure size gradient \u2014 both endpoints are size adjectives, so the line fills with size words: small, smaller, larger, vast, bigger, biggest, gigantic, enormous." },
-  { label: "rabbit \u2194 elephant", wordA: "rabbit", wordB: "elephant", description: "Size gradient within mammals \u2014 mouse, rat, pig, goat, cat, dog, deer, monkey, lion, rhino. Both endpoints are terrestrial mammals, so size is the only thing varying." },
-  { label: "salad \u2194 cake", wordA: "salad", wordB: "cake", description: "Savory to sweet \u2014 lettuce, spinach, tomato, soup at one end; pudding, pie, cookie, chocolate at the other. A clean taste axis." },
-  { label: "man \u2194 sausage", wordA: "man", wordB: "sausage", description: "No shared axis \u2014 nothing meaningful connects people and sausages, so nothing sits between them. Words pile up near each end with empty space in the middle." },
+  { label: "kecil \\u2194 besar", wordA: "tiny", wordB: "huge", description: "Ukuran gradien murni \\u2014 keduanya adalah ukuran kata sifat, sehingga baris mengisi dengan kata-kata ukuran: kecil, lebih kecil, lebih besar, luas, besar, besar, besar, raksasa, besar." },
+  { label: "kelinci \\u2194 gajah", wordA: "rabbit", wordB: "elephant", description: "Ukuran gradien dalam mamalia \\u2014 tikus, tikus, babi, kambing, kucing, anjing, rusa, monyet, singa, badak keduanya adalah mamalia terestrial, jadi ukuran adalah satu-satunya hal yang berbeda." },
+  { label: "salad \\u2194 kue", wordA: "salad", wordB: "cake", description: "Savory to sweet \\u2014 selada, bayam, tomat, sup di satu ujung; puding, pie, kue, coklat di sisi lain." },
+  { label: "sosis  \\u294", wordA: "man", wordB: "sausage", description: "Tidak ada sumbu bersama \\u2014 tidak ada yang berarti menghubungkan orang dan sosis, sehingga tidak ada duduk di antara mereka. Kata-kata menumpuk dekat setiap akhir dengan ruang kosong di tengah." },
 ];
 
 const NUM_RESULTS = 12;
@@ -180,9 +180,9 @@ export function WordPairSpectrum() {
 
   if (loading) {
     return (
-      <WidgetContainer title="Word Pair Spectrum" description="Loading...">
+      <WidgetContainer title="Kata Pasangan Spectrum" description="Memuat…">
         <div className="flex items-center justify-center p-8 text-sm text-muted">
-          Loading word vectors...
+          Memuat vektor kata...
         </div>
       </WidgetContainer>
     );
@@ -190,21 +190,21 @@ export function WordPairSpectrum() {
 
   if (error || !data) {
     return (
-      <WidgetContainer title="Word Pair Spectrum">
-        <div className="p-4 text-sm text-error">Failed to load embedding data.</div>
+      <WidgetContainer title="Kata Pasangan Spectrum">
+        <div className="p-4 text-sm text-error">Gagal memuat data embedding.</div>
       </WidgetContainer>
     );
   }
 
   return (
     <WidgetContainer
-      title="Word Pair Spectrum"
-      description="Pick two words. Each candidate gets two bars: where it sits along the line between A and B, and how close it is to that line. Words too far off the line are dropped — sparse directions surface few words, by design."
+      title="Kata Pasangan Spectrum"
+      description="Pilih dua kata. setiap kandidat mendapat dua baris: di mana ia duduk sepanjang garis antara A dan B, dan seberapa dekat itu dengan baris tersebut kata-kata terlalu jauh dari garis turun å jarang arah permukaan beberapa kata, oleh desain."
       onReset={resetState}
     >
       {/* Preset buttons */}
       <div className="mb-4 flex flex-wrap gap-2">
-        <span className="text-[10px] font-medium uppercase tracking-wider text-muted self-center">Try:</span>
+        <span className="text-[10px] font-medium uppercase tracking-wider text-muted self-center">Coba:</span>
         {PRESETS.map((preset) => (
           <button
             key={preset.label}
@@ -224,7 +224,7 @@ export function WordPairSpectrum() {
       <div className="mb-4 grid grid-cols-2 gap-3">
         <div>
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Word A
+            Kata A
           </label>
           <Autocomplete
             words={data.words}
@@ -240,7 +240,7 @@ export function WordPairSpectrum() {
         </div>
         <div>
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Word B
+            Kata B
           </label>
           <Autocomplete
             words={data.words}
@@ -265,10 +265,10 @@ export function WordPairSpectrum() {
             <div className="flex-[2] flex min-w-0 items-baseline justify-between gap-2">
               <span>{wordA}</span>
               {/* No room for this between the two words on a phone. */}
-              <span className="hidden text-[9px] uppercase tracking-wider sm:inline">position on the line</span>
+              <span className="hidden text-[9px] uppercase tracking-wider sm:inline">Posisi di baris</span>
               <span>{wordB}</span>
             </div>
-            <div className="w-24 text-center text-[10px] uppercase tracking-wider sm:text-[9px]">closeness to line</div>
+            <div className="w-24 text-center text-[10px] uppercase tracking-wider sm:text-[9px]">kedekatan ke baris</div>
           </div>
 
           {entries.map((entry) => (
@@ -332,7 +332,7 @@ export function WordPairSpectrum() {
         <div className="flex items-center justify-center rounded-lg bg-surface p-8 text-xs text-muted">
           {!wordSet.has(wordA) ? `"${wordA}" not in vocabulary.` :
            !wordSet.has(wordB) ? `"${wordB}" not in vocabulary.` :
-           "Enter two different words to see the spectrum."}
+           "Masukkan dua kata yang berbeda untuk melihat spektrum."}
         </div>
       )}
 

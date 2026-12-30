@@ -66,7 +66,7 @@ export function ComputationArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="ca"
       css={css}
-      label='A pixel heart and the word "cat" turning into the numbers a computer stores'
+      label='Sebuah piksel jantung dan kata "cat" berubah menjadi nomor toko komputer'
     >
       {HEART.map((row, r) =>
         row.split("").map((cell, c) => {

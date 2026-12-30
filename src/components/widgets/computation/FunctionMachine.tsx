@@ -17,7 +17,7 @@ interface Example {
 const EXAMPLES: Example[] = [
   {
     id: "recognize",
-    label: "Recognize an image",
+    label: "Kenali suatu gambar",
     inputHuman: "Photo of a cat",
     inputNumbers: "[142, 87, 203, 55, 191, 12, 88, ...]  (786,432 pixel values)",
     functionLabel: "f(pixels) \u2192 label",
@@ -26,7 +26,7 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "translate",
-    label: "Translate text",
+    label: "Terjemahkan teks",
     inputHuman: '"Hello, how are you?"',
     inputNumbers: "[72, 101, 108, 108, 111, 44, 32, 104, ...]",
     functionLabel: "f(english) \u2192 french",
@@ -35,7 +35,7 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "answer",
-    label: "Answer a question",
+    label: "Jawab pertanyaan",
     inputHuman: '"What is the capital of France?"',
     inputNumbers: "[87, 104, 97, 116, 32, 105, 115, ...]",
     functionLabel: "f(question) \u2192 answer",
@@ -44,7 +44,7 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "generate",
-    label: "Generate an image",
+    label: "Buat gambar",
     inputHuman: '"A sunset over the ocean"',
     inputNumbers: "[65, 32, 115, 117, 110, 115, 101, 116, ...]",
     functionLabel: "f(text) \u2192 pixels",
@@ -103,8 +103,8 @@ export function FunctionMachine() {
 
   return (
     <WidgetContainer
-      title="The Function Machine"
-      description="Every kind of 'thinking' is turning one array of numbers into another"
+      title="Mesin Fungsi"
+      description="Setiap jenis &#x27;berpikir&#x27; adalah mengubah satu array angka menjadi lain"
       onReset={() => setSelectedId("recognize")}
     >
       <WidgetTabs tabs={FUNCTION_TABS} activeTab={selectedId} onTabChange={setSelectedId} />
@@ -113,7 +113,7 @@ export function FunctionMachine() {
         {/* Input */}
         <div className="w-full flex-1 rounded-lg border border-border bg-surface p-3">
           <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted">
-            Input
+            Masukan
           </p>
           <p className="mb-2 text-sm font-medium text-foreground">
             {selected.inputHuman}
@@ -128,13 +128,13 @@ export function FunctionMachine() {
         {/* Function box */}
         <div className="flex shrink-0 flex-col items-center justify-center rounded-xl border-2 border-dashed border-accent/40 bg-accent/5 px-4 py-3">
           <p className="text-[10px] font-bold uppercase tracking-wider text-accent">
-            Function
+            Fungsi
           </p>
           <p className="font-mono text-sm font-semibold text-accent">
             {selected.functionLabel}
           </p>
           <p className="mt-1 text-[10px] text-accent/60">
-            (this is what we need to build)
+            (Inilah yang perlu kita bangun)
           </p>
         </div>
 
@@ -143,7 +143,7 @@ export function FunctionMachine() {
         {/* Output */}
         <div className="w-full flex-1 rounded-lg border border-border bg-surface p-3">
           <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted">
-            Output
+            Keluaran
           </p>
           <p className="mb-2 text-sm font-medium text-foreground">
             {selected.outputHuman}

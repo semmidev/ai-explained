@@ -1,19 +1,20 @@
 ---
 term: softmax
 aliases: []
+short: "Fungsi yang mengubah sekumpulan skor menjadi bobot positif dengan jumlah 1."
 firstAppearance: attention
 ---
 
-**Softmax** is a function that turns a list of numbers into a list of percentages that add up to 100%.
+**Softmax** adalah sebuah fungsi yang mengubah daftar angka menjadi daftar persentase yang ditambahkan hingga 100%.
 
-Think of it as a competition: bigger numbers dominate, smaller numbers get squeezed almost to zero, and the result is a probability distribution. Softmax cares about *relative* sizes, not absolute ones — making one score bigger doesn't change the output unless it's bigger *relative to the others*.
+Anggap saja sebagai kompetisi: angka yang lebih besar mendominasi, angka yang lebih kecil diperas hampir nol, dan hasilnya adalah distribusi probabilitas. Softmax peduli tentang ukuran *relatif*, bukan angka absolut  (0) membuat satu nilai lebih besar tidak mengubah keluaran kecuali jika itu lebih besar *relatif terhadap yang lain*.
 
-Some examples:
+Beberapa contoh:
 
-- **Equal scores `[1, 1, 1, 1]`** — softmax gives `[25%, 25%, 25%, 25%]`. No one stands out.
-- **One clear winner `[10, 0, 0, 0]`** — softmax gives roughly `[99.99%, ≈0%, ≈0%, ≈0%]`. The big number takes almost everything.
-- **Moderate gap `[2, 1, 0]`** — softmax gives roughly `[65%, 24%, 11%]`. The gaps between scores matter more than their absolute values.
-- **Attention scores** — raw match scores from the dot product are passed through softmax to decide how to divide each token's attention budget of 100%.
-- **A classifier's output** — raw scores for cat, dog, bird get softmaxed into class probabilities (e.g., 80% cat, 15% dog, 5% bird).
+- **Nilai sama `[1, 1, 1, 1]`** softmax memberikan `[25%, 25%, 25%, 25%]`.
+- **Satu pemenang jelas `[10, 0, 0, 0]`** softmax memberikan sekitar `[99.99%, ≈0%, ≈0%, ≈0%]`.
+- **Moderate gap `[2, 1, 0]`** softmax memberikan kurang lebih `[65%, 24%, 11%]`. Kesenjangan antara nilai lebih penting daripada nilai absolut mereka.
+- **Attention skor** ▪ Skor pertandingan mentah dari hasil kali titik dilewati softmax untuk memutuskan bagaimana membagi masing-masing token's attention anggaran 100%.
+- **Keluaran klasifikasi A** nilai mentah untuk kucing, anjing, burung mendapatkan softmaxed ke probabilitas kelas (mis., 80% kucing, 15% anjing, 5% burung).
 
-Softmax appears everywhere in modern AI — anywhere a model needs to turn "raw scores" into "percentages that compete for a fixed budget of 100%".
+Softmax muncul di mana-mana dalam AI modern di mana saja model perlu untuk mengubah "raw scores" ke "percentages that compete for a fixed budget of 100%".

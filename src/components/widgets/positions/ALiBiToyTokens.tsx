@@ -198,15 +198,15 @@ export function ALiBiToyTokens() {
 
   return (
     <WidgetContainer
-      title="ALiBi: Distance Penalties"
-      description="Drag the slope to see how a linear distance penalty shifts attention toward closer tokens"
+      title="ALiBi: Distance Penalti"
+      description="Seret kemiringan untuk melihat bagaimana penalti linear jarak geser attention menuju lebih dekat token"
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
         {/* Slope slider */}
         <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 dark:border-blue-900 dark:bg-blue-950/30">
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-            Distance penalty slope (m)
+            Lereng penalti jarak (m)
           </div>
           <SliderControl
             label=""
@@ -219,7 +219,7 @@ export function ALiBiToyTokens() {
           />
           <div className="mt-1 text-[11px] text-blue-700/70 dark:text-blue-400/70">
             {slope === 0
-              ? "No penalty — attention is position-blind. Both nouns get equal scores."
+              ? "Tidak ada hukuman attention yang buta posisi."
               : `score = q · k − ${slope.toFixed(1)} × distance`}
           </div>
         </div>
@@ -307,9 +307,9 @@ export function ALiBiToyTokens() {
 
               {/* Row label: Dot product */}
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-foreground/80">
-                Dot product
+                Hasil kali titik
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  query · key
+                  Kunci query·
                 </div>
               </div>
               {tokens.map((_, i) => (
@@ -323,9 +323,9 @@ export function ALiBiToyTokens() {
 
               {/* Row label: Distance */}
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-foreground/80">
-                Distance
+                Jarak
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  positions from &ldquo;it&rdquo;
+                  posisi dari “it”
                 </div>
               </div>
               {tokens.map((_, i) => (
@@ -339,9 +339,9 @@ export function ALiBiToyTokens() {
 
               {/* Row label: Distance penalty */}
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-red-600 dark:text-red-400">
-                Distance penalty
+                Penalti jarak
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  − slope × distance
+                  ❑ Lekukan × jarak
                 </div>
               </div>
               {tokens.map((_, i) => {
@@ -368,9 +368,9 @@ export function ALiBiToyTokens() {
 
               {/* Row label: Score */}
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-foreground/80">
-                Score
+                Nilai
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  dot − penalty
+                  titik ↑ penalti
                 </div>
               </div>
               {tokens.map((_, i) => (
@@ -386,7 +386,7 @@ export function ALiBiToyTokens() {
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-accent">
                 Attention
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  after softmax
+                  setelah softmax
                 </div>
               </div>
               {tokens.map((_, i) => {

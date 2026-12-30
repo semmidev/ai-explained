@@ -12,8 +12,8 @@ export function ThinkFirst() {
 
   return (
     <WidgetContainer
-      title="Thinking before answering"
-      description="The model writes to itself first, in a message the human never sees."
+      title="Berpikir sebelum menjawab"
+      description="Model itu menulis sendiri terlebih dahulu, dalam pesan yang tidak pernah dilihat manusia."
       onReset={() => setExampleId(reasoningExamples[0].id)}
     >
       <WidgetTabs
@@ -44,9 +44,7 @@ export function ThinkFirst() {
       </div>
 
       <p className="mt-4 text-base leading-relaxed text-foreground">
-        The dashed message is the model talking to itself. It is predicted one
-        token at a time, exactly like the answer, and the model reads it back
-        before writing that answer.
+        Pesan yang berlari adalah model yang berbicara dengan dirinya sendiri. Ini diprediksi satu token pada suatu waktu, persis seperti jawabannya, dan model membacanya kembali sebelum menulis jawaban itu.
       </p>
     </WidgetContainer>
   );

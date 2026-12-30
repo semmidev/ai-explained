@@ -10,8 +10,8 @@ const SERIES_COLORS = ["#2a78d6", "#eb6834", "#1baf7a"];
 
 export function formatNumber(value: number): string {
   if (value === 0) return "0";
-  if (value >= 100_000) return value.toLocaleString("en-US", { notation: "compact", maximumSignificantDigits: 2 });
-  if (value >= 1000) return value.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  if (value >= 100_000) return value.toLocaleString("id-ID", { notation: "compact", maximumSignificantDigits: 2 });
+  if (value >= 1000) return value.toLocaleString("id-ID", { maximumFractionDigits: 0 });
   if (value >= 10) return value.toFixed(0);
   if (value >= 1) return value.toFixed(1).replace(/\.0$/, "");
   return value.toPrecision(2);
@@ -52,7 +52,7 @@ export function BarComparison({ comparison }: { comparison: Comparison }) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <Legend items={[{ label: "AI", color: AI_COLOR }, { label: "Everything else", color: OTHER_COLOR }]} />
+        <Legend items={[{ label: "AI", color: AI_COLOR }, { label: "Pembanding", color: OTHER_COLOR }]} />
         <span className="text-xs text-muted">{comparison.unit}</span>
       </div>
       <div className="space-y-1.5">
@@ -65,7 +65,7 @@ export function BarComparison({ comparison }: { comparison: Comparison }) {
               onMouseEnter={() => setSelected(bar.label)}
               onFocus={() => setSelected(bar.label)}
               onClick={() => setSelected(bar.label)}
-              className={`grid w-full grid-cols-[minmax(7rem,12rem)_1fr_3.5rem] items-center gap-3 rounded-md px-1 py-0.5 text-left transition-colors ${
+              className={`grid min-h-6 w-full grid-cols-[minmax(7rem,12rem)_1fr_3.5rem] items-center gap-3 rounded-md px-1 py-0.5 text-left transition-colors ${
                 isSelected ? "bg-foreground/5" : "hover:bg-foreground/5"
               }`}
             >
@@ -85,7 +85,7 @@ export function BarComparison({ comparison }: { comparison: Comparison }) {
         })}
       </div>
       <p className="mt-3 min-h-[2.5rem] rounded-md bg-surface px-3 py-2 text-sm leading-snug text-foreground">
-        {note ?? "Hover over or tap a bar to see exactly what it measures."}
+        {note ?? "Pilih batang untuk melihat apa yang diukur."}
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted">{comparison.footnote}</p>
     </div>
@@ -171,7 +171,7 @@ export function TrendLines({ chart }: { chart: TrendChart }) {
                     {hovered === id && (
                       <text x={x(p.year)} y={y(p.value) - 12} fontSize={12} textAnchor="middle" fill="#111827" fontWeight={600}>
                         {p.range ? `${formatNumber(p.range[0])}–${formatNumber(p.range[1])}` : formatNumber(p.value)}
-                        {p.projected ? " (forecast)" : ""}
+                        {p.projected ? " (Firstcast)" : ""}
                       </text>
                     )}
                   </g>

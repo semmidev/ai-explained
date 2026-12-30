@@ -79,7 +79,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
       viewBox={`0 0 ${viewWidth} ${VIEW_HEIGHT}`}
       className="block w-full max-w-[960px] mx-auto"
       role="img"
-      aria-label="Stacked transformer layers showing attention and residual edges across the sentence."
+      aria-label="Diagram lapisan transformer yang menunjukkan hubungan attention dan koneksi residual antartoken."
     >
       <defs>
         <marker id="ov-res" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
@@ -110,7 +110,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
               onKeyDown={activateOnKey(onLayerLabelClick, layer)}
               role="button"
               tabIndex={0}
-              aria-label={`${label} — click to see what this layer does`}
+              aria-label={`${label} — klik untuk melihat cara kerja lapisan`}
             />
             <text
               x={labelGutterX}
@@ -205,7 +205,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
                 }}
                 role="button"
                 tabIndex={0}
-                aria-label={`${tok.token} at ${layer}`}
+                aria-label={`${tok.token} di ${layer}`}
               />
               <text
                 x={columnX(i, firstColX)}
@@ -251,7 +251,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
         }}
         role="button"
         tabIndex={0}
-        aria-label={`Predict next word: ${simpleOverviewExample.predictions[0]?.token ?? "?"}`}
+        aria-label={`Prediksi kata berikutnya: ${simpleOverviewExample.predictions[0]?.token ?? "?"}`}
       />
       <text
         x={columnX(lastIdx, firstColX)}

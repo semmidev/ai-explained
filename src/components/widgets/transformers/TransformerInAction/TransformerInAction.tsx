@@ -133,8 +133,8 @@ export function TransformerInAction() {
 
   return (
     <WidgetContainer
-      title="A Transformer In Action"
-      description="Watch this sentence flow through five transformer layers. Tap a layer to see each token's representation there; tap a word to see what the layer's head did to it."
+      title="Cara Transformer Memproses Teks"
+      description="Perhatikan kalimat ini mengalir melalui lima lapisan transformer. Tekan satu lapis untuk melihat setiap representasi token di sana; tekan sebuah kata untuk melihat apa yang dilakukan lapisan itu."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-4 sm:p-4">
@@ -181,22 +181,21 @@ export function TransformerInAction() {
           />
         ) : (
           <div className="rounded-lg border border-dashed border-border bg-foreground/[0.03] p-6 text-center text-sm italic text-muted">
-            Tap a word in the passage above to inspect it.
+            Tekan kata di bagian atas untuk memeriksanya.
           </div>
         )}
 
         {selectedLayer && (
           <div className="rounded-lg border-l-4 border-blue-400 bg-blue-50 px-4 py-3 text-base text-foreground/80 dark:bg-blue-900/20">
             <div className="mb-1 text-xs font-medium uppercase tracking-wider text-blue-900 dark:text-blue-300">
-              About this layer
+              Tentang lapis ini
             </div>
             <div>{selectedLayer.description}</div>
           </div>
         )}
 
         <div className="rounded border border-border/60 bg-foreground/[0.03] p-3 text-xs italic text-muted">
-          Real transformers use dozens of narrow heads per layer. We&apos;re showing the five that do the visible
-          work for this sentence. Other heads exist but don&apos;t contribute here.
+          transformer menggunakan puluhan kepala sempit per lapis. kami menunjukkan lima yang melakukan pekerjaan yang terlihat untuk kalimat ini. kepala lain ada tapi tidak berkontribusi di sini.
         </div>
 
         {nextLayer && (
@@ -206,7 +205,7 @@ export function TransformerInAction() {
               onClick={handleNextLayer}
               className="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-dark"
             >
-              Next layer →
+              Lapisan berikutnya →
             </button>
           </div>
         )}

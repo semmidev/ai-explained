@@ -72,7 +72,7 @@ type Tab = "vector" | "unit-mag";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "vector", label: "Vector" },
-  { id: "unit-mag", label: "Unit Vector × Magnitude" },
+  { id: "unit-mag", label: "Satuan Vektor × Magnitude" },
 ];
 
 export function DirectionMagnitudeExplorer() {
@@ -119,8 +119,8 @@ export function DirectionMagnitudeExplorer() {
 
   return (
     <WidgetContainer
-      title="2D Vectors"
-      description="When a vector has two dimensions, we can draw it as an arrow"
+      title="Vektor 2D"
+      description="Ketika vektor memiliki dua dimensi, kita dapat menggambar sebagai panah"
       onReset={handleReset}
     >
       <WidgetTabs tabs={TABS} activeTab={tab} onTabChange={setTab} />
@@ -147,7 +147,7 @@ export function DirectionMagnitudeExplorer() {
 
           {/* Unit vector (only in unit-mag tab) */}
           {tab === "unit-mag" && (
-            <Arrow x={unitX} y={unitY} color="#3b82f6" width={2} label="unit" />
+            <Arrow x={unitX} y={unitY} color="#3b82f6" width={2} label="satuan" />
           )}
 
           {/* Full vector */}
@@ -193,7 +193,7 @@ export function DirectionMagnitudeExplorer() {
                   properties={["x", "y"]}
                   values={[unitX, unitY]}
                   barColor="#3b82f6"
-                  label="unit vector" labelColor="#3b82f6"
+                  label="vektor unit" labelColor="#3b82f6"
                   className="flex-1 min-w-0"
                   signed signedMax={1}
                   animate={false}
@@ -201,7 +201,7 @@ export function DirectionMagnitudeExplorer() {
               </div>
 
               <SliderControl
-                label="magnitude"
+                label="besar"
                 value={magnitude}
                 min={0}
                 max={MAX_MAG}
@@ -210,7 +210,7 @@ export function DirectionMagnitudeExplorer() {
               />
 
               <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1">
-                <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Unit vector × magnitude</div>
+                <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Satuan vektor × skala besar</div>
                 {["x", "y"].map((dim, i) => {
                   const uv = i === 0 ? unitX : unitY;
                   const fv = i === 0 ? vecX : vecY;

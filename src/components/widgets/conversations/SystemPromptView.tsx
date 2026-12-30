@@ -24,8 +24,8 @@ export function SystemPromptView() {
 
   return (
     <WidgetContainer
-      title="The system prompt"
-      description="A message at the top of the conversation that the human never sees."
+      title="system prompt"
+      description="Sebuah pesan di bagian atas percakapan bahwa manusia tidak pernah melihat."
       onReset={() => setView("bubbles")}
     >
       <div className="flex gap-2">
@@ -39,7 +39,7 @@ export function SystemPromptView() {
                 : "border-border text-muted hover:bg-foreground/5"
             }`}
           >
-            {v === "bubbles" ? "As messages" : "As text"}
+            {v === "bubbles" ? "Sebagai pesan" : "Sebagai teks"}
           </button>
         ))}
       </div>
@@ -65,10 +65,7 @@ export function SystemPromptView() {
       )}
 
       <p className="mt-4 text-base leading-relaxed text-foreground">
-        The system prompt is not a special channel or a rule the model is forced
-        to obey. It is text at the top of the same stream, put there by the
-        harness rather than by you, and the model completes the document it
-        finds itself in.
+        system prompt bukanlah kanal khusus atau suatu aturan yang dipaksa untuk ditaati. Ini adalah teks di bagian atas dari arus yang sama, diletakkan di sana oleh harness daripada oleh kamu, dan model melengkapi dokumen yang ditemukannya sendiri.
       </p>
     </WidgetContainer>
   );

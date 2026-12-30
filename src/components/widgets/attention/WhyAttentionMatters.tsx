@@ -46,7 +46,7 @@ interface SentenceExample {
 
 const SENTENCES: SentenceExample[] = [
   {
-    label: "What does it refer to?",
+    label: "Apa maksudnya?",
     words: ["I", "dropped", "the", "glass", "and", "it", "broke", "."],
     selectedWord: 5,
     targets: { 3: 0.95 },
@@ -64,7 +64,7 @@ const SENTENCES: SentenceExample[] = [
     },
   },
   {
-    label: "Who did it?",
+    label: "Siapa yang melakukannya?",
     words: ["The", "chef", "who", "won", "the", "competition", "opened", "a", "restaurant", "."],
     selectedWord: 6,
     targets: { 1: 0.95 },
@@ -82,7 +82,7 @@ const SENTENCES: SentenceExample[] = [
     },
   },
   {
-    label: "Where is this?",
+    label: "Di mana ini terjadi?",
     words: ["The", "astronaut", "on", "Mars", "watched", "the", "sky", "."],
     selectedWord: 6,
     targets: { 3: 0.95 },
@@ -100,7 +100,7 @@ const SENTENCES: SentenceExample[] = [
     },
   },
   {
-    label: "Which one?",
+    label: "Yang mana?",
     words: ["Versailles", "reshaped", "Europe", "…", "the", "treaty", "was", "hated", "."],
     selectedWord: 5,
     targets: { 0: 0.95 },
@@ -118,7 +118,7 @@ const SENTENCES: SentenceExample[] = [
     },
   },
   {
-    label: "What does it mean?",
+    label: "Apa artinya?",
     words: ["The", "bank", "by", "the", "river", "was", "covered", "in", "wildflowers", "."],
     selectedWord: 1,
     targets: { 4: 0.95 },
@@ -196,7 +196,7 @@ function TokenCard({
   return (
     <div className="rounded-lg border border-border bg-surface px-3 py-2 text-sm">
       <div className={`mb-1.5 border-b border-border pb-1 text-center text-base font-bold ${headerColor}`}>
-        &ldquo;{name}&rdquo;
+        “{name}”
       </div>
       <div className="flex flex-col gap-1.5">
         {rows.map((r) => (
@@ -408,10 +408,10 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
 
   const title =
     mode === "qkv"
-      ? "Scoring the Match"
+      ? "Menghitung Skor Kecocokan"
       : mode === "answering"
-        ? "Query, Key, and Value"
-        : "Which Tokens Need Other Tokens?";
+        ? "Query, Key, dan Value"
+        : "Token Mana yang Membutuhkan Konteks?";
 
   const description =
     mode === "qkv"
@@ -465,8 +465,8 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
             </div>
             {showScores && (
               <div className="flex h-11 items-center justify-end px-2 text-[10px] font-semibold uppercase tracking-normal text-muted sm:px-3 sm:tracking-wide">
-                <span className="sm:hidden">score</span>
-                <span className="hidden sm:inline">match&nbsp;score</span>
+                <span className="sm:hidden">skor</span>
+                <span className="hidden sm:inline">skor pertandingan</span>
               </div>
             )}
           </div>
@@ -698,10 +698,10 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
             {mode === "qkv" ? (
               <>
                 <div className="rounded-lg border border-border bg-foreground/[0.02] px-3 py-2.5 text-center text-sm leading-relaxed">
-                  <span className="font-semibold text-accent">query</span> (&ldquo;{sentence.query}&rdquo;){" "}
+                  <span className="font-semibold text-accent">query</span> (“{sentence.query}”){" "}
                   <span className="text-lg font-bold text-muted">·</span>{" "}
-                  <span className="font-semibold text-indigo-700 dark:text-indigo-300">key</span> (&ldquo;
-                  {sentence.answers[effectiveAnswerer] ?? EMPTY}&rdquo;){" = "}
+                  <span className="font-semibold text-indigo-700 dark:text-indigo-300">key</span> (“
+                  {sentence.answers[effectiveAnswerer] ?? EMPTY}”){" = "}
                   <span className="font-mono text-lg font-bold text-accent">{scoreFor(effectiveAnswerer).toFixed(1)}</span>
                 </div>
                 <div className="text-center text-sm text-muted">
@@ -721,14 +721,14 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
                         : "bg-success/15 text-success"
                   }`}
                 >
-                  {!answererMatches ? "No match" : sentence.inexact ? "Loose match" : "Strong match"}
+                  {!answererMatches ? "Tidak cocok" : sentence.inexact ? "Pasangan longgar" : "Pertandingan yang hebat"}
                 </span>
                 <span className="text-muted">
                   {!answererMatches
                     ? `"${effectiveAnswererText}" advertises something else, so "${selectedWordText}" looks elsewhere.`
                     : sentence.inexact
-                      ? "the query and the key aren't identical, but they clearly line up."
-                      : "the query and the key line up closely."}
+                      ? "query dan kuncinya tidak identik, tapi mereka jelas berbaris."
+                      : "query dan garis kuncinya."}
                 </span>
               </div>
             )}

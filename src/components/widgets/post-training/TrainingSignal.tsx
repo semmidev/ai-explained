@@ -25,7 +25,7 @@ function Label({ children }: { children: React.ReactNode }) {
 function Prompt({ text }: { text: string }) {
   return (
     <div className="rounded-lg border border-border bg-surface p-4">
-      <Label>The question</Label>
+      <Label>Pertanyaannya</Label>
       <p className="mt-1 text-base leading-relaxed text-foreground">{text}</p>
     </div>
   );
@@ -49,7 +49,7 @@ function TargetPanel({ visual }: { visual: TargetVisual }) {
     <div className="space-y-3">
       <Prompt text={visual.prompt} />
       <div className="rounded-lg border border-accent/40 bg-accent/5 p-4">
-        <Label>Response, written by a person</Label>
+        <Label>Tanggapan, ditulis oleh seseorang</Label>
         <p className="mt-1 text-base leading-relaxed text-foreground">
           {visual.response}
         </p>
@@ -74,7 +74,7 @@ function PairPanel({ visual }: { visual: PairVisual }) {
                   : "border-widget-border bg-surface"
               }`}
             >
-              <Label>Response {option.id}</Label>
+              <Label>Tanggapan {option.id}</Label>
               <p className="mt-1 flex-1 text-base leading-relaxed text-foreground">
                 {option.response}
               </p>
@@ -85,7 +85,7 @@ function PairPanel({ visual }: { visual: PairVisual }) {
                     : "border-border text-muted"
                 }`}
               >
-                {chosen ? "✓ I prefer this response" : "I prefer this response"}
+                {chosen ? "Aku lebih suka tanggapan ini" : "Saya lebih suka tanggapan ini"}
               </div>
             </div>
           );
@@ -99,7 +99,7 @@ function JudgePanel({ visual }: { visual: JudgeVisual }) {
   return (
     <div className="space-y-3">
       <div className="rounded-lg border border-warning/50 bg-warning/8 p-4">
-        <Label>The constitution, in full</Label>
+        <Label>Konstitusi, secara penuh</Label>
         <p className="mt-1 text-base leading-relaxed text-foreground">
           {visual.rule}
         </p>
@@ -121,7 +121,7 @@ function JudgePanel({ visual }: { visual: JudgeVisual }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Label>{visual.verdictLabel}</Label>
           <Verdict passed={visual.passed}>
-            {visual.passed ? "Rule met" : "Rule not met"}
+            {visual.passed ? "Aturan bertemu" : "Aturan tidak bertemu"}
           </Verdict>
         </div>
         <p className="mt-1 text-base leading-relaxed text-foreground">
@@ -136,7 +136,7 @@ function UsagePanel({ visual }: { visual: UsageVisual }) {
   return (
     <div className="space-y-3">
       <div className="rounded-lg border border-widget-border bg-surface p-4">
-        <Label>A real conversation</Label>
+        <Label>Sebuah percakapan nyata</Label>
         <div className="mt-2 space-y-2">
           {visual.turns.map((turn, i) => (
             <div
@@ -158,9 +158,9 @@ function UsagePanel({ visual }: { visual: UsageVisual }) {
       </div>
       <div className="rounded-lg border border-widget-border bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Label>What the training pipeline reads from that</Label>
+          <Label>Apa yang dibaca oleh jalur pipa pelatihan dari itu</Label>
           <Verdict passed={visual.good}>
-            {visual.good ? "Good response" : "Bad response"}
+            {visual.good ? "Respon yang baik" : "Respon buruk"}
           </Verdict>
         </div>
         <p className="mt-1 text-base leading-relaxed text-foreground">
@@ -176,14 +176,14 @@ function CheckPanel({ visual }: { visual: CheckVisual }) {
     <div className="space-y-3">
       <Prompt text={visual.prompt} />
       <div className="rounded-lg border border-widget-border bg-surface p-4">
-        <Label>The model&rsquo;s solution</Label>
+        <Label>Solusi modelnya</Label>
         <p className="mt-1 text-base leading-relaxed text-foreground">
           {visual.response}
         </p>
       </div>
       <div className="rounded-lg border border-widget-border bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Label>Checking it against the question</Label>
+          <Label>Memeriksanya terhadap pertanyaan</Label>
           <Verdict passed={visual.passed}>{visual.verdict}</Verdict>
         </div>
         <ol className="mt-2 space-y-1.5">
@@ -219,8 +219,8 @@ export function TrainingSignal() {
 
   return (
     <WidgetContainer
-      title="Five ways to tell a model what you wanted"
-      description="One way of scoring a response per tab, illustrated end to end."
+      title="Lima cara untuk memberitahu model apa yang kamu inginkan"
+      description="Salah satu cara untuk mencetak tanggapan setiap tab, ilustrasi berakhir."
       onReset={() => setApproachId(approaches[0].id)}
     >
       <WidgetTabs

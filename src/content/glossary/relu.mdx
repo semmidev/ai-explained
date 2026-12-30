@@ -1,18 +1,19 @@
 ---
 term: ReLU
 aliases: [ReLUs, rectified linear unit, rectified linear units]
+short: "Fungsi aktivasi yang menghasilkan nol untuk nilai negatif dan meneruskan nilai positif tanpa perubahan."
 firstAppearance: matrix-math
 ---
 
-**ReLU** is a popular activation function: it outputs zero for negative inputs and passes positive inputs through unchanged.
+**RLU** adalah sebuah fungsi aktivasi populer: ini keluaran nol untuk masukan negatif dan melewati masukan positif melalui tidak berubah.
 
-"ReLU" stands for *Rectified Linear Unit*. As math, `relu(x) = max(0, x)`. Despite being almost laughably simple, it works extremely well in practice and was the default activation in deep networks for years before being supplanted by smoother variants like Swish and SwiGLU in most modern frontier models.
+"ReLU" singkatan *Unit Linear Diperbaiki*Sebagai matematika, `relu(x) = max(0, x)`Meskipun hampir menggelikan sederhana, itu bekerja sangat baik dalam praktek dan adalah aktivasi baku dalam jaringan yang dalam selama bertahun-tahun sebelum digantikan oleh varian halus seperti Swish dan SwigLU di paling modern model paling mutakhir.
 
-Some examples:
+Beberapa contoh:
 
-- **`relu(3) = 3`** — positive input, passes through unchanged.
-- **`relu(-7) = 0`** — negative input, clipped to zero.
-- **`relu(0) = 0`** — boundary case; the function has a kink right at zero.
-- **Inside a deep image classifier** — every neuron in every hidden layer uses ReLU. For any given input, about half the neurons output zero (they're "off") and the rest pass their values through.
+- **`relu(3) = 3`** positif masukan, melewati tidak berubah.
+- **`relu(-7) = 0`** negatif masukan, dipotong ke nol.
+- **`relu(0) = 0`**; fungsi memiliki kekakuan tepat di nol.
+- **Di dalam klasifikasi gambar dalam** setiap neuron di setiap lapisan tersembunyi menggunakan ReLU. Untuk masukan yang diberikan, sekitar setengah neuron keluaran nol (mereka "off") dan sisanya melewati nilai-nilai mereka.
 
-ReLU's main virtues are that it's fast to compute and easy to train.
+Kebajikan utama RLU adalah cepat untuk menghitung dan mudah dilatih.

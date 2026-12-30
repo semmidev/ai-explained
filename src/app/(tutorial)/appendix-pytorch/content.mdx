@@ -1,74 +1,74 @@
-Every chapter in this tutorial has an optional "Try it in PyTorch" section at the bottom. This appendix gets you set up so you can actually run that code, and teaches you enough PyTorch to understand what it's doing.
+Setiap bab memiliki bagian opsional “Coba di PyTorch”. Lampiran ini membantu kamu menyiapkan lingkungan untuk menjalankan kode dan mengenalkan dasar-dasar PyTorch supaya kamu bisa memahami apa yang dikerjakan kode itu.
 
-## What Is PyTorch?
+## Apa itu PyTorch? {/* id: what-is-pytorch */}
 
-PyTorch is the most popular framework for building AI. It's what researchers at Anthropic, OpenAI, Meta, Google DeepMind, and most universities use to train neural networks. If you read an AI paper, the code is almost certainly PyTorch.
+PyTorch adalah salah satu kerangka kerja yang banyak dipakai untuk melatih jaringan saraf dalam riset dan pengembangan AI.
 
-At its core, PyTorch does two things:
+Dua kemampuan dasar PyTorch adalah:
 
-1. **Tensor math**: fast operations on big arrays of numbers, running on your GPU if you have one
-2. **Automatic differentiation**: it tracks every operation you do, so it can automatically compute gradients for training
+1. **Operasi tensor.** PyTorch menjalankan perhitungan pada susunan angka yang besar. Perhitungan dapat dijalankan di GPU yang didukung.
+2. **Diferensiasi otomatis.** PyTorch mencatat operasi yang dilakukan sehingga dapat menghitung gradien untuk pelatihan.
 
-That's it. Everything else (neural network layers, optimizers, data loaders) is built on top of those two primitives.
+Fitur seperti lapisan jaringan saraf, optimizer, dan pemuat data dibangun di atas kedua kemampuan itu.
 
-## Google Colab: The Easy Way
+## Memulai dengan Google Colab {/* id: google-colab-the-easy-way */}
 
-You don't need to install anything on your own machine. **Google Colab** gives you a free Python environment in your browser with PyTorch already installed. It even gives you access to a GPU.
+**Google Colab** memungkinkan kamu menjalankan Python di peramban dengan PyTorch yang sudah tersedia. Colab juga bisa menyediakan akses ke GPU.
 
-Every "Try it in PyTorch" section in this tutorial links directly to a Colab notebook. You click the link, and you're running code. No setup, no installation, no fighting with Python environments.
+Tautan pada bagian “Coba di PyTorch” membuka notebook Colab untuk bab terkait.
 
-To use Colab:
+Untuk menjalankan notebook:
 
-1. Click any "Open in Google Colab" button in this tutorial
-2. Sign in with a Google account (free)
-3. Click a code cell and press Shift+Enter to run it
-4. The notebook runs on Google's servers; your computer just shows the results
+1. Pilih **Buka di Google Colab** pada salah satu bab.
+2. Masuk dengan akun Google.
+3. Pilih sel kode, lalu tekan Shift+Enter untuk menjalankannya.
+4. Perhitungan berjalan di server Google dan hasilnya tampil di peramban.
 
-Colab is genuinely the easiest way to get started. If you just want to run the tutorial notebooks, you can skip the rest of this section entirely.
+Jika hanya ingin menjalankan notebook tutorial, kamu bisa langsung lanjut ke bagian tensor.
 
-## Installing PyTorch Locally
+## Memasang PyTorch di Komputer {/* id: installing-pytorch-locally */}
 
-If you want PyTorch on your own machine (maybe you want to experiment beyond the notebooks, or you prefer working in your own editor), here's how.
+Kalau ingin bereksperimen dengan editor sendiri, kamu bisa memasang PyTorch di komputer.
 
-First, you need Python (3.9 or newer). Then install PyTorch with pip:
+Pasang versi Python yang didukung oleh PyTorch, lalu jalankan perintah berikut di terminal.
 
 ```bash
 pip install torch
 ```
 
-Verify it worked:
+Periksa pemasangannya dengan menjalankan kode berikut.
 
 ```python
 import torch
 print(torch.__version__)  # e.g. "2.5.1"
 ```
 
-That's the CPU-only version, which is fine for everything in this tutorial. But PyTorch can also use your GPU to run tensor math much faster:
+Kamu bisa menjalankan contoh tutorial dengan CPU. Beberapa perangkat juga mendukung percepatan komputasi di GPU.
 
-- **NVIDIA GPUs**: PyTorch supports CUDA acceleration. See the [official install guide](https://pytorch.org/get-started/locally/) for CUDA-specific instructions.
-- **Apple Silicon Macs**: If you have an M1/M2/M3/M4 Mac, PyTorch can use the GPU via Apple's **MPS** (Metal Performance Shaders) backend. It works out of the box with the standard `pip install torch`, no extra setup needed. Move tensors to the GPU with `x.to("mps")`.
+- **GPU NVIDIA.** PyTorch dapat menggunakan CUDA. Untuk memilih paket yang sesuai, lihat [panduan pemasangan resmi](https://pytorch.org/get-started/locally/).
+- **Mac dengan Apple Silicon.** PyTorch dapat memakai GPU melalui backend **MPS** (*Metal Performance Shaders*) pada perangkat dan konfigurasi yang didukung. Gunakan `x.to("mps")` untuk memindahkan tensor ke perangkat MPS.
 
-## Tensors
+## Tensor {/* id: tensors */}
 
-A **tensor** is PyTorch's word for "a box of numbers." It's the basic building block. Every piece of data in PyTorch is a tensor.
+Tensor adalah susunan angka yang menjadi struktur data utama untuk perhitungan di PyTorch.
 
-### A Quick Python Primer
+### Pengantar Singkat Python {/* id: a-quick-python-primer */}
 
-Before we dive in, a few bits of Python syntax you'll see everywhere:
+Kita mulai dari beberapa bagian sintaks Python yang akan sering muncul.
 
-**Decimal points make numbers precise.** Writing `3.0` instead of `3` tells Python this is a decimal number (a "float"), not a whole number (an "integer"). AI math needs decimal precision (values like `0.7` or `-1.234`) so you'll see that trailing `.0` a lot. Writing `1.` is shorthand for `1.0`.
+**Titik desimal membedakan jenis angka.** Dalam Python, `3.0` bertipe *float*, sedangkan `3` bertipe bilangan bulat. Contoh perhitungan AI memakai nilai pecahan seperti `0.7` atau `-1.234`, sehingga penulisan dengan akhiran `.0` sering muncul. Bentuk `1.` juga berarti `1.0`.
 
-**Square brackets make lists.** In Python, `[1.0, 2.0, 3.0]` is a list of three numbers. You can picture it as a row of boxes:
+**Kurung siku membuat daftar.** Dalam Python, `[1.0, 2.0, 3.0]` adalah daftar tiga angka. Bayangkan angka-angka itu sebagai satu deret kotak.
 
-<TensorDisplay data={[1.0, 2.0, 3.0]} label="a list, one row of numbers" />
+<TensorDisplay data={[1.0, 2.0, 3.0]} label="daftar satu baris angka" />
 
-**Lists can contain lists.** `[[1.0, 2.0], [3.0, 4.0]]` is a list containing two lists, which gives you a grid:
+**Daftar bisa memuat daftar lain.** Contohnya, `[[1.0, 2.0], [3.0, 4.0]]` memuat dua daftar. Susunan itu dapat digambar sebagai kisi.
 
-<TensorDisplay data={[[1.0, 2.0], [3.0, 4.0]]} label="a list of lists, a grid of numbers" />
+<TensorDisplay data={[[1.0, 2.0], [3.0, 4.0]]} label="daftar berisi beberapa baris angka" />
 
-This is how you build up dimensions: a list of numbers is a row, a list of rows is a grid, a list of grids is a cube, and so on. PyTorch tensors work the same way.
+Daftar angka membentuk satu baris. Daftar yang berisi baris-baris membentuk kisi. Kita bisa meneruskan pola ini untuk membuat susunan berdimensi lebih tinggi.
 
-### Creating Tensors
+### Membuat Tensor {/* id: creating-tensors */}
 
 ```python
 import torch
@@ -77,7 +77,7 @@ import torch
 x = torch.tensor([1.0, 2.0, 3.0])
 ```
 
-This creates a tensor with three numbers in a row, just like the table above. You can also create 2D tensors (grids):
+Kode itu membuat tensor yang berisi tiga angka dalam satu baris. Kita juga dapat membuat tensor dua dimensi seperti kisi berikut.
 
 ```python
 # A 2D tensor (a table of numbers — 2 rows, 3 columns)
@@ -85,11 +85,11 @@ m = torch.tensor([[1.0, 2.0, 3.0],
                    [4.0, 5.0, 6.0]])
 ```
 
-That's a 2-by-3 grid:
+Hasilnya berupa kisi 2 × 3.
 
 <TensorDisplay data={[[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]} />
 
-PyTorch also has shortcuts for common patterns:
+PyTorch menyediakan fungsi singkat untuk membuat beberapa susunan yang umum.
 
 ```python
 z = torch.zeros(3, 4)       # 3x4 grid, all zeros
@@ -97,20 +97,20 @@ o = torch.ones(2, 2)        # 2x2 grid, all ones
 r = torch.randn(5, 3)       # 5x3 grid, filled with random numbers
 ```
 
-### Shape
+### Bentuk Tensor {/* id: shape */}
 
-Every tensor has a **shape**: the size of each dimension. This tells you how the numbers are arranged:
+Setiap tensor memiliki **bentuk** (*shape*) yang menunjukkan ukuran setiap dimensinya.
 
 ```python
 x = torch.randn(3, 4)
 print(x.shape)   # torch.Size([3, 4]) — 3 rows, 4 columns
 ```
 
-Shape matters a lot. A common source of bugs is tensors with the wrong shape. When something goes wrong, `print(x.shape)` is usually your first debugging move.
+Bentuk tensor menentukan apakah dua susunan bisa diproses bersama. Jika ada kesalahan dimensi, salah satu langkah awal adalah memeriksa `print(x.shape)`.
 
-### Basic Math
+### Matematika Dasar {/* id: basic-math */}
 
-When you do math on two tensors of the same shape, it happens **element by element**. Each number pairs up with the number in the same position:
+Operasi seperti penjumlahan atau perkalian pada dua tensor yang bentuknya sama bekerja **per elemen**. Setiap angka dipasangkan dengan angka pada posisi yang sama.
 
 ```python
 a = torch.tensor([1.0, 2.0, 3.0])
@@ -121,7 +121,7 @@ a * b       # tensor([4., 10., 18.])   — 1×4, 2×5, 3×6
 a ** 2      # tensor([1., 4., 9.])     — 1², 2², 3²
 ```
 
-For **matrix multiplication** (the workhorse of neural networks; every layer of weighted sums in <Ch slug="neurons" /> is a matrix multiply under the hood), use `@`:
+Untuk **perkalian matriks**, gunakan `@`. Operasi ini merangkum jumlah berbobot yang dibahas di <Ch slug="neurons" />.
 
 ```python
 # Matrix multiply: (2x3) @ (3x4) -> (2x4)
@@ -131,17 +131,17 @@ C = A @ B
 print(C.shape)  # torch.Size([2, 4])
 ```
 
-## Automatic Differentiation
+## Diferensiasi Otomatis {/* id: automatic-differentiation */}
 
-This is PyTorch's killer feature. Training a neural network means adjusting millions of parameters to reduce the error (see <Ch slug="optimization" />). To know *which direction* to adjust each parameter, you need to know: **if I nudge this parameter a tiny bit, how much does the error change?** That's called a **gradient**.
+Untuk melatih jaringan saraf, kita menyesuaikan banyak parameter agar loss turun (lihat <Ch slug="optimization" />). Kita perlu tahu seberapa peka loss terhadap perubahan kecil pada setiap parameter. Informasi itu terkandung dalam **gradien**.
 
-If you know calculus, a gradient is a derivative. If you don't, no problem. Just think of it as: "how sensitive is the output to a small change in this input?" If the gradient is large, a small nudge to the input causes a big change in the output. If it's near zero, that input barely matters.
+Gradien mengumpulkan turunan parsial fungsi terhadap masukannya. Komponen gradien yang besar secara mutlak menunjukkan bahwa perubahan kecil pada parameter itu dapat memberikan perubahan hasil yang lebih besar.
 
-Computing gradients by hand for millions of parameters would be completely impractical. PyTorch does it automatically.
+Menghitung gradien untuk jutaan parameter secara manual tidak praktis. PyTorch dapat melakukannya secara otomatis.
 
-### How It Works
+### Cara Kerjanya {/* id: how-it-works */}
 
-Tell PyTorch to track a tensor by setting `requires_grad=True`. Then do math with it. PyTorch silently records every operation. When you're done, call `.backward()` on the result, and PyTorch works backward through the chain of operations to figure out each input's gradient.
+Tetapkan `requires_grad=True` agar PyTorch melacak operasi pada tensor yang relevan. Panggil `.backward()` pada hasil skalar. PyTorch menelusuri operasi dari belakang untuk menghitung gradien.
 
 ```python
 x = torch.tensor(3.0, requires_grad=True)
@@ -155,11 +155,11 @@ y.backward()
 print(x.grad)  # tensor(8.)
 ```
 
-That `8.0` means: "if you increase `x` by a tiny amount, `y` will increase by about 8 times that amount." (You can verify: when `x` is `3.0`, `y` is `16.0`. When `x` is `3.01`, `y` is `16.0801`, an increase of `0.0801`, which is roughly `8 × 0.01`.)
+Nilai `8.0` berarti bahwa kenaikan kecil pada `x` membuat `y` naik sekitar delapan kali kenaikan itu. Saat `x` bernilai `3.0`, hasilnya `16.0`. Saat `x` bernilai `3.01`, hasilnya `16.0801`, bertambah `0.0801`, atau sekitar `8 × 0.01`.
 
-### .backward() Updates Everything at Once
+### Menghitung Gradien Sekaligus dengan .backward() {/* id: backward-updates-everything-at-once */}
 
-When you call `y.backward()`, PyTorch computes the gradient of `y` with respect to **every** tracked tensor that contributed to `y`. Each of those tensors gets its gradient stored in `.grad`:
+Setelah `y.backward()`, gradien untuk tensor masukan yang dilacak dapat diperiksa melalui atribut `.grad`.
 
 ```python
 a = torch.tensor(2.0, requires_grad=True)
@@ -173,19 +173,19 @@ print(a.grad)  # tensor(9.) — how much y changes when a changes
 print(b.grad)  # tensor(2.) — how much y changes when b changes
 ```
 
-This is how neural networks learn: the "error" is one number at the end of the computation, and `.backward()` computes how sensitive that error is to *every parameter* in the network, all in one pass. This process is called **backpropagation**.
+Pada pelatihan jaringan saraf, hasil akhir perhitungan biasanya berupa satu angka loss. `.backward()` menghitung pengaruh setiap parameter pada loss tersebut. Proses ini disebut **backpropagation**.
 
-You can only call `.backward()` on a single value (not an array of values), because you're asking "how does *this one number* change when each input changes?" In a neural network, that single number is always the loss, the measure of how wrong the network is.
+Pada contoh ini, kita memanggil `.backward()` pada skalar. Untuk keluaran yang berisi lebih dari satu elemen, PyTorch memerlukan gradien awal yang sesuai. Fungsi loss pada contoh berikut sudah merangkum kesalahan sebagai satu nilai.
 
-You almost never call `.backward()` directly. PyTorch's optimizers handle it. But understanding that it exists, and that it works by tracking operations, helps you debug when things go wrong.
+Dalam siklus pelatihan sederhana, `.backward()` menghitung gradien, lalu optimizer menggunakannya untuk memperbarui parameter. Beberapa pustaka pelatihan membungkus langkah ini sehingga kamu tidak perlu memanggilnya sendiri.
 
-## Building a Neural Network
+## Membangun Jaringan Saraf {/* id: building-a-neural-network */}
 
-PyTorch provides `torch.nn`, a library of common neural network building blocks.
+Modul `torch.nn` menyediakan komponen yang umum dipakai untuk membuat jaringan saraf.
 
-### nn.Linear
+### nn.Linear {/* id: nnlinear */}
 
-The most basic layer. It computes `y = x @ W.T + b`, a weighted sum of the inputs plus a bias, applied to a whole layer of neurons at once (see <Ch slug="neurons" />):
+Lapisan ini menghitung `y = x @ W.T + b`, yaitu jumlah berbobot dengan bias. Operasi dilakukan sekaligus untuk semua keluaran lapisan (lihat <Ch slug="neurons" />).
 
 ```python
 import torch.nn as nn
@@ -196,9 +196,9 @@ y = layer(x)                # output has 2 features
 print(y.shape)              # torch.Size([1, 2])
 ```
 
-### nn.Sequential
+### nn.Sequential {/* id: nnsequential */}
 
-Stack layers together into a network:
+Gunakan `nn.Sequential` untuk menjalankan beberapa lapisan secara berurutan.
 
 ```python
 model = nn.Sequential(
@@ -210,11 +210,11 @@ model = nn.Sequential(
 )
 ```
 
-This is a three-layer neural network. **ReLU** ("rectified linear unit") is just `max(0, x)`. It passes positive values through unchanged and clamps negative values to zero. It plays the same role as the sigmoid in <Ch slug="neurons" />: a nonlinear activation function applied after each weighted sum. Most modern networks use ReLU instead of sigmoid because it's faster and easier to train. The activations between linear layers are essential. Without a nonlinearity in the middle, two stacked linear layers collapse mathematically into a single linear layer, no matter how many you stack.
+Jaringan ini punya tiga lapisan linear. **ReLU** menghitung `max(0, x)`, yaitu meneruskan nilai positif dan mengganti nilai negatif dengan nol. Seperti sigmoid di <Ch slug="neurons" />, ReLU memberikan perubahan nonlinier setelah penjumlahan berbobot. Dengan aktivasi di antaranya, beberapa lapisan dapat mempelajari fungsi yang tidak bisa diwakili oleh satu lapisan linear.
 
-## The Training Loop
+## Siklus Pelatihan {/* id: the-training-loop */}
 
-Training a neural network follows the same pattern every time:
+Contoh berikut menunjukkan langkah dasar yang berulang dalam pelatihan jaringan saraf.
 
 ```python
 model = nn.Sequential(
@@ -233,25 +233,25 @@ for epoch in range(1000):
     optimizer.step()                           # 5. Update parameters
 ```
 
-Five lines, repeated thousands of times. That's the core of how every neural network is trained, from a toy example to GPT-4. The model, loss function, and optimizer change, but the loop stays the same.
+Model, fungsi loss, dan optimizer bisa berbeda menurut tugas, tetapi pola perhitungannya serupa.
 
-To break it down:
+Urutan langkahnya sebagai berikut.
 
-1. **Forward pass**: run inputs through the model to get predictions
-2. **Compute loss**: measure how wrong the predictions are (see <Ch slug="optimization" />)
-3. **Zero gradients**: clear gradients from the previous step (PyTorch accumulates them by default)
-4. **Backward pass**: compute how much each parameter contributed to the error
-5. **Update parameters**: nudge each parameter in the direction that reduces the error
+1. **Forward pass.** Jalankan masukan melalui model untuk mendapatkan prediksi.
+2. **Hitung loss.** Ukur perbedaan prediksi dan target (lihat <Ch slug="optimization" />).
+3. **Kosongkan gradien lama.** Secara bawaan PyTorch mengakumulasi gradien.
+4. **Backward pass.** Hitung gradien loss terhadap parameter.
+5. **Perbarui parameter.** Gunakan optimizer untuk menyesuaikan parameter sesuai gradien.
 
-## Putting It Together: Learning XOR
+## Melatih Jaringan untuk Mempelajari XOR {/* id: putting-it-together-learning-xor */}
 
-Let's train a network to learn XOR, a problem that a single neuron can't solve (see <Ch slug="neurons" />) but a two-layer network can.
+Kita akan melatih jaringan untuk mempelajari XOR. Satu neuron dengan batas linear kesulitan menyelesaikannya, seperti dibahas di <Ch slug="neurons" />. Jaringan dengan lapisan tersembunyi dapat menyelesaikannya.
 
-XOR returns 1 when its inputs differ, and 0 when they're the same:
+XOR menghasilkan 1 jika kedua masukan berbeda dan 0 jika sama.
 
 <table>
   <thead>
-    <tr><th>Input A</th><th>Input B</th><th>Output</th></tr>
+    <tr><th>Masukan A</th><th>Masukan B</th><th>Keluaran</th></tr>
   </thead>
   <tbody>
     <tr><td>0</td><td>0</td><td>0</td></tr>
@@ -261,7 +261,7 @@ XOR returns 1 when its inputs differ, and 0 when they're the same:
   </tbody>
 </table>
 
-Here's the complete code:
+Kode lengkapnya ada di bawah.
 
 ```python
 import torch
@@ -301,24 +301,24 @@ with torch.no_grad():
         print(f"  {inp.tolist()} -> {out.item():.3f}")
 ```
 
-Run this and you'll see the loss drop over time, and the final outputs will be close to `[0, 1, 1, 0]`. The network learned XOR.
+Jalankan kode dan amati loss yang menurun saat model belajar. Jika pelatihan berhasil, keluarannya mendekati `[0, 1, 1, 0]`.
 
-A few things about this code:
+Perhatikan beberapa bagian berikut.
 
-- **`nn.Sigmoid()`** squashes the output to the 0–1 range, which is what we want for a yes/no answer
-- **`nn.BCELoss()`** (<nog>binary</nog> cross-entropy) is the right loss function for <nog>binary</nog> classification
-- **`torch.no_grad()`** tells PyTorch not to track gradients during testing, which saves memory and speeds things up
-- **`Adam`** instead of `SGD`. Adam is a smarter optimizer that adapts its learning rate per-parameter. It usually works better out of the box
+- **`nn.Sigmoid()`** membatasi keluaran antara 0 dan 1 agar dapat dibaca sebagai probabilitas.
+- **`nn.BCELoss()`** memakai <nog>binary</nog> cross-entropy untuk klasifikasi dengan dua kemungkinan keluaran, atau klasifikasi <nog>biner</nog>.
+- **`torch.no_grad()`** menonaktifkan pelacakan gradien saat pengujian untuk menghemat memori.
+- **`Adam`** adalah optimizer adaptif. Berbeda dari `SGD` dasar, Adam menyesuaikan besaran pembaruan menurut riwayat gradien tiap parameter.
 
-## Where to Go Next
+## Ke Mana Selanjutnya {/* id: where-to-go-next */}
 
-You now know enough PyTorch to follow every notebook in this tutorial. A few directions from here:
+Setelah memahami dasar ini, kamu bisa memakai atau mengubah kode di notebook tutorial.
 
-- **Run the chapter notebooks**: each chapter has a "Try it in PyTorch" section with a link to a Colab notebook
-- **[PyTorch official tutorials](https://pytorch.org/tutorials/)**: well-written guides for going deeper
-- **[PyTorch documentation](https://pytorch.org/docs/stable/)**: the reference for every function and module
-- **Experiment**: change the XOR example above. Try different hidden sizes, learning rates, or optimizers. Break things. That's how you learn.
+- **Jalankan notebook bab.** Bagian “Coba di PyTorch” menautkan notebook Google Colab.
+- **[Tutorial resmi PyTorch](https://pytorch.org/tutorials/)** untuk mempelajari penggunaan PyTorch lebih lanjut.
+- **[Dokumentasi PyTorch](https://pytorch.org/docs/stable/)** untuk mencari penjelasan fungsi dan modul.
+- **Bereksperimen.** Ubah jumlah neuron tersembunyi, laju pembelajaran, atau optimizer pada contoh XOR. Perhatikan pengaruhnya terhadap proses pelatihan.
 
 <TryItInPyTorch notebook="appendix-pytorch">
-All the code from this appendix in a single runnable notebook. Create tensors, compute gradients, build a neural network, and train it to learn XOR, all in Google Colab, no setup required.
+Seluruh kode lampiran tersedia dalam satu notebook. Buat tensor, hitung gradien, bangun jaringan saraf, dan latih jaringan itu untuk mempelajari XOR di Google Colab.
 </TryItInPyTorch>

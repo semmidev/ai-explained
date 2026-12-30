@@ -40,7 +40,7 @@ function offered(text: string): Turn {
 export const scenarios: Scenario[] = [
   {
     id: "search",
-    label: "Looking something up",
+    label: "Mencari sesuatu",
     turns: [
       offered(
         `  get_weather(location, hours)  the forecast for a place
@@ -71,7 +71,7 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "websearch",
-    label: "Searching the web",
+    label: "Mencari web",
     turns: [
       offered(
         `  web_search(query)  search the web, returns titles and links
@@ -112,7 +112,7 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "code",
-    label: "Running code",
+    label: "Kode berjalan",
     turns: [
       offered(
         `  run_python(code)   run a short program, returns what it prints
@@ -142,7 +142,7 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "chained",
-    label: "One tool, then another",
+    label: "Satu tool, lalu yang lain",
     turns: [
       offered(
         `  search_email(query, limit)     find messages, returns ids and subjects

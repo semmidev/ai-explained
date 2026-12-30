@@ -166,8 +166,8 @@ export function AnimalPropertyExplorer() {
 
   return (
     <WidgetContainer
-      title="Animals as Vectors"
-      description="Each animal is described by a list of numbers — a vector"
+      title="Binatang sebagai Vektor"
+      description="Setiap hewan digambarkan oleh daftar angka ı vektor"
       onReset={handleReset}
     >
       {/* Animal selector */}
@@ -193,8 +193,8 @@ export function AnimalPropertyExplorer() {
 
       <p className="mb-4 text-xs text-muted">
         {animalB
-          ? "Comparing two animals. Green bars are similar, red bars are different."
-          : "Click a second animal to compare their vectors."}
+          ? "Membandingkan dua binatang."
+          : "Klik hewan kedua untuk membandingkan vektor mereka."}
       </p>
 
       {/* Animal cards */}
@@ -235,9 +235,9 @@ export function AnimalPropertyExplorer() {
               </span>
             </div>
             <div className="rounded-lg bg-accent/10 p-3 text-xs">
-              <span className="font-medium text-accent">Distance: {dist!.toFixed(3)}</span>
+              <span className="font-medium text-accent">Jarak: {dist!.toFixed(3)}</span>
               <span className="ml-2 text-muted">
-                ({dist! < 0.5 ? "very similar" : dist! < 1.0 ? "somewhat similar" : "quite different"})
+                ({dist! < 0.5 ? "sangat mirip" : dist! < 1.0 ? "agak mirip" : "sangat berbeda"})
               </span>
             </div>
           </>

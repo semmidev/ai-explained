@@ -18,7 +18,7 @@ export interface ReasoningExample {
 export const reasoningExamples: ReasoningExample[] = [
   {
     id: "bat",
-    label: "Bat and ball",
+    label: "Bat dan bola",
     question:
       "A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How much does the ball cost?",
     trace: [
@@ -31,7 +31,7 @@ export const reasoningExamples: ReasoningExample[] = [
   },
   {
     id: "letters",
-    label: "Counting letters",
+    label: "Menghitung huruf",
     question: "How many times does the letter r appear in the word strawberry?",
     trace: [
       "I can't see the letters directly. The word arrives as one or two tokens, so I have to write it out a letter at a time and number them as I go.",
@@ -43,7 +43,7 @@ export const reasoningExamples: ReasoningExample[] = [
   },
   {
     id: "recipe",
-    label: "Scaling a recipe",
+    label: "Menskalakan resep",
     question:
       "A rice dish for 4 people needs 300g of rice and takes 25 minutes. What do I need for 6 people?",
     trace: [

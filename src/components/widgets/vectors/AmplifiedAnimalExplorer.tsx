@@ -19,12 +19,12 @@ export function AmplifiedAnimalExplorer() {
 
   return (
     <WidgetContainer
-      title="What and How Much"
-      description="A unit vector says what kind of thing; magnitude says how much"
+      title="Apa dan Berapa Banyak"
+      description="Sebuah vektor unit mengatakan hal seperti apa; besarnya mengatakan berapa banyak"
       onReset={handleReset}
     >
       <p className="text-sm text-muted mb-3">
-        Pick an animal to see its unit vector. The magnitude slider scales every dimension by the same amount — the proportions stay the same, but the vector gets bigger. We&apos;ll find this useful later, when we use vectors to <em>detect</em> animals and use the magnitude to control how sensitive our detector is.
+        Pilih hewan untuk melihat satuan vektornya skala besarnya di setiap dimensi dengan jumlah yang sama proporsi tetap sama, tapi vektor akan lebih besar. kita akan menemukan ini berguna nanti, ketika kita menggunakan vektor ke <em>mendeteksi</em> hewan dan menggunakan ukuran untuk mengontrol seberapa sensitif detektor kita.
       </p>
       <div className="flex flex-wrap gap-1 mb-3">
         {ANIMAL_DOMAIN.items.map((item, i) => (
@@ -42,7 +42,7 @@ export function AmplifiedAnimalExplorer() {
         ))}
       </div>
 
-      <SliderControl label="magnitude" value={magnitude} min={0.1} max={5} step={0.1} onChange={setMagnitude} />
+      <SliderControl label="besar" value={magnitude} min={0.1} max={5} step={0.1} onChange={setMagnitude} />
 
       <div className="grid grid-cols-2 gap-2 items-start mt-3 md:grid-cols-[1fr_1fr_auto]">
         <VectorCard
@@ -51,7 +51,7 @@ export function AmplifiedAnimalExplorer() {
           properties={ANIMAL_DOMAIN.properties}
           values={animal.values}
           barColor="#3b82f6"
-          label="unit vector" labelColor="#3b82f6"
+          label="vektor unit" labelColor="#3b82f6"
         />
         <VectorCard
           name={animal.name}

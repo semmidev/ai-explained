@@ -365,12 +365,12 @@ export function SimpleNNPredictor() {
   if (error) {
     return (
       <WidgetContainer
-        title="Neural Network Predictor"
-        description="A real neural network predicting the next word"
+        title="Prediktor Jaringan Neural"
+        description="Sebuah jaringan saraf nyata memprediksi kata berikutnya"
         onReset={resetState}
       >
         <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
-          Failed to load model: {error}
+          Gagal memuat model: {error}
         </div>
       </WidgetContainer>
     );
@@ -378,8 +378,8 @@ export function SimpleNNPredictor() {
 
   return (
     <WidgetContainer
-      title="Neural Network Predictor"
-      description="A real neural network trained on children's stories"
+      title="Prediktor Jaringan Neural"
+      description="Sebuah jaringan saraf nyata dilatih pada cerita anak-anak"
       onReset={resetState}
     >
       {/* Tab switcher */}
@@ -398,7 +398,7 @@ export function SimpleNNPredictor() {
       {loading ? (
         <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted">
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-accent border-t-transparent" />
-          Loading model...
+          Memuat model...
         </div>
       ) : tab === "explore" ? (
         <ExploreTab
@@ -425,11 +425,8 @@ export function SimpleNNPredictor() {
       {/* Model info */}
       {!loading && modelConfig && (
         <div className="mt-4 border-t border-border pt-3 text-xs text-muted">
-          Trained on 50,000 children&apos;s stories. Architecture: embedding
-          (dim&nbsp;{modelConfig.embed_dim}) &rarr; dense
-          ({modelConfig.hidden_dim} neurons, ReLU) &rarr;{" "}
-          {modelConfig.vocab_size.toLocaleString()} word
-          probabilities. Context: {modelConfig.context_len} tokens.
+          Dilatih pada 50.000 cerita anak-anak Arsitektur: embedding{modelConfig.embed_dim}) → padat ({modelConfig.hidden_dim} neuron, RLU) →{" "}
+          {modelConfig.vocab_size.toLocaleString()} kemungkinan kata. konteks: {modelConfig.context_len} token.
         </div>
       )}
     </WidgetContainer>
@@ -464,14 +461,14 @@ function ExploreTab({
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Type some text..."
+          placeholder="Ketik beberapa teks..."
           className="w-full rounded-lg border border-border bg-white px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent/30"
         />
       </div>
 
       {tokens.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-muted">Tokens:</span>
+          <span className="text-xs text-muted">Token:</span>
           {tokens.map((t, i) => {
             const isContext = i >= tokens.length - contextLen;
             return (
@@ -489,7 +486,7 @@ function ExploreTab({
           })}
           {tokens.length < contextLen && (
             <span className="text-xs text-muted italic">
-              (need {contextLen - tokens.length} more token
+              (Butuh {contextLen - tokens.length} token lebih
               {contextLen - tokens.length > 1 ? "s" : ""})
             </span>
           )}
@@ -498,18 +495,18 @@ function ExploreTab({
 
       {contextTokens.length === contextLen && (
         <div className="flex items-center gap-2 text-xs text-muted">
-          <span>Model sees:</span>
+          <span>Model melihat:</span>
           <span className="font-mono font-medium text-accent">
             [{contextTokens.map((t) => t.token).join(", ")}]
           </span>
-          <span>&rarr; predict next</span>
+          <span>→ prediksi berikutnya</span>
         </div>
       )}
 
       {predictions.length > 0 ? (
         <div className="space-y-1">
           <div className="text-xs font-medium text-muted mb-2">
-            Top predictions (tap to extend):
+            Prediksi atas (tap untuk memperpanjang):
           </div>
           {predictions.map((pred) => (
             <button
@@ -537,7 +534,7 @@ function ExploreTab({
         </div>
       ) : tokens.length > 0 ? (
         <div className="rounded-lg bg-surface px-4 py-3 text-center text-sm text-muted">
-          Need at least {contextLen} tokens to make a prediction.
+          Perlu setidaknya {contextLen} token untuk membuat prediksi.
         </div>
       ) : null}
     </div>
@@ -586,7 +583,7 @@ function GenerateTab({
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           disabled={generating}
-          placeholder="Enter a prompt..."
+          placeholder="Masukkan prompt..."
           className="flex-1 rounded-lg border border-border bg-white px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent/30 disabled:opacity-50"
         />
         {generating ? (
@@ -594,21 +591,21 @@ function GenerateTab({
             onClick={onStop}
             className="rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-200"
           >
-            Stop
+            Berhenti
           </button>
         ) : (
           <button
             onClick={onGenerate}
             className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent/90"
           >
-            Generate
+            Hasilkan
           </button>
         )}
       </div>
 
       {/* Temperature slider */}
       <SliderControl
-        label="Temperature"
+        label="Temperatur"
         value={temperature}
         onChange={setTemperature}
         min={0.1}
@@ -631,7 +628,7 @@ function GenerateTab({
 
       {!output && !generating && (
         <div className="rounded-lg bg-surface px-4 py-8 text-center text-sm text-muted">
-          Enter a prompt and hit Generate to watch the model write word by word.
+          Masukkan sebuah prompt dan tekan Generate untuk menonton model menulis kata per kata.
         </div>
       )}
     </div>

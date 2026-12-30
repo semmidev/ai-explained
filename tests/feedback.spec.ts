@@ -6,13 +6,13 @@ test.describe("Chapter Feedback Form", () => {
   }) => {
     await page.goto("/computation");
 
-    const intro = page.getByText("I'd love to hear from you.");
+    const intro = page.getByText("Kirim masukan");
     await intro.scrollIntoViewIfNeeded();
     await expect(intro).toBeVisible();
 
-    await expect(page.getByLabel(/your email/i)).toBeVisible();
-    await expect(page.getByLabel("Message")).toBeVisible();
-    await expect(page.getByRole("button", { name: /send/i })).toBeVisible();
+    await expect(page.getByLabel(/Email kamu/i)).toBeVisible();
+    await expect(page.getByLabel("Pesan")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Kirim/i })).toBeVisible();
   });
 
   test("renders form on a different chapter (transformers)", async ({
@@ -20,7 +20,7 @@ test.describe("Chapter Feedback Form", () => {
   }) => {
     await page.goto("/transformers");
     await expect(
-      page.getByRole("button", { name: /send/i })
+      page.getByRole("button", { name: /Kirim/i })
     ).toBeVisible();
   });
 
@@ -38,15 +38,15 @@ test.describe("Chapter Feedback Form", () => {
 
     await page.goto("/computation");
     await page
-      .getByRole("button", { name: /send/i })
+      .getByRole("button", { name: /Kirim/i })
       .scrollIntoViewIfNeeded();
-    await page.getByLabel(/your name/i).fill("Playwright");
-    await page.getByLabel(/your email/i).fill("test@example.com");
-    await page.getByLabel("Message").fill("automated test, please ignore");
-    await page.getByRole("button", { name: /send/i }).click();
+    await page.getByLabel(/nama kamu/i).fill("Playwright");
+    await page.getByLabel(/Email kamu/i).fill("test@example.com");
+    await page.getByLabel("Pesan").fill("automated test, please ignore");
+    await page.getByRole("button", { name: /Kirim/i }).click();
 
     await expect(
-      page.getByText(/your message is on its way/i)
+      page.getByText(/pesanmu sudah terkirim/i)
     ).toBeVisible({ timeout: 5_000 });
   });
 
@@ -63,13 +63,13 @@ test.describe("Chapter Feedback Form", () => {
 
     await page.goto("/computation");
     await page
-      .getByRole("button", { name: /send/i })
+      .getByRole("button", { name: /Kirim/i })
       .scrollIntoViewIfNeeded();
-    await page.getByLabel(/your email/i).fill("test@example.com");
-    await page.getByLabel("Message").fill("trigger error");
-    await page.getByRole("button", { name: /send/i }).click();
+    await page.getByLabel(/Email kamu/i).fill("test@example.com");
+    await page.getByLabel("Pesan").fill("trigger error");
+    await page.getByRole("button", { name: /Kirim/i }).click();
 
     await expect(page.getByRole("alert").filter({ hasText: "Email service exploded" })).toContainText("Email service exploded");
-    await expect(page.getByRole("button", { name: /send/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Kirim/i })).toBeVisible();
   });
 });

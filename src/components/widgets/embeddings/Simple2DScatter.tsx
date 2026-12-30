@@ -194,18 +194,18 @@ interface PresetDef {
 const PRESETS: PresetDef[] = [
   {
     id: "animal-food",
-    label: "Animal or Food?",
-    description: "Chicken, salmon, and lamb are BOTH animals AND food \u2014 they sit in the overlap. Two dimensions let us represent overlapping categories, like a Venn diagram.",
+    label: "Binatang atau Makanan?",
+    description: "Ayam, salmon, dan domba adalah KEDUA hewan Dan makanan \\u2014 mereka duduk di tumpang tindih. Dua dimensi Mari kita mewakili tumpang tindih kategori, seperti diagram Venn.",
   },
   {
     id: "four-distinct",
-    label: "Four Distinct Categories",
-    description: "Each quadrant uses the same two numbers for completely different axes \u2014 size and speed for animals, height and age for buildings, and so on. The category determines what the dimensions mean, just like how regions of the number line meant different things in the previous widget.",
+    label: "Empat Kategori Berbeda",
+    description: "Setiap kuadran menggunakan dua angka yang sama untuk sumbu yang sama sekali berbeda ukuran \\u2014 dan kecepatan untuk hewan, tinggi dan usia untuk bangunan, dan sebagainya. Kategori menentukan apa arti dimensi, seperti bagaimana daerah dari garis bilangan berarti hal-hal yang berbeda dalam widget sebelumnya.",
   },
   {
     id: "four-overlap",
-    label: "Four Overlapping Categories",
-    description: "Four overlapping regions for wild, water, land, and domestic animals. Where regions overlap, animals belong to multiple categories \u2014 a shark is both wild and aquatic, a goldfish is both aquatic and domestic. But even two dimensions isn\u2019t enough \u2014 a bear is wild and lives on land, but this layout puts it right next to a mole. You\u2019d need more dimensions to tell them apart.",
+    label: "Empat Kategori Overlapping",
+    description: "Empat daerah yang tumpang tindih untuk liar, air, tanah, dan hewan domestik. dimana daerah tumpang tindih, binatang termasuk beberapa kategori \\u2014 hiu adalah liar dan air, ikan mas keduanya adalah air dan domestik. tetapi bahkan dua dimensi adalah \\u2019t cukup dari wilayah itu beruang liar dan hidup di darat, tapi tata letak ini menempatkan tepat di sebelah tahi lalat. kamu perlu dimensi lebih banyak untuk memberitahu mereka terpisah.",
   },
 ];
 
@@ -388,8 +388,8 @@ export function Simple2DScatter() {
 
   return (
     <WidgetContainer
-      title="Two Dimensions of Meaning"
-      description="Plot words using two properties at once. Toggle between views to see different ways two dimensions organize meaning."
+      title="Dua Dimensi Makna"
+      description="Kata plot menggunakan dua properti sekaligus. Jungkitkan antar tampilan untuk melihat dengan cara yang berbeda dua dimensi mengatur makna."
       onReset={resetState}
     >
       <WidgetTabs tabs={tabs} activeTab={activePreset} onTabChange={(id) => { setActivePreset(id); setHoveredWord(null); }} />
@@ -451,7 +451,7 @@ export function Simple2DScatter() {
                 className="text-[12px] font-semibold pointer-events-none select-none"
                 fill="#ef4444" opacity={0.5}
               >
-                Food
+                Makanan
               </text>
 
               {/* Animal region: x 3.5 → 10 */}
@@ -469,7 +469,7 @@ export function Simple2DScatter() {
                 className="text-[12px] font-semibold pointer-events-none select-none"
                 fill="#22c55e" opacity={0.5}
               >
-                Animals
+                Binatang
               </text>
 
               {/* Overlap label */}
@@ -480,7 +480,7 @@ export function Simple2DScatter() {
                 className="text-[10px] font-medium pointer-events-none select-none"
                 fill="#a855f7" opacity={0.6}
               >
-                both
+                keduanya
               </text>
             </>
           )}
@@ -634,7 +634,7 @@ export function Simple2DScatter() {
                 textAnchor="middle"
                 className="fill-muted text-[11px] font-medium"
               >
-                {isVenn ? "Food  \u2190  \u2192  Animal" : "Small  \u2190  \u2192  Big"}
+                {isVenn ? "Makanan \\u2190 \\u2192 Hewan" : "Kecil \\u2190 \\u2192 Big"}
               </text>
               <text
                 x={12}
@@ -643,7 +643,7 @@ export function Simple2DScatter() {
                 className="fill-muted text-[11px] font-medium"
                 transform={`rotate(-90, 12, ${dims.height / 2})`}
               >
-                {isVenn ? "Small  \u2190  \u2192  Big" : "Safe  \u2190  \u2192  Dangerous"}
+                {isVenn ? "Kecil \\u2190 \\u2192 Big" : "Aman \\u2190 \\u2192 Berbahaya"}
               </text>
             </>
           )}

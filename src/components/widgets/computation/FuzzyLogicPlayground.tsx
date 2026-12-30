@@ -58,7 +58,7 @@ function ChallengeCard({
     >
       <div className="flex items-center gap-2">
         <span className={solved ? "text-success" : "text-muted"}>
-          {solved ? "\u2713" : "\u25CB"}
+          {solved ? "\u2713" : "\\u25CB"}
         </span>
         <span className="font-medium">{title}</span>
       </div>
@@ -94,14 +94,14 @@ export function FuzzyLogicPlayground() {
 
   return (
     <WidgetContainer
-      title="Fuzzy Logic Playground"
-      description="Continuous inputs (0.0–1.0): AND = min, OR = max, NOT = 1-x. This is what a neuron will turn out to be."
+      title="Latar Putar Logic Fuzzy"
+      description="Input terus-menerus (0.0.1.0): DAN = min, OR = max, NOT = 1-x. Ini adalah apa neuron akan berubah menjadi."
       onReset={handleReset}
     >
       <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-4">
           <SliderControl
-            label="Input A"
+            label="Masukan A"
             value={a}
             min={0}
             max={1}
@@ -109,7 +109,7 @@ export function FuzzyLogicPlayground() {
             onChange={setA}
           />
           <SliderControl
-            label="Input B"
+            label="Masukan B"
             value={b}
             min={0}
             max={1}
@@ -118,7 +118,7 @@ export function FuzzyLogicPlayground() {
           />
 
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-muted">Operations:</p>
+            <p className="text-xs font-medium text-muted">Operasi:</p>
             <div className="flex flex-wrap gap-2">
               {(["AND", "OR", "NOT", "NAND", "custom"] as FuzzyOp[]).map(
                 (op) => (
@@ -170,25 +170,25 @@ export function FuzzyLogicPlayground() {
               <p key={op} className="font-mono text-xs">
                 {op === "AND" && (
                   <>
-                    AND(A, B) = min({a.toFixed(2)}, {b.toFixed(2)}) ={" "}
+                    AND BURTA, B) = min↑{a.toFixed(2)}, {b.toFixed(2)}) ={" "}
                     <strong>{value.toFixed(2)}</strong>
                   </>
                 )}
                 {op === "OR" && (
                   <>
-                    OR(A, B) = max({a.toFixed(2)}, {b.toFixed(2)}) ={" "}
+                    OR↑A, B) = max harta karun{a.toFixed(2)}, {b.toFixed(2)}) ={" "}
                     <strong>{value.toFixed(2)}</strong>
                   </>
                 )}
                 {op === "NOT" && (
                   <>
-                    NOT(A) = 1 - {a.toFixed(2)} ={" "}
+                    NOTA) = 1 - {a.toFixed(2)} ={" "}
                     <strong>{value.toFixed(2)}</strong>
                   </>
                 )}
                 {op === "NAND" && (
                   <>
-                    NAND(A, B) = 1 - min({a.toFixed(2)}, {b.toFixed(2)}) ={" "}
+                    NAND Allah, B) = 1 - min↑{a.toFixed(2)}, {b.toFixed(2)}) ={" "}
                     <strong>{value.toFixed(2)}</strong>
                   </>
                 )}
@@ -205,16 +205,16 @@ export function FuzzyLogicPlayground() {
 
         <div className="space-y-3">
           <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Challenges
+            Tantangan
           </h4>
           <ChallengeCard
-            title="Both inputs high"
-            description="Set both A and B above 0.8 and check AND"
+            title="Kedua masukan tinggi"
+            description="Atur kedua A dan B di atas 0,8 dan periksa AND"
             solved={a > 0.8 && b > 0.8 && selectedOps.includes("AND")}
           />
           <ChallengeCard
-            title="One high, one low"
-            description="Set A > 0.8, B < 0.2. Compare AND vs OR"
+            title="Satu tinggi, satu rendah"
+            description="Set A &gt; 0.8, B &lt; 0.2. Bandingkan DAN vs OR"
             solved={
               a > 0.8 &&
               b < 0.2 &&
@@ -223,24 +223,20 @@ export function FuzzyLogicPlayground() {
             }
           />
           <ChallengeCard
-            title="The 'maybe' zone"
-            description="Set both inputs to ~0.5. Notice how fuzzy logic handles uncertainty"
+            title="Zona &#x27;mungkin&#x27;"
+            description="Tata kedua masukan ke ~0.5. Perhatikan bagaimana logika fuzzy menangani ketidakpastian"
             solved={a > 0.4 && a < 0.6 && b > 0.4 && b < 0.6}
           />
           <ChallengeCard
-            title="Compare AND vs A×B"
-            description="Enable both AND and A×B. They're similar but not identical!"
+            title="Bandingkan DAN vs A×B"
+            description="Aktifkan baik AND dan A×B. Mereka mirip tapi tidak identik!"
             solved={selectedOps.includes("AND") && selectedOps.includes("custom")}
           />
 
           <div className="mt-4 rounded-lg bg-accent/5 p-3">
             <p className="text-xs leading-relaxed text-foreground/70">
-              <strong>The connection to neurons:</strong> A neuron computes a
-              weighted sum of inputs, then applies a smooth threshold (activation
-              function). Fuzzy AND/OR are doing something very similar — combining
-              inputs in a nonlinear way. The difference? A neuron{" "}
-              <em>learns its own combination rule</em> instead of using a
-              hand-coded min/max.
+              <strong>Koneksi ke neuron:</strong> Sebuah neuron menghitung jumlah masukan yang ditimbang, kemudian menerapkan threshold halus (fungsi aktivasi). Fuzzy DAN/OR melakukan sesuatu yang sangat mirip ▪ menggabungkan masukan dengan cara nonlinear. Perbedaan?{" "}
+              <em>mempelajari aturan kombinasi sendiri</em> bukannya menggunakan kode tangan min/max.
             </p>
           </div>
         </div>

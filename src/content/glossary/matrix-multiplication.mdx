@@ -1,18 +1,19 @@
 ---
 term: matrix multiplication
-aliases: [matrix multiplications, matrix multiply, matmul]
+aliases: [matrix multiplications, matrix multiply, matmul, perkalian matriks]
+short: "Operasi yang membentuk matriks baru dari hasil kali titik antara baris matriks pertama dan kolom matriks kedua."
 firstAppearance: matrix-math
 ---
 
-**Matrix multiplication** is an operation that combines two matrices to produce a new matrix.
+**Perkalian Matrix** adalah operasi yang menggabungkan dua matriks untuk menghasilkan matriks baru.
 
-Each cell in the result is the dot product of one row from the first matrix and one column from the second. Sounds fiddly, but it's the most common operation in a neural network — every layer's forward pass is mostly matrix multiplications.
+Setiap sel yang dihasilkan adalah hasil kali titik dari satu baris dari matriks pertama dan satu kolom dari kedua kedengarannya fiddly, tapi itu operasi yang paling umum dalam jaringan saraf setiap lapisan maju lulus sebagian besar matriks perkalian.
 
-Some examples:
+Beberapa contoh:
 
-- **A 2×2 times a 2×2** — four dot products, one for each cell of the resulting 2×2 matrix.
-- **A neural-network layer** — multiply the input vector (treated as a 1×N matrix) by the layer's N×M weight matrix to get the 1×M output.
-- **An attention head** — comparing every token's query with every other token's key is one big matrix multiplication.
-- **Training GPT-3** — trillions of matrix multiplications, repeated for every forward pass and every backward pass during training.
+- **A 2×2 kali a 2×2** 4 hasil kali titik, 1 untuk tiap sel yang menghasilkan matriks 2×2.
+- **undo-type** perkalian vektor masukan (dianggap sebagai matriks 1×N) oleh matriks berat N×M lapis untuk mendapatkan keluaran 1×M.
+- **attention head** Membandingkan setiap token's query dengan setiap lainnya tokenKuncinya adalah satu perkalian matriks yang besar.
+- **Pelatihan GPT-3** å triliunan matriks perkalian, diulang untuk setiap lulus ke depan dan setiap langkah mundur selama pelatihan.
 
-GPUs exist mainly to do matrix multiplications fast in parallel — that's why running modern AI requires them.
+GPUs ada terutama untuk melakukan matriks perkalian cepat secara paralel. Itulah mengapa alsuing modern AI membutuhkan mereka.

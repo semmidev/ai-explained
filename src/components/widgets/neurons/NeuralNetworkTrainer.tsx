@@ -107,17 +107,17 @@ const ACTIVATION_OPTIONS = [
 ];
 
 const LAYER_OPTIONS = [
-  { value: "1", label: "1 layer" },
-  { value: "2", label: "2 layers" },
-  { value: "3", label: "3 layers" },
-  { value: "4", label: "4 layers" },
+  { value: "1", label: "1 lapis" },
+  { value: "2", label: "2 lapis" },
+  { value: "3", label: "3 lapis" },
+  { value: "4", label: "4 lapis" },
 ];
 
 const NEURON_OPTIONS = [
-  { value: "2", label: "2 neurons" },
-  { value: "4", label: "4 neurons" },
-  { value: "6", label: "6 neurons" },
-  { value: "8", label: "8 neurons" },
+  { value: "2", label: "2 neuron" },
+  { value: "4", label: "4 neuron" },
+  { value: "6", label: "6 neuron" },
+  { value: "8", label: "8 neuron" },
 ];
 
 export function NeuralNetworkTrainer() {
@@ -267,8 +267,8 @@ export function NeuralNetworkTrainer() {
 
   return (
     <WidgetContainer
-      title="Neural Network Trainer"
-      description="Place points and watch a network learn to classify them in real time"
+      title="Pelatih Jaringan Neural"
+      description="Tempatkan poin dan menonton jaringan belajar untuk mengklasifikasikan mereka dalam waktu real"
       onReset={fullReset}
     >
       <div className="flex flex-col gap-4 xl:flex-row">
@@ -310,14 +310,14 @@ export function NeuralNetworkTrainer() {
             ))}
           </svg>
           <div className="mt-2 flex items-center gap-3">
-            <span className="text-[10px] text-muted">Click to add:</span>
+            <span className="text-[10px] text-muted">Klik untuk menambahkan:</span>
             <button
               onClick={() => setBrushLabel(0)}
               className={`flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-medium ${
                 brushLabel === 0 ? "bg-blue-500/20 text-blue-600" : "bg-foreground/5 text-muted"
               }`}
             >
-              <span className="inline-block h-2 w-2 rounded-full bg-blue-500" /> Blue
+              <span className="inline-block h-2 w-2 rounded-full bg-blue-500" /> Biru
             </button>
             <button
               onClick={() => setBrushLabel(1)}
@@ -325,13 +325,13 @@ export function NeuralNetworkTrainer() {
                 brushLabel === 1 ? "bg-orange-500/20 text-orange-600" : "bg-foreground/5 text-muted"
               }`}
             >
-              <span className="inline-block h-2 w-2 rounded-full bg-orange-400" /> Orange
+              <span className="inline-block h-2 w-2 rounded-full bg-orange-400" /> Jeruk
             </button>
             <button
               onClick={() => setData([])}
               className="ml-auto rounded px-2 py-0.5 text-[10px] font-medium text-muted hover:bg-foreground/5"
             >
-              Clear points
+              Bersihkan titik
             </button>
           </div>
         </div>
@@ -340,7 +340,7 @@ export function NeuralNetworkTrainer() {
         <div className="flex flex-col gap-3 xl:w-56">
           {/* Presets */}
           <div>
-            <div className="mb-1.5 text-[10px] font-semibold text-muted uppercase tracking-wider">Presets</div>
+            <div className="mb-1.5 text-[10px] font-semibold text-muted uppercase tracking-wider">Preset</div>
             <div className="flex flex-wrap gap-1">
               {(Object.keys(PRESETS) as PresetName[]).map((name) => (
                 <button
@@ -356,17 +356,17 @@ export function NeuralNetworkTrainer() {
 
           {/* Architecture */}
           <div>
-            <div className="mb-1.5 text-[10px] font-semibold text-muted uppercase tracking-wider">Architecture</div>
+            <div className="mb-1.5 text-[10px] font-semibold text-muted uppercase tracking-wider">Arsitektur</div>
             <div className="flex flex-col gap-2">
-              <SelectControl label="Layers" value={layers} options={LAYER_OPTIONS} onChange={setLayers} />
-              <SelectControl label="Neurons" value={neurons} options={NEURON_OPTIONS} onChange={setNeurons} />
-              <SelectControl label="Activation" value={activation} options={ACTIVATION_OPTIONS} onChange={setActivation} />
+              <SelectControl label="Lapisan" value={layers} options={LAYER_OPTIONS} onChange={setLayers} />
+              <SelectControl label="Neuron" value={neurons} options={NEURON_OPTIONS} onChange={setNeurons} />
+              <SelectControl label="Aktivasi" value={activation} options={ACTIVATION_OPTIONS} onChange={setActivation} />
             </div>
           </div>
 
           {/* Learning rate */}
           <SliderControl
-            label="Learn rate"
+            label="Laju belajar"
             value={learningRate}
             min={0.1}
             max={5}
@@ -384,7 +384,7 @@ export function NeuralNetworkTrainer() {
                 : "bg-accent/10 text-accent hover:bg-accent/20"
             } disabled:opacity-40`}
           >
-            {training ? "Stop" : "Train"}
+            {training ? "Berhenti" : "Kereta"}
           </button>
 
           {/* Stats */}
@@ -399,7 +399,7 @@ export function NeuralNetworkTrainer() {
                 </div>
               )}
               <div>
-                Points: <span className="font-mono text-foreground">{data.length}</span>
+                Poin: <span className="font-mono text-foreground">{data.length}</span>
               </div>
             </div>
           )}

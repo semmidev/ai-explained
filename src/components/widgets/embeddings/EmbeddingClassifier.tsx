@@ -70,7 +70,7 @@ interface TabDef {
 const TABS: TabDef[] = [
   {
     id: "size-danger",
-    label: "Size × Danger",
+    label: "Ukuran × Bahaya",
     xAxis: "Small → Big",
     yAxis: "Safe → Dangerous",
     points: [
@@ -103,7 +103,7 @@ const TABS: TabDef[] = [
   },
   {
     id: "animal-food",
-    label: "Animal or Food?",
+    label: "Binatang atau Makanan?",
     xAxis: "Food ← → Animal",
     yAxis: "Small → Big",
     points: [
@@ -134,7 +134,7 @@ const TABS: TabDef[] = [
   },
   {
     id: "four-categories",
-    label: "Four Categories",
+    label: "Empat Kategori",
     xAxis: "",
     yAxis: "",
     // Normalized from 0–10 quadrant positions to 0–1
@@ -339,8 +339,8 @@ export function EmbeddingClassifier() {
 
   return (
     <WidgetContainer
-      title="Neural Network on Embeddings"
-      description="Can a neural network learn to classify words by reading their position in an embedding?"
+      title="Jaringan Neural di Embedding"
+      description="Dapatkah jaringan saraf belajar untuk mengklasifikasikan kata-kata dengan membaca posisi mereka dalam embedding?"
       onReset={reset}
     >
       <WidgetTabs tabs={widgetTabs} activeTab={activeTabId} onTabChange={handleTabChange} />
@@ -396,7 +396,7 @@ export function EmbeddingClassifier() {
 
         {/* Challenges panel */}
         <div className="flex-1 min-w-0">
-          <div className="text-[10px] font-semibold text-foreground mb-2">Challenges</div>
+          <div className="text-[10px] font-semibold text-foreground mb-2">Tantangan</div>
           <div className="flex flex-col gap-1.5">
             {tab.challenges.map((ch, idx) => {
               const isActive = challengeIdx === idx;
@@ -434,7 +434,7 @@ export function EmbeddingClassifier() {
                     : "bg-accent text-white hover:bg-accent/80"
                 }`}
               >
-                {isAnimating ? "Stop" : challengeSolved ? "Solved!" : "Optimize"}
+                {isAnimating ? "Berhenti" : challengeSolved ? "Dipecahkan!" : "Optimasi"}
               </button>
             </div>
           )}
@@ -459,7 +459,7 @@ export function EmbeddingClassifier() {
                 <WeightSlider value={bH2} min={-20} max={20} step={0.1} onChange={setBH2} label="bias" disabled={isAnimating} />
               </div>
               <div className="bg-foreground/[0.03] rounded-lg p-2">
-                <div className="text-[10px] font-bold text-foreground mb-1">Output</div>
+                <div className="text-[10px] font-bold text-foreground mb-1">Keluaran</div>
                 <WeightSlider value={wO1} min={-20} max={20} step={0.1} onChange={setWO1} label="wH&#8321;" disabled={isAnimating} />
                 <WeightSlider value={wO2} min={-20} max={20} step={0.1} onChange={setWO2} label="wH&#8322;" disabled={isAnimating} />
                 <WeightSlider value={bO} min={-20} max={20} step={0.1} onChange={setBO} label="bias" disabled={isAnimating} />
